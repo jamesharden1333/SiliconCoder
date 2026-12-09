@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SiliconCoder: Learning to Code Professionally across the Semiconductor Design Flow">
   <meta name="keywords" content="SiliconCoder, code LLM, semiconductor, EDA, RTL, Verilog, VHDL">
-  <title>SiliconCoder: Learning to Code Professionally across the Semiconductor Design Flow</title>
+  <title>SiliconCoder</title>
+  <link rel="icon" type="image/jpeg" href="static/images/favicon.jpg">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=20261209c">
+  <link rel="stylesheet" href="static/css/index.css?v=20261209d">
 </head>
 <body>
 
@@ -127,6 +128,16 @@
 <div class="section alt">
   <div class="container">
     <h2>Results</h2>
+    <div class="justify">
+      <h3>Main results</h3>
+      <p>We evaluate on 10 benchmarks in three groups: RTL design and completion (CVDP-static, VerilogEval-v2, RTLLM-v2),
+        HDLs and netlists (VHDLBench, PyHDL-Eval, NetlistBench), and specialized design tasks (Pluto, Rule2DRC, CreativEval,
+        ChipBench). SiliconCoder scores higher than its base model Qwen3.8-27B on all 10 benchmarks, raising the mean from
+        52.47% to 70.93%. With 27B parameters it comes within 0.04 points of its 2.8T-parameter teacher Kimi K3, and it beats
+        Gemini 3.0 Flash and Claude Sonnet 5.0. Gains are largest where code must follow the interfaces of specific software:
+        +46.13 on PyHDL-Eval, whose Python-embedded HDLs such as Amaranth are covered by our knowledge trees, and +44.80 on
+        Rule2DRC, which requires KLayout scripting.</p>
+    </div>
     <div class="table-wrap">
       <table>
         <thead>
@@ -168,7 +179,16 @@
       best and second-best scores in each column. Avg. is the unweighted mean. The gray row reports the Stage-1 checkpoint
       <i>S</i><sub>1</sub> for reference and is excluded from the ranking.</p>
 
-    <div class="two">
+    <div class="justify">
+      <h3>Ablation studies</h3>
+      <p>We ablate task synthesis and two-stage training on all 10 benchmarks. Removing any synthesis component lowers the
+        mean: replacing tree-guided node selection with random file sampling costs the most (&minus;9.04), followed by dropping
+        user guides and development records (&minus;7.25) and skipping verification against the ground truth (&minus;6.90).
+        For training, more updates alone do not help: continuing SFT on the Stage-1 data or on tasks the model already solves
+        changes the mean by &minus;0.45 and 0.00. Self-selection adds 1.16 points and ground-truth-guided repair adds 0.85 from
+        only 164 repaired tasks; combined under the curriculum, <i>S</i><sub>2</sub> gains 3.12 points.</p>
+    </div>
+    <div class="two" style="margin-top:8px;">
       <div>
         <h3>Task-synthesis ablation</h3>
         <table class="small">
@@ -201,12 +221,16 @@
       </div>
     </div>
 
-    <h3 style="margin-top:32px;">Reasoning efficiency</h3>
+    <div class="justify">
+      <h3 style="margin-top:32px;">Reasoning efficiency</h3>
+      <p>SiliconCoder uses 8,432 output tokens per problem on average, including reasoning, versus 13,423 for its base model
+        (&minus;37.2%), while scoring higher on every benchmark. Savings reach 56.3% on PyHDL-Eval and 34.9% on
+        Rule2DRC, the two benchmarks with the largest score gains, but only 4.2% on NetlistBench.</p>
+    </div>
     <figure class="mid">
       <img src="static/images/efficiency.png" alt="Token and score change versus the base model">
-      <p class="caption" style="max-width:620px;margin-left:auto;margin-right:auto;">SiliconCoder uses 8,432 output tokens
-        per problem on average versus 13,423 for Qwen3.8-27B (&minus;37.2%) and scores higher on every benchmark. Left:
-        relative token change; right: score change.</p>
+      <p class="caption" style="max-width:620px;margin-left:auto;margin-right:auto;">Reasoning efficiency of SiliconCoder vs.
+        Qwen3.8-27B. Left: relative change in output tokens; right: score change. Rows are sorted by token reduction.</p>
     </figure>
   </div>
 </div>
