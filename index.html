@@ -5,79 +5,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SiliconCoder: a 27B code LLM for semiconductor engineering, trained with a knowledge-tree-driven data flywheel and two-stage training.">
   <meta name="keywords" content="SiliconCoder, code LLM, semiconductor, EDA, RTL, Verilog, VHDL, data flywheel, knowledge tree, distillation">
+  <meta property="og:title" content="SiliconCoder: Learning to Code Professionally across the Semiconductor Design Flow">
+  <meta property="og:image" content="static/images/teaser.png">
   <title>SiliconCoder: Learning to Code Professionally across the Semiconductor Design Flow</title>
+  <script>document.documentElement.classList.add('js');</script>
 
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Castoro&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
   <link rel="stylesheet" href="static/css/index.css">
 </head>
 <body>
 
-<section class="hero">
-  <div class="hero-body">
-    <div class="container is-max-desktop has-text-centered">
-      <h1 class="title is-1 publication-title"><span class="model">SiliconCoder</span>:<br><span class="is-size-2">Learning to Code Professionally across the Semiconductor Design Flow</span></h1>
-      <div class="is-size-5 publication-authors">
-        <span class="author-block"><a href="#">Hongcheng Gao</a><sup>1,2,*,&dagger;</sup>,</span>
-        <span class="author-block"><a href="https://github.com/AlbertWYP">Yipeng Wei</a><sup>3,*</sup>,</span>
-        <span class="author-block"><a href="#">Hongda Li</a><sup>4,*</sup>,</span>
-        <span class="author-block"><a href="#">Xinyi Zhou</a><sup>5</sup>,</span>
-        <span class="author-block"><a href="#">Jianwei Wen</a><sup>3</sup>,</span>
-        <br>
-        <span class="author-block"><a href="#">Yi Li</a><sup>3</sup>,</span>
-        <span class="author-block"><a href="#">Shuo Sun</a><sup>3</sup>,</span>
-        <span class="author-block"><a href="https://torpedo2003.github.io/">Yu Lei</a><sup>3</sup>,</span>
-        <span class="author-block"><a href="#">Weiheng Li</a><sup>2</sup>,</span>
-        <span class="author-block"><a href="#">Yajiao Wang</a><sup>3</sup></span>
-      </div>
-      <div class="is-size-6 publication-authors">
-        <span class="author-block"><sup>1</sup>Tsinghua University</span>
-        <span class="author-block"><sup>2</sup>Zhiman AI</span>
-        <span class="author-block"><sup>3</sup>University of Chinese Academy of Sciences</span>
-        <span class="author-block"><sup>4</sup>Tongji University</span>
-        <span class="author-block"><sup>5</sup>Beihang University</span>
-      </div>
-      <div class="is-size-7 author-note"><sup>*</sup>Equal contribution &nbsp;&nbsp; <sup>&dagger;</sup>Corresponding author</div>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">SiliconCoder</a>
+    <ul>
+      <li><a href="#abstract">Abstract</a></li>
+      <li><a href="#flywheel">Data Flywheel</a></li>
+      <li><a href="#training">Training</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#bibtex">BibTeX</a></li>
+    </ul>
+  </div>
+</nav>
 
-      <div class="publication-links">
-        <a href="#" class="button is-dark is-rounded" title="Coming soon">
-          <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
-        </a>
-        <a href="#" class="button is-dark is-rounded" title="Coming soon">
-          <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span>
-        </a>
-        <a href="#" class="button is-dark is-rounded" title="Coming soon">
-          <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
-        </a>
-        <a href="#" class="button is-dark is-rounded" title="Coming soon">
-          <span class="icon">&#129303;</span><span>Model</span>
-        </a>
-      </div>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="venue">27B Code LLM &middot; Semiconductor Engineering</div>
+    <h1>
+      <span class="model">SiliconCoder</span>
+      <span class="sub">Learning to Code Professionally across the Semiconductor Design Flow</span>
+    </h1>
+
+    <div class="authors">
+      <span><a href="#">Hongcheng Gao</a><sup>1,2,*,&dagger;</sup></span>
+      <span><a href="https://github.com/AlbertWYP">Yipeng Wei</a><sup>3,*</sup></span>
+      <span><a href="#">Hongda Li</a><sup>4,*</sup></span>
+      <span><a href="#">Xinyi Zhou</a><sup>5</sup></span>
+      <span><a href="#">Jianwei Wen</a><sup>3</sup></span>
+      <br>
+      <span><a href="#">Yi Li</a><sup>3</sup></span>
+      <span><a href="#">Shuo Sun</a><sup>3</sup></span>
+      <span><a href="https://torpedo2003.github.io/">Yu Lei</a><sup>3</sup></span>
+      <span><a href="#">Weiheng Li</a><sup>2</sup></span>
+      <span><a href="#">Yajiao Wang</a><sup>3</sup></span>
+    </div>
+    <div class="affils">
+      <span><sup>1</sup>Tsinghua University</span>
+      <span><sup>2</sup>Zhiman AI</span>
+      <span><sup>3</sup>University of Chinese Academy of Sciences</span>
+      <span><sup>4</sup>Tongji University</span>
+      <span><sup>5</sup>Beihang University</span>
+    </div>
+    <div class="note"><sup>*</sup>Equal contribution &nbsp;&middot;&nbsp; <sup>&dagger;</sup>Corresponding author</div>
+
+    <div class="links">
+      <a href="#" class="btn soon"><i class="fas fa-file-pdf"></i><span>Paper</span><span class="tag">soon</span></a>
+      <a href="#" class="btn soon"><i class="ai ai-arxiv"></i><span>arXiv</span><span class="tag">soon</span></a>
+      <a href="#" class="btn soon"><i class="fab fa-github"></i><span>Code</span><span class="tag">soon</span></a>
+      <a href="#" class="btn soon"><span>&#129303;</span><span>Model</span><span class="tag">soon</span></a>
     </div>
   </div>
-</section>
+</header>
 
-<section class="section pt-0">
-  <div class="container is-max-desktop">
-    <figure class="image teaser">
-      <img src="static/images/teaser.png" alt="Average score on 10 semiconductor coding benchmarks versus total parameters">
-    </figure>
-    <p class="has-text-centered caption">
-      <b>TL;DR.</b> General code LLMs struggle when code must follow the interfaces of specific chip-design software.
-      SiliconCoder, a 27B model, learns them from a knowledge-tree-driven data flywheel and two-stage training, and
-      matches its 2.8T-parameter teacher Kimi K3 on 10 semiconductor coding benchmarks with about 100&times; fewer parameters.
-    </p>
+<div class="wrap teaser">
+  <div class="teaser-card">
+    <img src="static/images/teaser.png" alt="Average score on 10 semiconductor coding benchmarks versus total parameters">
+    <div>
+      <div class="tldr-label">TL;DR</div>
+      <p class="tldr">General code LLMs stumble when code must follow the interfaces of real chip-design software.
+        SiliconCoder learns them from a <b>knowledge-tree-driven data flywheel</b> and <b>two-stage training</b>, and
+        matches its 2.8T-parameter teacher with <b>~100&times; fewer parameters</b>.</p>
+    </div>
   </div>
-</section>
+</div>
 
-<section class="section section-alt">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Abstract</h2>
-    <div class="content has-text-justified">
-      <p>
-        Large language models (LLMs) are adept at generating general-purpose code but struggle in semiconductor engineering,
+<section class="block" id="abstract">
+  <div class="wrap narrow reveal">
+    <div class="eyebrow">Abstract</div>
+    <h2>Domain code that follows the tools</h2>
+    <div class="abstract">
+      <p>Large language models (LLMs) are adept at generating general-purpose code but struggle in semiconductor engineering,
         where programs must follow the interfaces and conventions of specific industrial software, and such code is scarce in
         general training data. We present SiliconCoder, a 27B code LLM for semiconductor engineering that improves domain coding
         ability through a knowledge-tree-driven data flywheel and two-stage training. The flywheel maps industrial workflow
@@ -86,133 +97,134 @@
         collection and synthesis of automatically verifiable coding tasks with ground-truth answers. We first distill verified
         teacher responses, then train on the model's own verified responses once distillation gains plateau. When all samples
         for a task fail verification, its ground-truth answer guides error diagnosis and repair, yielding verified repair
-        trajectories for training.
-      </p>
-      <p>
-        Across 10 coding benchmarks spanning register-transfer-level (RTL) design, VHDL, Python hardware description languages
+        trajectories for training.</p>
+      <p>Across 10 coding benchmarks spanning register-transfer-level (RTL) design, VHDL, Python hardware description languages
         (HDLs), SPICE netlists, and design-rule scripting, SiliconCoder scores higher than its base model on every benchmark,
         averaging 70.93% versus 52.47% while generating 37.2% fewer output tokens on average. With about 100&times; fewer
         parameters, it performs on par with its 2.8T-parameter distillation teacher Kimi K3 and beats it on five benchmarks,
-        and outperforms Gemini 3.0 Flash and Claude Sonnet 5.0.
-      </p>
+        and outperforms Gemini 3.0 Flash and Claude Sonnet 5.0.</p>
     </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Knowledge-Tree-Driven Data Flywheel</h2>
-    <figure class="image wide">
+<section class="block alt" id="flywheel">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Method &middot; Part 1</div>
+      <h2>A knowledge-tree-driven data flywheel</h2>
+      <p class="lede">Organize domain data by the industrial workflow and by software function, then let the model's own
+        failures decide what to collect and synthesize next.</p>
+    </div>
+
+    <figure class="figure reveal">
       <img src="static/images/overview.png" alt="Overview of the knowledge-tree-driven data flywheel">
+      <figcaption><b>(a)</b> Workflow stages map to software; each package becomes a functional knowledge tree.
+        <b>(b)</b> Agents file user guides, code, and development records under tree nodes.
+        <b>(c)</b> Each node yields verified question / ground-truth pairs; weakly known nodes drive the next round.</figcaption>
     </figure>
-    <p class="caption has-text-centered">
-      (a) Workflow stages are mapped to their software, and each package is organized into a functional knowledge tree.
-      (b) Agents collect, filter, and file user guides, code, and development records under tree nodes.
-      (c) Tasks planned on each node yield verified question / ground-truth pairs. Weakly known nodes drive the next round.
-    </p>
-    <div class="columns mt-5">
-      <div class="column">
-        <div class="box tinted-blue">
-          <h3 class="title is-5">Workflow-anchored knowledge trees</h3>
-          <p>Six workflow stages, from architecture to sign-off, are mapped to 21 open-source chip-design and EDA packages
-            (e.g. Yosys, OpenROAD, KLayout, ngspice, Amaranth, cocotb). Each package gets its own tree of functions; each leaf
-            pairs code snippets with user-guide passages and development records.</p>
-        </div>
+
+    <div class="grid-3 mt">
+      <div class="card c-blue reveal">
+        <span class="step">01</span>
+        <div class="icon"><i class="fas fa-sitemap"></i></div>
+        <h3>Workflow-anchored knowledge trees</h3>
+        <p>Six stages, from architecture to sign-off, map to 21 open-source chip-design and EDA packages. Each leaf pairs code with
+          user-guide passages and development records.</p>
+        <div class="chips"><span>Yosys</span><span>OpenROAD</span><span>KLayout</span><span>ngspice</span><span>Amaranth</span><span>cocotb</span><span>+15</span></div>
       </div>
-      <div class="column">
-        <div class="box tinted-green">
-          <h3 class="title is-5">Verifiable task synthesis</h3>
-          <p>Single-node tasks (completion, debugging, module implementation) and cross-node tasks (full-function
-            implementation) are written as self-contained questions with ground-truth answers, then reviewed and verified.
-            The result: 22,770 verified tasks.</p>
-        </div>
+      <div class="card c-teal reveal">
+        <span class="step">02</span>
+        <div class="icon"><i class="fas fa-circle-check"></i></div>
+        <h3>Verifiable task synthesis</h3>
+        <p>Single-node tasks (completion, debugging, modules) and cross-node full-function tasks, each a self-contained
+          question with a reviewed ground-truth answer. 22,770 verified tasks in total.</p>
       </div>
-      <div class="column">
-        <div class="box tinted-orange">
-          <h3 class="title is-5">Capability-driven iteration</h3>
-          <p>A node-stratified validation split shows which functions the model fails or solves inconsistently. These gaps
-            steer the next round of collection and synthesis. Four rounds take the average score from 52.47% to 67.81%.</p>
-        </div>
+      <div class="card c-copper reveal">
+        <span class="step">03</span>
+        <div class="icon"><i class="fas fa-arrows-rotate"></i></div>
+        <h3>Capability-driven iteration</h3>
+        <p>A node-stratified validation split shows which functions the model fails or solves inconsistently, and those gaps
+          steer the next round. Four rounds: 52.47% &rarr; 67.81%.</p>
       </div>
+    </div>
+
+    <div class="grid-2 mt">
+      <figure class="figure reveal">
+        <img src="static/images/distribution.png" alt="Distribution of verified tasks by workflow stage, package, and evidence source">
+        <figcaption><b>22,770 verified tasks</b> (19,354 train / 3,416 val). Rings, inside out: workflow stage, package, evidence source.</figcaption>
+      </figure>
+      <figure class="figure reveal">
+        <img src="static/images/rounds.png" alt="Average score across four rounds of data iteration">
+        <figcaption><b>Four rounds of iteration.</b> Each round adds a further gain rather than saturating after the first pass.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<section class="section section-alt">
-  <div class="container is-max-desktop">
-    <div class="columns is-vcentered">
-      <div class="column is-6">
-        <figure class="image">
-          <img src="static/images/distribution.png" alt="Distribution of verified tasks by workflow stage, package, and evidence source">
-        </figure>
-        <p class="caption has-text-centered is-size-7">22,770 verified tasks (19,354 train / 3,416 val). Rings, inside out: workflow stage, software package, evidence source.</p>
-      </div>
-      <div class="column is-6">
-        <figure class="image">
-          <img src="static/images/rounds.png" alt="Average score across four rounds of data iteration">
-        </figure>
-        <p class="caption has-text-centered is-size-7">Four rounds of data iteration: each round adds a further gain rather than saturating after the first pass.</p>
-      </div>
+<section class="block" id="training">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Method &middot; Part 2</div>
+      <h2>Two-stage training</h2>
+      <p class="lede">Distill a strong teacher first; when those gains plateau, supervise the student with what it can already
+        solve and with repairs of what it cannot.</p>
     </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Two-Stage Training</h2>
-    <figure class="image wide">
+    <figure class="figure reveal">
       <img src="static/images/training.png" alt="Two-stage training pipeline">
     </figure>
-    <div class="columns mt-5">
-      <div class="column">
-        <div class="box tinted-blue">
-          <h3 class="title is-5">Stage 1 &middot; Verified teacher distillation</h3>
-          <p>The teacher (Kimi K3) answers each question without seeing the source or the ground truth. Only demonstrations
-            whose reasoning and answer pass verification against the ground truth are kept for supervised fine-tuning,
-            yielding the student <i>S</i><sub>1</sub>.</p>
-        </div>
+    <div class="grid-2 mt">
+      <div class="card stage reveal">
+        <div class="badge">Stage 1</div>
+        <h3>Verified teacher distillation</h3>
+        <p>The teacher (Kimi K3) answers each question without seeing the source or the ground truth. Only demonstrations whose
+          reasoning and answer pass verification are kept for supervised fine-tuning, giving the student <i>S</i><sub>1</sub>.</p>
       </div>
-      <div class="column">
-        <div class="box tinted-green">
-          <h3 class="title is-5">Stage 2 &middot; Self-selection &amp; ground-truth-guided repair</h3>
-          <p><i>S</i><sub>1</sub> samples each task three times. Tasks it solves are kept with its own verified responses.
-            For tasks where every sample fails, the ground truth (privileged information, training only) guides a
-            first-person reflection, and the student continues its own trace to a verified fix. A pass-rate curriculum
-            shifts weight from easy replay to harder tiers.</p>
-        </div>
+      <div class="card stage two reveal">
+        <div class="badge">Stage 2</div>
+        <h3>Self-selection &amp; ground-truth-guided repair</h3>
+        <p><i>S</i><sub>1</sub> samples each task three times and keeps its own verified answers. When every sample fails, the
+          ground truth guides a first-person reflection and the student continues its own trace to a verified fix. A pass-rate
+          curriculum moves weight from easy replay to harder tiers.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section section-alt">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Results on 10 Semiconductor Coding Benchmarks</h2>
-    <div class="columns stats has-text-centered mb-5">
-      <div class="column"><div class="stat"><b>52.47 &rarr; 70.93</b></div><div>average pass@1 vs. base Qwen3.8-27B</div></div>
-      <div class="column"><div class="stat"><b>&asymp; Kimi K3</b></div><div>70.93 vs. 70.97, with ~100&times; fewer parameters</div></div>
-      <div class="column"><div class="stat"><b>+46.1 / +44.8</b></div><div>PyHDL-Eval / Rule2DRC over the base model</div></div>
-      <div class="column"><div class="stat"><b>&minus;37.2%</b></div><div>output tokens per problem</div></div>
+<section class="block alt" id="results">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Results</div>
+      <h2>10 semiconductor coding benchmarks</h2>
+      <p class="lede">RTL design, VHDL, Python HDLs, SPICE netlists, and design-rule scripting. pass@1 (%).</p>
     </div>
-    <div class="table-wrap">
-      <table class="table is-fullwidth is-hoverable res">
-        <thead>
-          <tr>
-            <th></th>
-            <th colspan="3">RTL design &amp; completion</th>
-            <th colspan="3">HDLs &amp; netlists</th>
-            <th colspan="4">Specialized design tasks</th>
-            <th></th>
-          </tr>
-          <tr>
-            <th>Model</th>
-            <th>CVDP<br>static</th><th>Verilog<br>Eval-v2</th><th>RTLLM<br>v2</th>
-            <th>VHDL<br>Bench</th><th>PyHDL<br>Eval</th><th>Netlist<br>Bench</th>
-            <th>Pluto</th><th>Rule2<br>DRC</th><th>Creativ<br>Eval</th><th>Chip<br>Bench</th>
-            <th>Avg.</th>
-          </tr>
-        </thead>
-        <tbody>
+
+    <div class="grid-4 reveal">
+      <div class="stat"><div class="num">52.5 <small>&rarr;</small> <em>70.9</em></div><div class="lbl">average score vs. the base Qwen3.8-27B</div></div>
+      <div class="stat"><div class="num"><em>~100&times;</em></div><div class="lbl">fewer parameters than Kimi K3, at 70.93 vs. 70.97</div></div>
+      <div class="stat"><div class="num"><em>+46.1</em></div><div class="lbl">points on PyHDL-Eval; +44.8 on Rule2DRC</div></div>
+      <div class="stat"><div class="num"><em>&minus;37%</em></div><div class="lbl">output tokens per problem, with a higher score on every benchmark</div></div>
+    </div>
+
+    <div class="table-card mt reveal">
+      <div class="table-scroll">
+        <table class="res">
+          <thead>
+            <tr class="groups">
+              <th></th>
+              <th colspan="3">RTL design &amp; completion</th>
+              <th colspan="3">HDLs &amp; netlists</th>
+              <th colspan="4">Specialized design tasks</th>
+              <th></th>
+            </tr>
+            <tr>
+              <th>Model</th>
+              <th>CVDP<br>static</th><th>Verilog<br>Eval-v2</th><th>RTLLM<br>v2</th>
+              <th>VHDL<br>Bench</th><th>PyHDL<br>Eval</th><th>Netlist<br>Bench</th>
+              <th>Pluto</th><th>Rule2<br>DRC</th><th>Creativ<br>Eval</th><th>Chip<br>Bench</th>
+              <th class="avg">Avg.</th>
+            </tr>
+          </thead>
+          <tbody>
             <tr class="grp"><td colspan="12">Closed-source models</td></tr>
             <tr><td><img class="logo" src="static/images/logos/gemini-color.png" alt="">Gemini 3.0 Flash</td><td>56.95</td><td>50.48</td><td class="best">79.07</td><td class="best">86.89</td><td class="second">67.06</td><td>68.96</td><td class="second">76.72</td><td>32.10</td><td>85.00</td><td>47.37</td><td>65.06</td></tr>
             <tr><td><img class="logo" src="static/images/logos/claude-color.png" alt="">Claude Sonnet 5.0</td><td>59.27</td><td>66.56</td><td>69.77</td><td>83.50</td><td>60.62</td><td>79.42</td><td>72.41</td><td>44.30</td><td>84.17</td><td class="second">57.14</td><td>67.72</td></tr>
@@ -228,70 +240,69 @@
             <tr class="grp"><td colspan="12">Ours (27B)</td></tr>
             <tr class="ref"><td>SiliconCoder (Stage 1, <i>S</i><sub>1</sub>)</td><td>51.32</td><td>84.57</td><td>76.74</td><td>77.18</td><td>67.26</td><td>86.93</td><td>68.10</td><td>42.00</td><td>76.67</td><td>47.37</td><td>67.81</td></tr>
             <tr class="ours"><td>SiliconCoder (<i>S</i><sub>2</sub>)</td><td class="second">59.60</td><td>87.46</td><td class="best">79.07</td><td>77.67</td><td>65.77</td><td class="second">83.82</td><td>75.00</td><td class="second">49.70</td><td>80.83</td><td>50.38</td><td>70.93</td></tr>
-        </tbody>
-      </table>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p class="caption has-text-centered is-size-7">pass@1 (%). <b>Bold</b> / <u>underline</u>: best / second best per column (the gray <i>S</i><sub>1</sub> row is excluded from ranking).</p>
-  </div>
-</section>
+    <p class="table-note"><b>Bold</b> / <u>underline</u>: best / second best per column. The gray <i>S</i><sub>1</sub> row is excluded from the ranking.</p>
 
-<section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Ablations</h2>
-    <div class="columns">
-      <div class="column is-6">
-        <h3 class="title is-5 has-text-centered">Task synthesis (Stage-1 recipe, 4k examples)</h3>
-        <div class="table-wrap">
-          <table class="table is-fullwidth is-hoverable res">
-            <thead><tr><th>Variant</th><th>Avg.</th><th>&Delta;</th></tr></thead>
+    <div class="grid-2 mt">
+      <div class="table-card reveal">
+        <h3>Ablation: task synthesis</h3>
+        <div class="sub">Remove one component; Stage-1 recipe on 4k examples.</div>
+        <div class="table-scroll">
+          <table class="res abl">
+            <thead><tr><th>Variant</th><th>Avg.</th><th>&Delta; vs. full</th><th></th></tr></thead>
             <tbody>
-              <tr><td>Random sampling (no tree guidance)</td><td>56.14</td><td>&minus;9.04</td></tr>
-              <tr><td>Single-node tasks only</td><td>60.58</td><td>&minus;4.60</td></tr>
-              <tr><td>Code only (no guides / dev records)</td><td>57.93</td><td>&minus;7.25</td></tr>
-              <tr><td>No ground-truth verification</td><td>58.28</td><td>&minus;6.90</td></tr>
-              <tr class="ours"><td>Full pipeline</td><td>65.18</td><td>&ndash;</td></tr>
+              <tr><td>Random sampling</td><td>56.14</td><td class="bar"><div class="dbar"><span class="neg" style="width:50%"></span></div></td><td class="dval neg">&minus;9.04</td></tr>
+              <tr><td>Code only</td><td>57.93</td><td class="bar"><div class="dbar"><span class="neg" style="width:40.1%"></span></div></td><td class="dval neg">&minus;7.25</td></tr>
+              <tr><td>No verification</td><td>58.28</td><td class="bar"><div class="dbar"><span class="neg" style="width:38.2%"></span></div></td><td class="dval neg">&minus;6.90</td></tr>
+              <tr><td>Single-node only</td><td>60.58</td><td class="bar"><div class="dbar"><span class="neg" style="width:25.4%"></span></div></td><td class="dval neg">&minus;4.60</td></tr>
+              <tr class="ours"><td>Full pipeline</td><td>65.18</td><td class="bar"><div class="dbar"></div></td><td class="dval">&ndash;</td></tr>
             </tbody>
           </table>
         </div>
       </div>
-      <div class="column is-6">
-        <h3 class="title is-5 has-text-centered">Two-stage training (same number of updates)</h3>
-        <div class="table-wrap">
-          <table class="table is-fullwidth is-hoverable res">
-            <thead><tr><th>Variant</th><th>Avg.</th><th>&Delta; vs. <i>S</i><sub>1</sub></th></tr></thead>
+      <div class="table-card reveal">
+        <h3>Ablation: two-stage training</h3>
+        <div class="sub">Continue from <i>S</i><sub>1</sub> with the same number of updates.</div>
+        <div class="table-scroll">
+          <table class="res abl">
+            <thead><tr><th>Variant</th><th>Avg.</th><th>&Delta; vs. <i>S</i><sub>1</sub></th><th></th></tr></thead>
             <tbody>
-              <tr class="ref"><td><i>S</i><sub>1</sub> (Stage 1)</td><td>67.81</td><td>&ndash;</td></tr>
-              <tr><td>Continued SFT on teacher data</td><td>67.36</td><td>&minus;0.45</td></tr>
-              <tr><td>Easy tier only</td><td>67.81</td><td>0.00</td></tr>
-              <tr><td>Self-selection</td><td>68.97</td><td>+1.16</td></tr>
-              <tr><td>Ground-truth-guided repair</td><td>68.66</td><td>+0.85</td></tr>
-              <tr class="ours"><td><i>S</i><sub>2</sub> (both + curriculum)</td><td>70.93</td><td>+3.12</td></tr>
+              <tr><td>Continued SFT</td><td>67.36</td><td class="bar"><div class="dbar"><span class="neg" style="width:7.2%"></span></div></td><td class="dval neg">&minus;0.45</td></tr>
+              <tr><td>Easy tier only</td><td>67.81</td><td class="bar"><div class="dbar"></div></td><td class="dval">0.00</td></tr>
+              <tr><td>Repair</td><td>68.66</td><td class="bar"><div class="dbar"><span class="pos" style="width:13.6%"></span></div></td><td class="dval pos">+0.85</td></tr>
+              <tr><td>Self-selection</td><td>68.97</td><td class="bar"><div class="dbar"><span class="pos" style="width:18.6%"></span></div></td><td class="dval pos">+1.16</td></tr>
+              <tr class="ours"><td><i>S</i><sub>2</sub> (both + curriculum)</td><td>70.93</td><td class="bar"><div class="dbar"><span class="pos" style="width:50%"></span></div></td><td class="dval pos">+3.12</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </div>
-    <p class="caption has-text-centered">More training alone does not help; self-selection and repair are complementary and together add more than the sum of their separate gains.</p>
+    <p class="table-note">More training alone does not help. Self-selection and repair are complementary: together they add more than the sum of their separate gains.</p>
   </div>
 </section>
 
-<section class="section section-alt">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Shorter Reasoning, Higher Scores</h2>
-    <figure class="image narrow">
+<section class="block">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Efficiency</div>
+      <h2>Shorter reasoning, higher scores</h2>
+      <p class="lede">8,432 output tokens per problem on average versus 13,423 for Qwen3.8-27B, while improving every benchmark.
+        Savings reach 56.3% on PyHDL-Eval.</p>
+    </div>
+    <figure class="figure small reveal">
       <img src="static/images/efficiency.png" alt="Relative change in output tokens and score change versus the base model">
     </figure>
-    <p class="caption has-text-centered">
-      SiliconCoder uses 8,432 output tokens per problem on average versus 13,423 for Qwen3.8-27B (&minus;37.2%), while
-      improving every benchmark. Savings reach 56.3% on PyHDL-Eval.
-    </p>
   </div>
 </section>
 
-<section class="section" id="BibTeX">
-  <div class="container is-max-desktop content">
-    <h2 class="title is-3">BibTeX</h2>
-    <pre><code>@article{gao2027siliconcoder,
+<section class="block alt" id="bibtex">
+  <div class="wrap narrow reveal">
+    <div class="eyebrow">Citation</div>
+    <h2>BibTeX</h2>
+    <pre class="bib"><button class="copy" type="button" onclick="copyBib(this)">Copy</button><code id="bibcode">@article{gao2027siliconcoder,
   title   = {SiliconCoder: Learning to Code Professionally across the Semiconductor Design Flow},
   author  = {Gao, Hongcheng and Wei, Yipeng and Li, Hongda and Zhou, Xinyi and Wen, Jianwei and
              Li, Yi and Sun, Shuo and Lei, Yu and Li, Weiheng and Wang, Yajiao},
@@ -301,14 +312,31 @@
   </div>
 </section>
 
-<footer class="footer">
-  <div class="container">
-    <div class="content has-text-centered is-size-7">
-      This page is built on the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page template,
-      licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-    </div>
+<footer>
+  <div class="wrap">
+    Page layout inspired by the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> template
+    (<a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
   </div>
 </footer>
 
+<script>
+  (function () {
+    var nav = document.getElementById('nav');
+    function onScroll() { nav.classList.toggle('solid', window.scrollY > 40); }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+  function copyBib(btn) {
+    var t = document.getElementById('bibcode').innerText;
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {});
+  }
+</script>
 </body>
 </html>
