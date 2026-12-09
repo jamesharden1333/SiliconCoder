@@ -103,7 +103,7 @@ td.pos { color: #2f7d55; }
 .header {
   position: relative; padding: 84px 0 64px; color: #e9edf3;
   background:
-    linear-gradient(180deg, rgba(9,13,22,.80) 0%, rgba(9,13,22,.72) 55%, rgba(9,13,22,.86) 100%),
+    linear-gradient(180deg, rgba(14,20,34,.56) 0%, rgba(14,20,34,.46) 55%, rgba(14,20,34,.62) 100%),
     url("../images/hero.jpg") center 40% / cover no-repeat, #0d1320;
 }
 .header .title { color: #fff; }
@@ -117,3 +117,8 @@ td.pos { color: #2f7d55; }
 .teaser { padding-top: 40px; }
 .credit { margin-top: 4px; font-size: .78rem; }
 @media (max-width: 700px) { .header { padding: 52px 0 40px; } }
+
+.header .title, .header .authors, .header .affils, .header .note { text-shadow: 0 1px 12px rgba(5,8,16,.55); }
+.split { grid-template-columns: 1fr 1.2fr; align-items: stretch; }
+.split > .justify { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.split > .justify p { margin: 0; }
