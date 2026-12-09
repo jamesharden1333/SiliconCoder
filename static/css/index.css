@@ -92,11 +92,9 @@ td.pos { color: #2f7d55; }
   .cards { flex-direction: column; }
 }
 
-/* title: name on its own line, subtitle below */
-.title .name { display: block; font-size: 3.2rem; letter-spacing: -.01em; line-height: 1.1; }
-.title .subtitle { display: block; margin: 12px auto 0; max-width: 760px; font-size: 1.75rem; font-weight: 600; line-height: 1.3; color: #3a3a3a; text-wrap: balance; }
+/* title: two even lines on wide screens, balanced wrap on narrow ones */
+.title { text-wrap: balance; font-size: 2.3rem; max-width: none; }
 .card p b { color: #222; }
-@media (max-width: 700px) {
-  .title .name { font-size: 2.3rem; }
-  .title .subtitle { font-size: 1.25rem; }
-}
+@media (max-width: 860px) { .wide-br { display: none; } }
+
+@media (max-width: 700px) { .title { font-size: 1.7rem; } }
