@@ -1,0 +1,36 @@
+body { font-family: 'Noto Sans', sans-serif; color: #2b2b2b; }
+.publication-title { font-family: 'Castoro', serif; line-height: 1.2; }
+.publication-title .model { font-variant: small-caps; color: #1f5f99; }
+.publication-authors { margin-top: .6rem; }
+.publication-authors a { color: hsl(204, 86%, 45%) !important; }
+.author-block { display: inline-block; margin: 0 .25rem; }
+.author-note { margin-top: .4rem; color: #666; }
+.publication-links { margin-top: 1.4rem; display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
+.teaser img { max-width: 620px; margin: 0 auto; border-radius: 8px; }
+.caption { max-width: 760px; margin: .8rem auto 0; font-size: .98rem; color: #4a4a4a; }
+.section-alt { background: #f6f8fb; }
+.wide img { width: 100%; border-radius: 6px; background: white; }
+.narrow img { max-width: 560px; margin: 0 auto; border-radius: 6px; background: white; }
+.box { height: 100%; }
+.tinted-blue { background: #eef5fd; border-left: 4px solid #548dd4; }
+.tinted-green { background: #f1f8ed; border-left: 4px solid #6aa84f; }
+.tinted-orange { background: #fdf5ea; border-left: 4px solid #d68f18; }
+.stats .stat { font-size: 1.5rem; font-family: 'Castoro', serif; }
+.stats .stat b { color: #d68f18; }
+pre { background: #f0f0f0; border-radius: 6px; white-space: pre-wrap; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.res { font-size: .88rem; }
+.res td, .res th { text-align: center; vertical-align: middle; white-space: nowrap; padding: .35em .45em; }
+.res td:first-child, .res th:first-child { text-align: left; }
+.res tr.ours { background: #eaf2fb; font-weight: 600; }
+.res tr.ref td { color: #8a8a8a; }
+.res tr.grp td { background: #fafafa; color: #666; font-size: .85rem; font-style: italic; }
+.res td.best { font-weight: 700; }
+.res td.second { text-decoration: underline; }
+.res img.logo { height: 1.05em; width: auto; vertical-align: -.15em; margin-right: .3em; }
+.pipeline-steps li { margin-bottom: .4rem; }
+@media screen and (max-width: 768px) {
+  .publication-title { font-size: 2rem !important; }
+  .publication-title .is-size-2 { font-size: 1.45rem !important; }
+  .stats .stat { font-size: 1.25rem; }
+}
