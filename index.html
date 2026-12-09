@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=20261209d">
+  <link rel="stylesheet" href="static/css/index.css?v=20261209e">
 </head>
 <body>
 
@@ -179,59 +179,54 @@
       best and second-best scores in each column. Avg. is the unweighted mean. The gray row reports the Stage-1 checkpoint
       <i>S</i><sub>1</sub> for reference and is excluded from the ranking.</p>
 
-    <div class="justify">
-      <h3>Ablation studies</h3>
-      <p>We ablate task synthesis and two-stage training on all 10 benchmarks. Removing any synthesis component lowers the
-        mean: replacing tree-guided node selection with random file sampling costs the most (&minus;9.04), followed by dropping
-        user guides and development records (&minus;7.25) and skipping verification against the ground truth (&minus;6.90).
-        For training, more updates alone do not help: continuing SFT on the Stage-1 data or on tasks the model already solves
-        changes the mean by &minus;0.45 and 0.00. Self-selection adds 1.16 points and ground-truth-guided repair adds 0.85 from
-        only 164 repaired tasks; combined under the curriculum, <i>S</i><sub>2</sub> gains 3.12 points.</p>
-    </div>
-    <div class="two" style="margin-top:8px;">
-      <div>
-        <h3>Task-synthesis ablation</h3>
+    <h3 style="margin-top:36px;">Ablation studies</h3>
+    <div class="two cards">
+      <div class="card">
+        <div class="card-title">Task synthesis</div>
+        <p>Each variant removes one component and is trained with the Stage-1 recipe on 4,000 examples. Every removal lowers
+          the mean; replacing tree-guided node selection with random file sampling costs the most.</p>
         <table class="small">
-          <thead><tr><th>Variant</th><th>Avg.</th></tr></thead>
+          <thead><tr><th>Variant</th><th>Avg.</th><th>&Delta;</th></tr></thead>
           <tbody>
-            <tr><td>Random sampling</td><td>56.14</td></tr>
-            <tr><td>Single-node</td><td>60.58</td></tr>
-            <tr><td>Code only</td><td>57.93</td></tr>
-            <tr><td>No verification</td><td>58.28</td></tr>
-            <tr class="ours"><td>Full</td><td>65.18</td></tr>
+            <tr><td>Random sampling</td><td>56.14</td><td class="neg">&minus;9.04</td></tr>
+            <tr><td>Code only</td><td>57.93</td><td class="neg">&minus;7.25</td></tr>
+            <tr><td>No verification</td><td>58.28</td><td class="neg">&minus;6.90</td></tr>
+            <tr><td>Single-node</td><td>60.58</td><td class="neg">&minus;4.60</td></tr>
+            <tr class="ours"><td>Full</td><td>65.18</td><td></td></tr>
           </tbody>
         </table>
-        <p class="caption">Each variant removes one component; all use the Stage-1 recipe on 4,000 examples.</p>
       </div>
-      <div>
-        <h3>Two-stage training ablation</h3>
+      <div class="card">
+        <div class="card-title">Two-stage training</div>
+        <p>Each variant continues from <i>S</i><sub>1</sub> with the same number of updates. More training alone does not
+          help; self-selection and repair are complementary, and combining them gives the final model <i>S</i><sub>2</sub>.</p>
         <table class="small">
-          <thead><tr><th>Variant</th><th>Avg.</th></tr></thead>
+          <thead><tr><th>Variant</th><th>Avg.</th><th>&Delta;</th></tr></thead>
           <tbody>
-            <tr><td><i>S</i><sub>1</sub></td><td>67.81</td></tr>
-            <tr><td>Continued SFT</td><td>67.36</td></tr>
-            <tr><td>Easy only</td><td>67.81</td></tr>
-            <tr><td>Self-selection</td><td>68.97</td></tr>
-            <tr><td>Repair</td><td>68.66</td></tr>
-            <tr class="ours"><td><i>S</i><sub>2</sub></td><td>70.93</td></tr>
+            <tr><td><i>S</i><sub>1</sub></td><td>67.81</td><td></td></tr>
+            <tr><td>Continued SFT</td><td>67.36</td><td class="neg">&minus;0.45</td></tr>
+            <tr><td>Easy only</td><td>67.81</td><td>0.00</td></tr>
+            <tr><td>Repair</td><td>68.66</td><td class="pos">+0.85</td></tr>
+            <tr><td>Self-selection</td><td>68.97</td><td class="pos">+1.16</td></tr>
+            <tr class="ours"><td><i>S</i><sub>2</sub></td><td>70.93</td><td class="pos">+3.12</td></tr>
           </tbody>
         </table>
-        <p class="caption">Each variant continues from <i>S</i><sub>1</sub> with the same number of updates;
-          <i>S</i><sub>2</sub> is the final model.</p>
       </div>
     </div>
 
-    <div class="justify">
-      <h3 style="margin-top:32px;">Reasoning efficiency</h3>
-      <p>SiliconCoder uses 8,432 output tokens per problem on average, including reasoning, versus 13,423 for its base model
-        (&minus;37.2%), while scoring higher on every benchmark. Savings reach 56.3% on PyHDL-Eval and 34.9% on
-        Rule2DRC, the two benchmarks with the largest score gains, but only 4.2% on NetlistBench.</p>
+    <h3 style="margin-top:36px;">Reasoning efficiency</h3>
+    <div class="split">
+      <div class="justify">
+        <p>SiliconCoder uses 8,432 output tokens per problem on average, including reasoning, versus 13,423 for its base
+          model Qwen3.8-27B (&minus;37.2%), while scoring higher on every benchmark.</p>
+        <p>Savings reach 56.3% on PyHDL-Eval and 34.9% on Rule2DRC, the two benchmarks with the largest score gains, but
+          only 4.2% on NetlistBench.</p>
+      </div>
+      <figure class="card">
+        <img src="static/images/efficiency.png" alt="Token and score change versus the base model">
+        <p class="caption">Left: relative change in output tokens. Right: score change. Rows are sorted by token reduction.</p>
+      </figure>
     </div>
-    <figure class="mid">
-      <img src="static/images/efficiency.png" alt="Token and score change versus the base model">
-      <p class="caption" style="max-width:620px;margin-left:auto;margin-right:auto;">Reasoning efficiency of SiliconCoder vs.
-        Qwen3.8-27B. Left: relative change in output tokens; right: score change. Rows are sorted by token reduction.</p>
-    </figure>
   </div>
 </div>
 

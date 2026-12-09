@@ -74,3 +74,20 @@ footer { padding: 28px 0 40px; text-align: center; font-size: .85rem; color: #77
 }
 .justify b, .caption b { color: #222; font-weight: 700; }
 .button .hf { margin-right: 6px; }
+
+/* ablation cards and efficiency split */
+.cards { margin-top: 12px; gap: 24px; align-items: stretch; }
+.card { background: #fff; border: 1px solid #e3e6ea; border-radius: 8px; padding: 20px 22px; }
+.card-title { font-weight: 700; color: #222; font-size: 1.05rem; margin-bottom: 6px; }
+.card p { font-size: .93rem; color: #555; margin-bottom: 14px; }
+.card table.small td:not(:first-child), .card table.small th:not(:first-child) { text-align: right; width: 72px; }
+td.neg { color: #b5473f; }
+td.pos { color: #2f7d55; }
+.split { display: grid; grid-template-columns: 1fr 1.35fr; gap: 28px; align-items: center; }
+.split > * { min-width: 0; }
+.split figure.card { padding: 14px; margin: 0; }
+.split .caption { margin-bottom: 0; text-align: center; }
+@media (max-width: 760px) {
+  .split { grid-template-columns: 1fr; }
+  .cards { flex-direction: column; }
+}
