@@ -72,3 +72,5 @@ footer { padding: 28px 0 40px; text-align: center; font-size: .85rem; color: #77
   .two { flex-direction: column; }
   h2 { font-size: 1.45rem; }
 }
+.justify b, .caption b { color: #222; font-weight: 700; }
+.button .hf { margin-right: 6px; }
