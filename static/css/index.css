@@ -98,3 +98,22 @@ td.pos { color: #2f7d55; }
 @media (max-width: 860px) { .wide-br { display: none; } }
 
 @media (max-width: 700px) { .title { font-size: 1.7rem; } }
+
+/* photo header: silicon wafer (Laura Ockel, Unsplash License) under a dark overlay */
+.header {
+  position: relative; padding: 84px 0 64px; color: #e9edf3;
+  background:
+    linear-gradient(180deg, rgba(9,13,22,.80) 0%, rgba(9,13,22,.72) 55%, rgba(9,13,22,.86) 100%),
+    url("../images/hero.jpg") center 40% / cover no-repeat, #0d1320;
+}
+.header .title { color: #fff; }
+.header .authors { color: #f1f4f8; }
+.header .authors a { color: #9cc7ff; }
+.header .affils { color: #c3cbd6; }
+.header .note { color: #9aa4b2; }
+.header .links { margin-top: 26px; }
+.header .button { background: rgba(255,255,255,.94); color: #1b2230; }
+.header .button:hover { background: #fff; }
+.teaser { padding-top: 40px; }
+.credit { margin-top: 4px; font-size: .78rem; }
+@media (max-width: 700px) { .header { padding: 52px 0 40px; } }
