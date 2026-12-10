@@ -1,0 +1,16 @@
+{
+  "schema": "zhiman.eval/yosys-run/1.0",
+  "benchmark": "yosys-synthesis",
+  "cases": [
+    {
+      "caseId": "counter-verilog",
+      "source": "counter.v",
+      "top": "counter"
+    },
+    {
+      "caseId": "counter-systemverilog",
+      "source": "counter.sv",
+      "top": "counter_sv"
+    }
+  ]
+}

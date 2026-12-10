@@ -1,0 +1,12 @@
+{
+  "contract_version": "semiconductor-connected-qa-v13",
+  "sampling_strategy": "tree_round_robin_exact_quota",
+  "reasoning_requirement_strategy": "content_gate",
+  "split_ratio": {
+    "train": 0.98,
+    "validation": 0.01,
+    "test": 0.01
+  },
+  "language_strategy": "source",
+  "answer_length_chars": [80, 800]
+}

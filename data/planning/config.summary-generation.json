@@ -1,0 +1,6 @@
+{
+  "provider": {
+    "api_key_env": "OPENAI_API_KEY"
+  },
+  "workers": 32
+}

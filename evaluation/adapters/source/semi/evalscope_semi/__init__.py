@@ -1,0 +1,1 @@
+"""Semiconductor STATIC evaluation workload."""

@@ -1,0 +1,49 @@
+{
+  "name": "pyrtl",
+  "background": "PyRTL逻辑池，物理数据当前位于PyMTL3目录的UCSBarchlab__PyRTL。面向PyHDL-Eval，重点WireVector、Register.next、conditional_assignment、MemBlock及位宽语义。",
+  "debug_presets": [
+    {
+      "name": "pyrtl_wirevector_bitorder",
+      "candidate_types": [
+        "data_computation/wrong_bit_slice",
+        "data_computation/wrong_concat_order",
+        "type_representation/wrong_signedness"
+      ],
+      "invariant": "只选实际PyRTL电路构造。保持端口/位宽和合法net连接，局部改切片、concat顺序或有符号操作；单bit激励、负值/最高位及非对称字节输入检出。需sanity check、导出及RTL行为测试通过基线。"
+    },
+    {
+      "name": "pyrtl_register_next_enable",
+      "candidate_types": [
+        "state_lifecycle/wrong_update_enable",
+        "state_lifecycle/wrong_next_value"
+      ],
+      "invariant": "仅选已有Register.next更新。默认保持和使能更新遵循源实现；局部改右值或条件，不混用非法赋值构造。连续数据、停顿、再次使能的逐周期比较检出。"
+    },
+    {
+      "name": "pyrtl_conditional_priority",
+      "candidate_types": [
+        "control_logic/wrong_priority",
+        "control_logic/wrong_select_polarity"
+      ],
+      "invariant": "存在conditional_assignment或select的完整逻辑时选择。保留合法条件构造与默认驱动；局部变更谓词/极性/结果选择。重叠条件和全不满足条件要能区分原行为。"
+    },
+    {
+      "name": "pyrtl_memory_address_enable",
+      "candidate_types": [
+        "data_computation/wrong_index",
+        "control_logic/wrong_write_enable",
+        "interface_connectivity/wrong_read_write_mapping"
+      ],
+      "invariant": "存在MemBlock/ROM读写实现。保持原同步/异步读语义与合法地址域，局部改地址映射或写使能；首末地址、不同地址、写后读在原定义周期下验证，不发明冲突语义。"
+    },
+    {
+      "name": "pyrtl_parameterized_arithmetic",
+      "candidate_types": [
+        "data_computation/wrong_carry_binding",
+        "data_computation/wrong_extension",
+        "control_logic/wrong_boundary_condition"
+      ],
+      "invariant": "存在按宽度构建的加法/乘法/移位等电路。局部改合法进位绑定、扩展或递归边界，保留终止且sanity check/导出成功；多个合法宽度与进位边界值验证，构建异常不是本预设目标。"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{"id": "j", "kind": "judgment", "case": {"judgment_label": {"expected_answer": "yes"}}}
+{"id": "r", "kind": "recognition", "case": {"expected": {"R1": "2k"}, "task": "T1"}}
+{"id": "e", "kind": "edit", "expected": "R1 n1 0 1k\n.end\n", "case": {"expected_artifact": {}, "case_id": "e"}}

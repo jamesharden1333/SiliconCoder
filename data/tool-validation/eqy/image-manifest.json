@@ -1,0 +1,47 @@
+{
+  "schema": "zhiman.eval/image-manifest/1.0",
+  "image": {
+    "name": "eqy-workload",
+    "version": "v0.68-3bee46b",
+    "evalType": "STATIC",
+    "resourceProfile": "cpu-2c2g",
+    "description": "EQY formal equivalence validation with Yosys."
+  },
+  "benchmarks": [
+    {
+      "key": "eqy-formal-equivalence",
+      "name": "EQY Formal Equivalence",
+      "version": "v0.68-3bee46b",
+      "description": "Run the single .eqy job in a project.",
+      "selectionMode": "SINGLE",
+      "datasets": [
+        {
+          "name": "Equivalence Project",
+          "version": "1.0",
+          "evaluationMethod": "RULE",
+          "tags": [
+            "EDA",
+            "Formal",
+            "Equivalence",
+            "EQY"
+          ],
+          "enabled": true,
+          "sortOrder": 0
+        }
+      ]
+    }
+  ],
+  "extensions": {
+    "platform": "linux/amd64",
+    "sources": {
+      "eqy": {
+        "url": "https://github.com/YosysHQ/eqy/commit/3bee46be95fa148275f023abd524fb8358da0b17",
+        "sha256": "4c04b79e2df9ea195991aef7e995bf5d7b1cc0dcd1f57b3a663f37b9e9d4683e",
+        "license": "ISC"
+      },
+      "yosys": {
+        "version": "0.67"
+      }
+    }
+  }
+}

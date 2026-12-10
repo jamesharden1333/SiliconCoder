@@ -1,0 +1,12 @@
+{
+  "version": "qa-gt-v4.3",
+  "date": "2026-09-13",
+  "scope": "Question and GT Answer; CoT excluded",
+  "files": {
+    "contract.py": "b10096797ca13d242a30b1bf3c32ee7c124c38346ce9aef8ace87def0e3d5b2c",
+    "prompts/question_guidance.txt": "b756178742499ff42fa60ff4a00812fa1d4dd57f31ff2de0831ab2dfb247d35b",
+    "prompts/answer_guidance.txt": "bec4eb0a1eb2b88d3ada361846a5912318ab2f552e8ea97e73010e61e26718ba",
+    "prompts/evidence_guidance.txt": "260b6360c76b823e70b39efbc0c62d45c579c7b8a90640ecf98674ee6fa30318",
+    "prompts/prompts.py": "a2e6b64f92a25343d5306e76e39dce20541a8598fbede33a400182d2654d6f9c"
+  }
+}

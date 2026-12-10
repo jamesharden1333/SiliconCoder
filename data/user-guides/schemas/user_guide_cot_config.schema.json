@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://code-qa-pipeline.local/schemas/user_guide_cot_config.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["provider"],
+  "properties": {
+    "provider": {"$ref": "pipeline_config.schema.json#/$defs/provider"},
+    "workers": {"type": "integer", "minimum": 1, "maximum": 256}
+  }
+}

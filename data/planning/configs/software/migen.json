@@ -1,0 +1,54 @@
+{
+  "extends": "../workflow.defaults.json",
+  "software": {
+    "name": "migen",
+    "source_root": "sources/migen",
+    "background": "实际Migen模型及基于Migen的LiteX/LiteDRAM/LiteEth实现，面向PyHDL-Eval。允许来自Amaranth物理目录但import/API确认是Migen的源码；注明LiteX附加依赖，不能混用Amaranth API。",
+    "debug_presets": [
+      {
+        "name": "migen_signal_cat_slice",
+        "candidate_types": [
+          "data_computation/wrong_concat_order",
+          "data_computation/wrong_bit_slice",
+          "type_representation/wrong_signedness"
+        ],
+        "invariant": "可见Migen Signal/Cat/切片实现。公开位宽不变，局部改合法位序、切片或算术解释；单bit和非对称字节输入检出，elaboration/Verilog导出必须成功。"
+      },
+      {
+        "name": "migen_fsm_nextvalue",
+        "candidate_types": [
+          "state_lifecycle/wrong_next_value",
+          "control_logic/wrong_transition_condition"
+        ],
+        "invariant": "存在FSM/NextState/NextValue且目标状态可见。局部改已存在状态的选择条件或NextValue右值，保留合法FSM结构；关键转移、连续事务及输出trace检出。"
+      },
+      {
+        "name": "migen_clockdomain_enable",
+        "candidate_types": [
+          "timing_semantics/wrong_existing_clock_domain",
+          "state_lifecycle/wrong_update_enable"
+        ],
+        "invariant": "只在已有sync域/ClockDomainsRenamer映射可确认时使用。改合法现存域映射或使能，保持可elaborate；多时钟或停顿输入必须引起确定性可观察失配，不收录仅理论亚稳态风险。"
+      },
+      {
+        "name": "migen_stream_endpoint",
+        "candidate_types": [
+          "control_logic/wrong_accept_condition",
+          "interface_connectivity/wrong_payload_mapping",
+          "state_lifecycle/wrong_state_advance"
+        ],
+        "invariant": "实际Migen/LiteX Endpoint握手源码可见。ready/valid与payload/first/last按原契约推进；局部改接受条件或兼容类型字段绑定。背压、帧尾与连续不同数据测试检出，不新增不存在的帧字段。"
+      },
+      {
+        "name": "migen_memory_csr_address",
+        "candidate_types": [
+          "data_computation/wrong_address_decode",
+          "control_logic/wrong_write_enable",
+          "interface_connectivity/wrong_byte_lane"
+        ],
+        "invariant": "存在Memory/CSR/总线地址处理实现。地址单位、字节使能、读写延迟依源契约，合法局部表达式变异；非零偏移、不同byte lane及写后读验证。仅选可独立验收单元，不扩成整套SoC题。"
+      }
+    ]
+  },
+  "plan_generation_only": true
+}

@@ -1,0 +1,11 @@
+// 冒烟测试设计：4-bit 计数器
+module counter (
+    input  wire       clk,
+    input  wire       rst_n,
+    output reg  [3:0] count
+);
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) count <= 4'd0;
+        else        count <= count + 4'd1;
+    end
+endmodule

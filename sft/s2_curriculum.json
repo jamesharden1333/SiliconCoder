@@ -1,0 +1,74 @@
+{
+  "source": "Paper section 5.2 and Table 2",
+  "tiers": [
+    "easy",
+    "medium",
+    "hard",
+    "repaired"
+  ],
+  "tasks": [
+    3651,
+    519,
+    354,
+    164
+  ],
+  "with_replacement": true,
+  "interpolate": "linear over global steps",
+  "tier_percent_at_progress": {
+    "0": [
+      90,
+      6,
+      3,
+      1
+    ],
+    "1": [
+      55,
+      24,
+      15,
+      6
+    ],
+    "0.5": [
+      75,
+      14,
+      8,
+      3
+    ]
+  },
+  "phase_progress_bounds": [
+    0,
+    0.4,
+    0.75,
+    1
+  ],
+  "phase_samples_by_tier": [
+    [
+      3344,
+      366,
+      199,
+      72
+    ],
+    [
+      2504,
+      542,
+      317,
+      121
+    ],
+    [
+      1493,
+      535,
+      330,
+      130
+    ]
+  ],
+  "peak_lr": 0.0001,
+  "learning_rate_schedule": [
+    "warmup",
+    "stable",
+    "decay"
+  ],
+  "repair_loss_segments": [
+    "R1",
+    "T1",
+    "A1"
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "semiconductor-connected-qa-v13-cot",
+  "title": "V13 QA with optional post-verification thinking enrichment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "enrichment_contract_version",
+    "sample_id",
+    "base_v13",
+    "none_CoT",
+    "thinking_path",
+    "thinking",
+    "disposition",
+    "training"
+  ],
+  "properties": {
+    "enrichment_contract_version": {"const": "semiconductor-connected-qa-v13-cot"},
+    "sample_id": {"type": "string", "minLength": 1},
+    "base_v13": {"$ref": "connected_qa.schema.json"},
+    "none_CoT": {"type": "boolean"},
+    "thinking_path": {
+      "type": ["string", "null"],
+      "enum": ["q_only", "hack_long_thought", "leiyu", null]
+    },
+    "thinking": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["route", "status", "eligible_for_sft"],
+          "properties": {
+            "route": {"enum": ["q_only", "hack_long_thought", "leiyu"]},
+            "status": {"type": "string", "minLength": 1},
+            "eligible_for_sft": {"type": "boolean"}
+          }
+        }
+      ]
+    },
+    "disposition": {"enum": ["train", "audit_only"]},
+    "training": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eligible", "format", "messages"],
+      "properties": {
+        "eligible": {"type": "boolean"},
+        "format": {"enum": ["answer_only", "cot", "excluded"]},
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["role", "content"],
+            "properties": {
+              "role": {"enum": ["user", "assistant"]},
+              "content": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"none_CoT": {"const": true}}},
+      "then": {
+        "properties": {
+          "thinking_path": {"const": null},
+          "thinking": {"const": null}
+        }
+      },
+      "else": {
+        "properties": {
+          "thinking_path": {"type": "string"},
+          "thinking": {"type": "object"}
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {"properties": {"none_CoT": {"const": true}}},
+          {
+            "properties": {
+              "base_v13": {
+                "properties": {"split": {"const": "train"}},
+                "required": ["split"]
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "disposition": {"const": "train"},
+          "training": {
+            "properties": {
+              "eligible": {"const": true},
+              "format": {"const": "answer_only"},
+              "messages": {"minItems": 2, "maxItems": 2}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {"properties": {"none_CoT": {"const": true}}},
+          {
+            "properties": {
+              "base_v13": {
+                "properties": {"split": {"enum": ["validation", "test"]}},
+                "required": ["split"]
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "disposition": {"const": "audit_only"},
+          "training": {
+            "properties": {
+              "eligible": {"const": false},
+              "format": {"const": "excluded"},
+              "messages": {"maxItems": 0}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "base_v13": {
+            "properties": {"split": {"enum": ["validation", "test"]}},
+            "required": ["split"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "disposition": {"const": "audit_only"},
+          "training": {
+            "properties": {
+              "eligible": {"const": false},
+              "format": {"const": "excluded"},
+              "messages": {"maxItems": 0}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "thinking_path": {"const": "q_only"},
+          "thinking": {
+            "properties": {"status": {"const": "pass"}},
+            "required": ["status"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "thinking": {
+            "properties": {"eligible_for_sft": {"const": true}}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "thinking_path": {"const": "q_only"},
+          "thinking": {
+            "properties": {
+              "status": {
+                "enum": ["reject", "insufficient_reference", "error"]
+              }
+            },
+            "required": ["status"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "thinking": {
+            "properties": {"eligible_for_sft": {"const": false}}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "thinking_path": {"const": "q_only"}
+        }
+      },
+      "then": {
+        "properties": {
+          "thinking": {
+            "properties": {
+              "route": {"const": "q_only"},
+              "status": {
+                "enum": ["pass", "reject", "insufficient_reference", "error"]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "thinking_path": {"const": "hack_long_thought"},
+          "thinking": {
+            "properties": {"status": {"const": "generated"}},
+            "required": ["status"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "thinking": {
+            "properties": {"eligible_for_sft": {"const": true}}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "thinking_path": {"const": "hack_long_thought"},
+          "thinking": {
+            "properties": {"status": {"const": "error"}},
+            "required": ["status"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "thinking": {
+            "properties": {"eligible_for_sft": {"const": false}}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "thinking_path": {"const": "hack_long_thought"}
+        }
+      },
+      "then": {
+        "properties": {
+          "thinking": {
+            "properties": {
+              "route": {"const": "hack_long_thought"},
+              "status": {"enum": ["generated", "error"]}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "thinking_path": {"const": "leiyu"}
+        }
+      },
+      "then": {
+        "properties": {
+          "thinking": {
+            "properties": {
+              "route": {"const": "leiyu"},
+              "status": {"const": "not_implemented"},
+              "eligible_for_sft": {"const": false}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "training": {
+            "properties": {"eligible": {"const": true}},
+            "required": ["eligible"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "disposition": {"const": "train"},
+          "training": {
+            "properties": {
+              "format": {"enum": ["answer_only", "cot"]},
+              "messages": {"minItems": 2, "maxItems": 2}
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "disposition": {"const": "audit_only"},
+          "training": {
+            "properties": {
+              "format": {"const": "excluded"},
+              "messages": {"maxItems": 0}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {"properties": {"none_CoT": {"const": false}}},
+          {
+            "properties": {
+              "base_v13": {
+                "properties": {"split": {"const": "train"}},
+                "required": ["split"]
+              },
+              "thinking": {
+                "properties": {"eligible_for_sft": {"const": true}},
+                "required": ["eligible_for_sft"]
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "training": {
+            "properties": {
+              "eligible": {"const": true},
+              "format": {"const": "cot"}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {"properties": {"none_CoT": {"const": false}}},
+          {
+            "properties": {
+              "thinking": {
+                "properties": {"eligible_for_sft": {"const": false}},
+                "required": ["eligible_for_sft"]
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "training": {"properties": {"eligible": {"const": false}}}
+        }
+      }
+    }
+  ]
+}

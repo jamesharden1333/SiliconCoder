@@ -1,0 +1,16 @@
+apiVersion: zhiman.eval/v1alpha1
+kind: Workload
+metadata:
+  name: klayout-runset-validation
+spec:
+  evalType: EXECUTION
+  command: ["run"]
+  input:
+    mountPath: /workspace/input
+    readOnly: true
+  output:
+    mountPath: /workspace/output
+  resources:
+    cpu: "2"
+    memory: 1Gi
+  network: disabled

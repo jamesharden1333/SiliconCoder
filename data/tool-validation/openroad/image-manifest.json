@@ -1,0 +1,46 @@
+{
+  "schema": "zhiman.eval/image-manifest/1.0",
+  "image": {
+    "name": "openroad-workload",
+    "version": "26Q1-2938-g0e2d771c5e-orfs26Q2",
+    "evalType": "STATIC",
+    "resourceProfile": "cpu-4c4g",
+    "description": "Standalone OpenROAD Tcl and physical-design database validation."
+  },
+  "benchmarks": [
+    {
+      "key": "openroad-physical-design-script",
+      "name": "OpenROAD Physical Design Script",
+      "version": "26Q1-2938-g0e2d771c5e-orfs26Q2",
+      "description": "Execute run.tcl with the bundled Nangate45 platform.",
+      "selectionMode": "SINGLE",
+      "datasets": [
+        {
+          "name": "Physical Design Project",
+          "version": "1.0",
+          "evaluationMethod": "RULE",
+          "tags": [
+            "EDA",
+            "Physical Design",
+            "OpenROAD"
+          ],
+          "enabled": true,
+          "sortOrder": 0
+        }
+      ]
+    }
+  ],
+  "extensions": {
+    "platform": "linux/amd64",
+    "baseImage": "local/openroad-flow-workload:26Q2",
+    "sources": {
+      "openroad": {
+        "url": "https://github.com/The-OpenROAD-Project/OpenROAD",
+        "license": "BSD-3-Clause"
+      },
+      "orfs": {
+        "version": "26Q2"
+      }
+    }
+  }
+}

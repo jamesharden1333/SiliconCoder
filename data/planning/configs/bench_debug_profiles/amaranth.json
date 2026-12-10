@@ -1,0 +1,48 @@
+{
+  "name": "amaranth",
+  "background": "只接受真实Amaranth HDL模型，面向PyHDL-Eval。重点Elaboratable、Signal、m.d.comb/sync、时钟域、FSM和stream。存放于Amaranth目录的Migen/LiteX文件改用migen profile。",
+  "debug_presets": [
+    {
+      "name": "amaranth_shape_cast",
+      "candidate_types": [
+        "type_representation/wrong_signedness",
+        "data_computation/wrong_extension",
+        "data_computation/wrong_bit_slice"
+      ],
+      "invariant": "源实现含Amaranth Signal/Value运算。保持公开shape/端口，局部变更合法cast、切片或拼接；elaboration和Verilog导出通过后，用最高位、负数与截断边界测试语义。"
+    },
+    {
+      "name": "amaranth_domain_enable",
+      "candidate_types": [
+        "timing_semantics/wrong_existing_clock_domain",
+        "state_lifecycle/wrong_update_enable"
+      ],
+      "invariant": "仅在源码已有时钟域和合法域驱动证据下选择。局部改已有域引用或使能，不能引入未定义域/多驱动；不同域频率/相位或hold周期应产生确定性失配。无法数字复现的CDC风险不收录。"
+    },
+    {
+      "name": "amaranth_reset_priority",
+      "candidate_types": [
+        "state_lifecycle/wrong_reset_value",
+        "control_logic/wrong_priority"
+      ],
+      "invariant": "仅对已有reset/条件更新逻辑。复位值及与enable竞争的优先级按源码确定，合法局部常量/谓词变异；复位与请求同时发生、释放后首拍及普通周期验证。"
+    },
+    {
+      "name": "amaranth_fsm_transition",
+      "candidate_types": [
+        "control_logic/wrong_transition_condition",
+        "state_lifecycle/wrong_state_advance"
+      ],
+      "invariant": "可见FSM及合法目标状态必须完整。只改转移条件或已有目标状态，不新造状态名；用每个关键分支与连续事务trace检出输出或状态偏差。"
+    },
+    {
+      "name": "amaranth_stream_fifo",
+      "candidate_types": [
+        "control_logic/wrong_accept_condition",
+        "state_lifecycle/wrong_pointer_update",
+        "interface_connectivity/wrong_payload_mapping"
+      ],
+      "invariant": "存在stream/FIFO握手实现。接受、占用量、payload和valid对应正确；局部改使能/指针/兼容类型绑定。以背压、满空切换、连续不同payload验证，不让测试只观测计数而遗漏数据。"
+    }
+  ]
+}

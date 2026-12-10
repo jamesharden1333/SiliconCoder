@@ -1,0 +1,55 @@
+{
+  "extends": "../workflow.defaults.json",
+  "software": {
+    "name": "myhdl",
+    "source_root": "sources/myhdl",
+    "background": "真实MyHDL硬件模型，面向PyHDL-Eval。依据Signal/intbv/modbv、.next、always_comb/always_seq和ResetSignal的实际用法。普通Python生成器与MyHDL库内部代码须另审，不当DUT。",
+    "debug_presets": [
+      {
+        "name": "myhdl_intbv_range",
+        "candidate_types": [
+          "type_representation/wrong_signedness",
+          "data_computation/wrong_bit_slice",
+          "data_computation/wrong_wrap_condition"
+        ],
+        "invariant": "源码含intbv/modbv运算。保持合法值域与端口，局部改切片/符号计算/显式回绕条件；不能仅靠赋越界值触发Python异常。转换和仿真成功，再用边界值与非对称位型检出。"
+      },
+      {
+        "name": "myhdl_next_state_dependency",
+        "candidate_types": [
+          "state_lifecycle/wrong_old_state_dependency",
+          "state_lifecycle/wrong_next_value"
+        ],
+        "invariant": "存在Signal.next状态更新时选择。保留过程结构与合法赋值，局部改下一状态右值/源信号；以连续不同输入、状态反馈和保持周期验证，不能把.next删掉变成非法或非信号代码。"
+      },
+      {
+        "name": "myhdl_edge_reset",
+        "candidate_types": [
+          "timing_semantics/wrong_sampling_edge",
+          "state_lifecycle/wrong_reset_value",
+          "control_logic/wrong_reset_polarity"
+        ],
+        "invariant": "已有always_seq/边沿/ResetSignal语义可见。局部修改仍能转换的边沿、复位条件或值，保持公开接口；两边沿间变化的输入及复位释放trace检出。不得要求没有复位的设计提供复位行为。"
+      },
+      {
+        "name": "myhdl_comb_priority",
+        "candidate_types": [
+          "control_logic/wrong_branch_condition",
+          "control_logic/wrong_priority",
+          "interface_connectivity/wrong_result_mapping"
+        ],
+        "invariant": "源always_comb逻辑完整可见。只改变合法谓词/结果表达式，不破坏完整驱动和转换支持；测试同时成立条件、默认分支及单bit激励。"
+      },
+      {
+        "name": "myhdl_memory_counter",
+        "candidate_types": [
+          "data_computation/wrong_index",
+          "control_logic/wrong_boundary_condition",
+          "state_lifecycle/wrong_update_enable"
+        ],
+        "invariant": "已有数组存储/计数逻辑时使用。局部改合法地址、终止边界或使能；首末地址、绕回、连续访问区分golden和buggy。仍须在MyHDL仿真及导出RTL后复核。"
+      }
+    ]
+  },
+  "plan_generation_only": true
+}

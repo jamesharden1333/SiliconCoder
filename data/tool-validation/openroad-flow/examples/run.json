@@ -1,0 +1,7 @@
+{
+  "schema": "zhiman.eval/openroad-flow-run/1.0",
+  "benchmark": "openroad-rtl-to-gds",
+  "cases": [
+    {"caseId": "counter", "design": "counter"}
+  ]
+}

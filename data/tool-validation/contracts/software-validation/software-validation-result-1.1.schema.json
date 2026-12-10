@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zhiman.ai/schemas/software-validation-result-1.1.json",
+  "title": "Software validation CLI result",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema", "status", "exit_code", "software", "version", "platform", "duration_ms", "summary", "tests", "errors", "artifact", "log"],
+  "properties": {
+    "schema": {"const": "zhiman.eval/software-validation-result/1.1"},
+    "status": {"enum": ["succeeded", "failed"]},
+    "exit_code": {"type": "integer", "minimum": 0, "maximum": 255},
+    "software": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "minLength": 1},
+    "platform": {"const": "linux/amd64"},
+    "duration_ms": {"type": "integer", "minimum": 0},
+    "output_directory": {"type": "string", "minLength": 1},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "passed", "failed", "skipped"],
+      "properties": {
+        "total": {"type": "integer", "minimum": 0},
+        "passed": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0},
+        "skipped": {"type": "integer", "minimum": 0}
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["name", "status"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "status": {"enum": ["passed", "failed", "skipped"]},
+          "duration_ms": {"type": "integer", "minimum": 0},
+          "message": {"type": "string"}
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["type", "message"],
+        "properties": {
+          "type": {"type": "string", "minLength": 1},
+          "message": {"type": "string", "minLength": 1},
+          "test": {"type": "string"},
+          "file": {"type": "string"},
+          "line": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "artifact": {"type": ["string", "null"]},
+    "log": {"type": ["string", "null"]},
+    "workload_result": {"type": ["string", "null"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "succeeded"}}},
+      "then": {"properties": {"exit_code": {"const": 0}}},
+      "else": {"properties": {"exit_code": {"minimum": 1}}}
+    }
+  ]
+}

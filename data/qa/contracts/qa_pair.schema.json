@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "blueprint-qa-v1",
+  "title": "blueprint-qa-v1 Question + Answer 记录",
+  "description": "QA 生成与题面对齐后的业务记录（信封 payload）。Question 冻结语义：题面在 Answer 修复循环中保持字节级不变，以 question_sha256 固定。",
+  "type": "object",
+  "required": [
+    "sample_id",
+    "task_id",
+    "software",
+    "version",
+    "mode",
+    "blueprint",
+    "qa",
+    "status"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "sample_id": {
+      "type": "string",
+      "pattern": "^guide-[a-z0-9-]+$",
+      "description": "样本 ID：`guide-{software}-{task_id 小写后缀}`。"
+    },
+    "task_id": { "type": "string", "pattern": "^GUIDE-(GH|VE|YO|KL)-[0-9]{4}$" },
+    "software": { "type": "string", "enum": ["ghdl", "verilator", "yosys", "klayout"] },
+    "version": { "type": "string" },
+    "mode": { "type": "string", "enum": ["single", "composite"] },
+    "node_ids": { "type": "array", "items": { "type": "string" } },
+    "source_chunk_ids": { "type": "array", "items": { "type": "string" } },
+    "context_chunk_ids": { "type": "array", "items": { "type": "string" } },
+    "blueprint": { "$ref": "guide-blueprint-v2" },
+    "qa": {
+      "type": "object",
+      "required": ["question", "answer", "language", "answer_files"],
+      "additionalProperties": true,
+      "properties": {
+        "question": { "type": "string", "minLength": 1 },
+        "question_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "冻结题面的 UTF-8 字节 sha256；修复轮次间比对用。"
+        },
+        "answer": { "type": "string", "minLength": 1 },
+        "answer_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "language": { "type": "string", "enum": ["zh", "en"] },
+        "answer_files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path"],
+            "properties": {
+              "path": { "type": "string" },
+              "content_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+            }
+          },
+          "description": "从 answer 代码 fence 物化出的文件清单；必须与 project_contract.answer_files 集合一致（审计脚本校验）。"
+        }
+      }
+    },
+    "question_verification": {
+      "type": ["object", "null"],
+      "required": ["status"],
+      "additionalProperties": true,
+      "properties": {
+        "schema_version": { "type": "string" },
+        "status": { "type": "string", "enum": ["pass", "fail"] },
+        "question_verdict": { "type": "string" },
+        "summary": { "type": "string" },
+        "issues": { "type": "array", "items": { "type": "object" } },
+        "verifier_model": { "type": "string" }
+      }
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["attempt", "stage", "status"],
+        "properties": {
+          "attempt": { "type": "integer", "minimum": 1 },
+          "stage": { "type": "string", "enum": ["generation", "leakage", "question_verify", "code_validate", "repair", "judge"] },
+          "region": { "type": "string", "enum": ["domestic", "overseas"] },
+          "pool": { "type": "string", "description": "区域内的提供方/池标注（如 qwen）；legacy `overseas-qwen` 由 shim 拆分为 region=overseas + pool=qwen。" },
+          "status": { "type": "string" },
+          "elapsed_seconds": { "type": "number", "minimum": 0 },
+          "usage": { "type": "object" }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "question_pass",
+        "blueprint_feedback",
+        "qa_regeneration_exhausted",
+        "code_validation_pass",
+        "code_validation_fail",
+        "repaired",
+        "judges_pass",
+        "dropped"
+      ],
+      "description": "终态进 outcome_counts；中间态只允许出现在 running 中的 records/。"
+    },
+    "attempts_used": { "type": "integer", "minimum": 1 }
+  }
+}

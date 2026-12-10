@@ -1,0 +1,49 @@
+{
+  "schema": "zhiman.k3-qa-authoring-prompt/v1",
+  "version": "k3-qa-authoring-v3.5-acceptance-witness-20260913",
+  "date": "2026-09-13",
+  "model": "kimi-k3",
+  "modes": [
+    "first_pass_generation",
+    "joint_rewrite"
+  ],
+  "review_alignment": "qa-only-qwen-v4.3",
+  "output_fields": [
+    "question",
+    "answer",
+    "task_type",
+    "evidence"
+  ],
+  "rewrite_scopes": [
+    "question_contract",
+    "gt_answer",
+    "gt_answer_format",
+    "evidence_gap",
+    "context_assembly",
+    "other"
+  ],
+  "principles": [
+    "standalone_question",
+    "literal_question_is_contract",
+    "gt_answer_correctness",
+    "verified_exact_evidence",
+    "all_findings_one_rewrite",
+    "full_qa_post_rewrite_self_check"
+  ],
+  "refinements": [
+    "blocking_finding_reproduce_or_reject",
+    "combinational_dependency_cycle_check",
+    "systemverilog_legal_construct_false_positive_guard",
+    "immediate_pre_output_release_gate",
+    "explicit_combinational_feedback_pattern",
+    "teacher_excerpt_not_correctness_oracle",
+    "pre_generation_contract_consistency_gate",
+    "blocked_evidence_on_unsatisfiable_question",
+    "target_identity_preservation_gate",
+    "no_renamed_feature_wrapper",
+    "authoritative_entry_metadata",
+    "rewrite_acceptance_witness",
+    "closed_world_evidence_provenance",
+    "authoritative_code_block_rescan"
+  ]
+}

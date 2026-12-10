@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://code-qa-pipeline.local/schemas/user_guide_pipeline_config.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "providers",
+    "software_validation"
+  ],
+  "properties": {
+    "providers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generation",
+        "judge",
+        "repair"
+      ],
+      "properties": {
+        "generation": {
+          "$ref": "pipeline_config.schema.json#/$defs/provider"
+        },
+        "judge": {
+          "$ref": "pipeline_config.schema.json#/$defs/provider"
+        },
+        "repair": {
+          "$ref": "pipeline_config.schema.json#/$defs/provider"
+        }
+      }
+    },
+    "software_validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "cli",
+            "mock"
+          ]
+        },
+        "check_mode": {
+          "enum": [
+            "execution",
+            "syntax_only"
+          ]
+        },
+        "image": {
+          "type": "string",
+          "pattern": "@sha256:[0-9a-f]{64}$"
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "software": {
+          "const": "klayout-runset"
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "preflight_timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        },
+        "mock_passed": {
+          "type": "boolean"
+        },
+        "mock_summary": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "check_mode"
+            ],
+            "properties": {
+              "check_mode": {
+                "const": "syntax_only"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "image"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "cli"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "command",
+              "software"
+            ]
+          }
+        }
+      ]
+    },
+    "max_repair_attempts": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "output_dir": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256
+    },
+    "verification_scope": {
+      "enum": [
+        "answer_only",
+        "answer_and_cot"
+      ],
+      "default": "answer_only"
+    },
+    "answer_verify_mode": {
+      "type": "string",
+      "enum": [
+        "combined_once"
+      ],
+      "default": "combined_once"
+    }
+  }
+}

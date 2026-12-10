@@ -1,0 +1,9 @@
+{
+  "pipeline_version": "V13",
+  "primary_preprocess": {
+    "tree_root": "data/trees/v3",
+    "raw_chunk_metadata": "data/mappings/v8.tar.gz",
+    "output_dir": "data/datasets/primary"
+  },
+  "runtime_dataset": "data/datasets/primary/dataset.json"
+}

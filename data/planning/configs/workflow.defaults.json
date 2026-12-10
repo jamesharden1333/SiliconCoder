@@ -1,0 +1,20 @@
+{
+  "run_root": "work/{software}/workflow",
+  "summary_config": "config.summary-generation.json",
+  "workers": {
+    "filter": 32,
+    "summary": 32,
+    "model": 2
+  },
+  "minimum_code_lines": 20,
+  "model_timeout": 1200,
+  "source_chars": 48000,
+  "routing_batch_size": 20,
+  "planning_batch_size": 3,
+  "taxonomy_batch_size": 100,
+  "targets": null,
+  "selection_mode": "available",
+  "model_api": null,
+  "model_backend": "codex",
+  "codex": "codex"
+}

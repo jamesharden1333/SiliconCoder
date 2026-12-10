@@ -1,0 +1,8 @@
+{
+  "extends": "../workflow.defaults.json",
+  "software": {
+    "name": "yosys",
+    "source_root": "sources/yosys"
+  },
+  "plan_generation_only": true
+}

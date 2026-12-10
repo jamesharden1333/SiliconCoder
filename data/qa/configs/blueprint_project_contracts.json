@@ -1,0 +1,149 @@
+{
+  "schema_version": "blueprint-project-contracts-v2",
+  "invariant": "Every mutable project file is delivered by the student. Harness-owned files must come from a versioned fixture declared by validator_route and fixture_id.",
+  "routes": {
+    "klayout-runset": {
+      "tier": 0,
+      "fixture_id": "klayout-runset-minimal-v1",
+      "provided_files": ["input.oas", "schematic.cdl"],
+      "validator_files": ["klayout-runset/validate.sh"],
+      "answer_suffixes": [".drc", ".lvs", ".rb", ".py", ".lym"],
+      "max_files": 1
+    },
+    "yosys": {
+      "tier": 0,
+      "provided_files": [],
+      "generated_files": ["run.json"],
+      "validator_files": ["yosys/validate.sh"],
+      "answer_suffixes": [".v", ".sv"],
+      "max_files": 1
+    },
+    "yosys-script": {
+      "tier": 2,
+      "fixture_id": "yosys-script-basic-v1",
+      "provided_files": ["design.v"],
+      "validator_files": ["yosys-script/validate.sh"],
+      "answer_suffixes": [".ys"],
+      "max_files": 1
+    },
+    "verilator": {
+      "tier": 1,
+      "provided_files": [],
+      "validator_files": ["verilator/validate.sh"],
+      "answer_suffixes": [".v", ".sv", ".txt"],
+      "max_files": 3
+    },
+    "ghdl-vunit": {
+      "tier": 1,
+      "provided_files": [],
+      "validator_files": ["ghdl-vunit/validate.sh"],
+      "answer_suffixes": [".vhd", ".vhdl"],
+      "max_files": 2
+    }
+  },
+  "defaults": {
+    "KLayout": {
+      "validator_route": "klayout-runset",
+      "fixture_id": "klayout-runset-minimal-v1",
+      "working_directory": ".",
+      "entrypoint": "klayout-runset/validate.sh <student runset> --output out",
+      "context_files": [
+        {"path": "input.oas", "role": "fixed minimal layout input", "provided_by": "harness", "visible_in_question": true, "mutable": false},
+        {"path": "schematic.cdl", "role": "fixed CMOS inverter reference netlist for LVS tasks", "provided_by": "harness", "visible_in_question": true, "mutable": false}
+      ],
+      "answer_files": [
+        {"path": "answer.<task-suffix>", "path_pattern": "answer.*", "role": "student runset selected by task semantics", "required": true, "allowed_suffixes": [".drc", ".lvs", ".rb", ".py", ".lym"]}
+      ],
+      "max_files": 1,
+      "output_artifacts": [
+        {"path": "out/workload-result.json", "role": "execution result"},
+        {"path": "out/klayout-execution.log", "role": "execution log"}
+      ]
+    },
+    "Yosys": {
+      "validator_route": "yosys",
+      "working_directory": "input",
+      "entrypoint": "yosys/validate.sh <student RTL> --top <declared top> --output out",
+      "context_files": [],
+      "answer_files": [
+        {"path": "answer.sv", "role": "student RTL", "required": true, "allowed_suffixes": [".v", ".sv"]}
+      ],
+      "max_files": 1,
+      "output_artifacts": [
+        {"path": "out/workload-result.json", "role": "synthesis result"},
+        {"path": "out/native/case-000000/netlist.v", "role": "synthesized netlist"}
+      ]
+    },
+    "Verilator": {
+      "validator_route": "verilator",
+      "working_directory": "input",
+      "entrypoint": "verilator/validate.sh <student source directory> --output out",
+      "context_files": [],
+      "answer_files": [
+        {"path": "answer.sv", "role": "student DUT or self-contained top", "required": true, "allowed_suffixes": [".v", ".sv"]}
+      ],
+      "max_files": 3,
+      "output_artifacts": [
+        {"path": "out/workload-result.json", "role": "lint, build, and optional simulation result"}
+      ]
+    },
+    "GHDL": {
+      "validator_route": "ghdl-vunit",
+      "working_directory": "input",
+      "entrypoint": "ghdl-vunit/validate.sh <student source directory> --output out",
+      "context_files": [],
+      "answer_files": [
+        {"path": "answer.vhd", "role": "student VHDL design unit", "required": true, "allowed_suffixes": [".vhd", ".vhdl"]},
+        {"path": "tb_answer.vhd", "role": "student VUnit testbench with at least one discovered testcase", "required": true, "allowed_suffixes": [".vhd", ".vhdl"]}
+      ],
+      "max_files": 2,
+      "output_artifacts": [
+        {"path": "out/workload-result.json", "role": "VUnit execution result"},
+        {"path": "out/native/case-000000/xunit.xml", "role": "xUnit report containing at least one testcase"}
+      ]
+    },
+    "cocotb": {
+      "validator_route": "cocotb",
+      "working_directory": "input",
+      "entrypoint": "cocotb/validate.sh <student project directory> --output out",
+      "context_files": [],
+      "answer_files": [
+        {"path": "answer.py", "role": "student cocotb test", "required": true, "allowed_suffixes": [".py"]},
+        {"path": "dut.sv", "role": "student DUT", "required": true, "allowed_suffixes": [".v", ".sv", ".vhd", ".vhdl"]},
+        {"path": "project.json", "role": "student project manifest", "required": true, "allowed_suffixes": [".json"]}
+      ],
+      "max_files": 5
+    },
+    "OpenFOAM": {
+      "validator_route": "openfoam",
+      "fixture_id": "openfoam-lid-cavity-v1",
+      "working_directory": "case",
+      "entrypoint": "openfoam/validate.sh case --output out",
+      "context_files": [
+        {"path": "system/controlDict", "role": "fixture solver control", "provided_by": "harness", "visible_in_question": true, "mutable": false},
+        {"path": "system/blockMeshDict", "role": "fixture mesh definition", "provided_by": "harness", "visible_in_question": true, "mutable": false}
+      ],
+      "answer_files": [
+        {"path": "0/U", "role": "student field file", "required": false},
+        {"path": "0/p", "role": "student field file", "required": false}
+      ],
+      "max_files": 8
+    },
+    "OpenROAD": {
+      "validator_route": "openroad-flow",
+      "working_directory": "flow",
+      "entrypoint": "make DESIGN_CONFIG=<declared config>",
+      "context_files": [{"path": "config.mk", "role": "fixed flow and platform configuration", "provided_by": "harness", "visible_in_question": true, "mutable": false}],
+      "answer_files": [{"path": "config.tcl", "role": "student flow script", "required": true, "allowed_suffixes": [".tcl", ".v", ".sv"]}],
+      "max_files": 6
+    },
+    "Magic VLSI": {
+      "validator_route": "magic",
+      "working_directory": "input",
+      "entrypoint": "magic -dnull -noconsole < deck.tcl",
+      "context_files": [{"path": "scmos.tech", "role": "fixed technology file", "provided_by": "harness", "visible_in_question": true, "mutable": false}],
+      "answer_files": [{"path": "answer.mag", "role": "student layout", "required": true, "allowed_suffixes": [".mag", ".tcl"]}],
+      "max_files": 3
+    }
+  }
+}

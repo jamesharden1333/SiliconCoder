@@ -1,0 +1,52 @@
+{
+  "extends": "../workflow.defaults.json",
+  "software": {
+    "name": "synopsys_vcs",
+    "source_root": "sources/synopsys_vcs",
+    "background": "本profile用于Synopsys_VCS来源池中真实Verilog/SystemVerilog设计及已明确验证职责的时序代码，面向RTLLM-v2、ArchXBench、ChipBench。VCS是验收工具而非实现语言；Scala、构建脚本、测试平台不能自动按RTL设计出题。",
+    "debug_presets": [
+      {
+        "name": "vcs_rtl_event_sampling",
+        "candidate_types": [
+          "timing_semantics/wrong_sampling_edge",
+          "timing_semantics/wrong_cycle_alignment"
+        ],
+        "invariant": "仅当可见RTL包含相应边沿或流水寄存器时选择。输入采样、数据与valid在约定周期对齐；只做仍可编译的局部边沿/级选择变异。用连续不同数据及相邻周期valid trace区分golden和buggy；不制造仿真调度竞态或修改testbench预期。"
+      },
+      {
+        "name": "vcs_rtl_assignment_priority",
+        "candidate_types": [
+          "state_lifecycle/wrong_update_priority",
+          "state_lifecycle/wrong_old_state_dependency"
+        ],
+        "invariant": "仅在可见顺序赋值或非阻塞赋值的状态更新中选择。下一状态使用约定的旧状态和分支优先级；可局部改条件/右值，不以无确定行为的竞态充当缺陷。复位与使能/请求同时发生的确定性trace应杀死变异。"
+      },
+      {
+        "name": "vcs_rtl_arithmetic_width",
+        "candidate_types": [
+          "type_representation/wrong_signedness",
+          "data_computation/wrong_bit_slice",
+          "data_computation/wrong_operator"
+        ],
+        "invariant": "仅作用于真实RTL算术通路。保持接口和结果位宽契约，局部变更符号转换、切片或运算而保持合法语法；以负数、进位、截断边界和正常数值比对原实现。不要求原实现未支持的特殊值。"
+      },
+      {
+        "name": "vcs_rtl_handshake_commit",
+        "candidate_types": [
+          "control_logic/wrong_accept_condition",
+          "state_lifecycle/wrong_state_advance"
+        ],
+        "invariant": "仅当真实设计存在ready/valid或请求完成协议时选择。事务只在协议允许时提交，停顿时状态/数据按原实现保持；局部变更接受条件或更新使能。用背压、连续请求、解除停顿trace检出丢失/重复提交，不凭空添加协议。"
+      },
+      {
+        "name": "vcs_rtl_reset_fsm",
+        "candidate_types": [
+          "control_logic/wrong_transition_condition",
+          "state_lifecycle/wrong_reset_value"
+        ],
+        "invariant": "可见FSM/复位逻辑必须完整。复位值、转移条件和输出符合真实RTL；局部变异保持端口与状态编码合法。用复位后首拍、转移边界及重复事件trace验证；不改状态声明造成编译错误。"
+      }
+    ]
+  },
+  "plan_generation_only": true
+}

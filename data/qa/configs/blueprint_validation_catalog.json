@@ -1,0 +1,237 @@
+{
+  "schema_version": "zhiman.blueprint-validation-catalog-v1",
+  "software_profiles": [
+    {
+      "software": "Yosys",
+      "category": "05 综合、DFT与物理实现",
+      "user_guide_url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/synthesis/fsm.html",
+      "chunk_strategy": "按目录、主题页面和完整任务切分；综合原理以 FSM detection/extraction/optimization 等处理阶段为单元，命令参考以单个命令为单元。",
+      "validator_route": [
+        "yosys",
+        "verilator"
+      ],
+      "verification_level": "execution_semantic_when_harness_available"
+    },
+    {
+      "software": "OpenROAD",
+      "category": "05 综合、DFT与物理实现",
+      "user_guide_url": "https://openroad.readthedocs.io/en/latest/",
+      "chunk_strategy": "区分 OpenROAD 工具文档与 OpenROAD Flow 流程文档，再按单个命令知识点或完整操作任务切分。",
+      "validator_route": [
+        "openroad-flow"
+      ],
+      "verification_level": "execution_artifact"
+    },
+    {
+      "software": "Verilator",
+      "category": "04 功能与形式验证",
+      "user_guide_url": "https://verilator.org/guide/latest/",
+      "chunk_strategy": "用户指南按单个功能主题或完整任务切分；参数参考按单个选项切分；告警参考按单个告警代码切分。",
+      "validator_route": [
+        "verilator",
+        "yosys"
+      ],
+      "verification_level": "execution_semantic"
+    },
+    {
+      "software": "GHDL",
+      "category": "04 功能与形式验证",
+      "user_guide_url": "https://ghdl.github.io/ghdl/",
+      "chunk_strategy": "Quick Start 保留设计、分析、展开、运行命令及结果；命令参考按单个命令或选项切分。",
+      "validator_route": [
+        "ghdl-vunit"
+      ],
+      "verification_level": "execution_semantic"
+    },
+    {
+      "software": "cocotb",
+      "category": "04 功能与形式验证",
+      "user_guide_url": "https://docs.cocotb.org/en/stable/quickstart.html",
+      "chunk_strategy": "按目录节点、主题页面、知识点或完整操作任务切分。",
+      "validator_route": [
+        "cocotb"
+      ],
+      "verification_level": "execution_semantic"
+    },
+    {
+      "software": "GTKWave",
+      "category": "04 功能与形式验证",
+      "user_guide_url": "https://gtkwave.sourceforge.net/gtkwave.pdf",
+      "chunk_strategy": "按目录、主题页面和完整任务切分，清除页眉、页脚、页码和索引。",
+      "validator_route": [
+        "gtkwave"
+      ],
+      "verification_level": "execution_parse_roundtrip"
+    },
+    {
+      "software": "OpenTAP",
+      "category": "10 成品测试、可靠性与出货",
+      "user_guide_url": "https://doc.opentap.io/User%20Guide/Introduction/Readme.html",
+      "chunk_strategy": "按目录节点、主题页面、知识点或完整操作任务切分。",
+      "validator_route": [
+        "opentap"
+      ],
+      "verification_level": "execution_limited_steps"
+    },
+    {
+      "software": "LabVIEW",
+      "category": "09 晶圆测试与封装；Final Test 和可靠性台架归入 10",
+      "user_guide_url": "https://www.ni.com/docs/en-US/bundle/labview/page/user-manual-welcome.html",
+      "chunk_strategy": "按主题页面和完整操作任务切分；GUI 操作节点降低 Coding QA 权重。",
+      "validator_route": [
+        "labview-source-contract"
+      ],
+      "verification_level": "offline_contract_only"
+    },
+    {
+      "software": "COMSOL Multiphysics",
+      "category": "02 器件、工艺研发与PDK",
+      "user_guide_url": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/COMSOL_ProgrammingReferenceManual.pdf",
+      "chunk_strategy": "保持方法说明、语法、参数约束、属性表及 Java/MATLAB 示例完整，避免整页长表成为单个 chunk。",
+      "validator_route": [
+        "comsol-project-preflight"
+      ],
+      "verification_level": "offline_preflight_only"
+    },
+    {
+      "software": "OpenFOAM",
+      "category": "09 晶圆测试与封装",
+      "user_guide_url": "https://www.openfoam.com/documentation/user-guide",
+      "chunk_strategy": "按完整操作任务切分；附录中的 Solver、Utility、Boundary Condition 按单个对象独立切分。",
+      "validator_route": [
+        "openfoam"
+      ],
+      "verification_level": "execution_with_numeric_invariant"
+    },
+    {
+      "software": "KLayout",
+      "category": "06 Signoff与Tape-out",
+      "user_guide_url": "https://www.klayout.de/doc-qt5/manual/index.html",
+      "chunk_strategy": "用户手册按单一任务切分；DRC/LVS 参考按单个对象或方法切分，保留 Usage、参数约束和示例。",
+      "validator_route": [
+        "klayout"
+      ],
+      "verification_level": "execution_parse_roundtrip"
+    },
+    {
+      "software": "Magic VLSI",
+      "category": "06 Signoff与Tape-out",
+      "user_guide_url": "https://opencircuitdesign.com/magic/userguide.html",
+      "chunk_strategy": "Command Reference 按单个命令切分；Tutorial 按完整操作任务切分。",
+      "validator_route": [
+        "magic"
+      ],
+      "verification_level": "execution_drc_roundtrip"
+    },
+    {
+      "software": "Netgen",
+      "category": "06 Signoff与Tape-out",
+      "user_guide_url": "https://opencircuitdesign.com/netgen/reference.html",
+      "chunk_strategy": "按目录、主题页面、单个命令知识点或完整操作任务切分。",
+      "validator_route": [
+        "documentation-grounding",
+        "static-command-check"
+      ],
+      "verification_level": "static_grounded"
+    },
+    {
+      "software": "DEVSIM",
+      "category": "02 器件、工艺研发与PDK",
+      "user_guide_url": "https://devsim.net/gettingstarted.html",
+      "chunk_strategy": "按目录、主题页面、API 知识点或完整操作任务切分。",
+      "validator_route": [
+        "documentation-grounding",
+        "python-static-check"
+      ],
+      "verification_level": "static_grounded"
+    },
+    {
+      "software": "Gmsh",
+      "category": "02 器件、工艺研发与PDK",
+      "user_guide_url": "https://gmsh.info/doc/texinfo/",
+      "chunk_strategy": "按目录、教程任务、API 调用对象和完整代码示例切分。",
+      "validator_route": [
+        "documentation-grounding",
+        "gmsh-parse-check"
+      ],
+      "verification_level": "static_grounded"
+    },
+    {
+      "software": "OpenVAF",
+      "category": "02 器件、工艺研发与PDK",
+      "user_guide_url": "https://openvaf.semimod.de/docs/",
+      "chunk_strategy": "按目录、主题页面、命令或完整操作任务切分，并保持版本元数据。",
+      "validator_route": [
+        "documentation-grounding",
+        "static-command-check"
+      ],
+      "verification_level": "static_grounded"
+    },
+    {
+      "software": "Semi-ATE STDF",
+      "category": "09 晶圆测试与封装",
+      "user_guide_url": "https://semi-ate.github.io/Semi-ATE/",
+      "chunk_strategy": "按目录、主题页面和完整操作任务切分；STDF 任务优先采用 stdf_pages.tsv 标出的页面。",
+      "validator_route": [
+        "documentation-grounding",
+        "python-static-check"
+      ],
+      "verification_level": "static_grounded"
+    },
+    {
+      "software": "secsgem",
+      "category": "07 晶圆制造与生产执行；08 量测、过程控制与良率",
+      "user_guide_url": "https://secsgem.readthedocs.io/en/latest/",
+      "chunk_strategy": "按目录、协议主题、API 知识点和完整操作任务切分。",
+      "validator_route": [
+        "documentation-grounding",
+        "python-static-check"
+      ],
+      "verification_level": "static_grounded"
+    },
+    {
+      "software": "secs4net",
+      "category": "07 晶圆制造与生产执行",
+      "user_guide_url": "https://mkjeff.github.io/secs4net/",
+      "chunk_strategy": "按目录、协议主题、单个 API 或端到端通信任务切分。",
+      "validator_route": [
+        "documentation-grounding",
+        "dotnet-static-check"
+      ],
+      "verification_level": "static_grounded"
+    },
+    {
+      "software": "Synopsys Sentaurus TCAD",
+      "category": "02 器件、工艺研发与PDK",
+      "user_guide_url": "https://www.researchgate.net/profile/Nabil-Ashraf/post/How-to-control-the-slope-of-output-characteristicsId-Vd-of-a-GAA-nanowire-FET-which-shows-flat-saturated-region/attachment/5de3c15bcfe4a777d4f64432/AS%3A831293646458882%401575207258619/download/Synopsis_Sentaurus_user_manual.pdf",
+      "chunk_strategy": "Training 按完整操作任务切分；K-2015.06 Device User Guide 按单个命令、模型、参数或机制切分。",
+      "validator_route": [
+        "documentation-grounding",
+        "sentaurus-static-check"
+      ],
+      "verification_level": "static_grounded_pending_license_review"
+    },
+    {
+      "software": "Silvaco TCAD",
+      "category": "02 器件、工艺研发与PDK",
+      "user_guide_url": "https://silvaco.com/zh-hans/technical-library/",
+      "chunk_strategy": "按单个命令、语法、参数、示例或完整 DeckBuild 操作任务切分。",
+      "validator_route": [
+        "documentation-grounding",
+        "deckbuild-static-check"
+      ],
+      "verification_level": "static_grounded_pending_license_review"
+    },
+    {
+      "software": "NI TestStand",
+      "category": "09 晶圆测试与封装",
+      "user_guide_url": "https://www.ni.com/docs/zh-CN/bundle/teststand/page/getting-started-with-teststand.html",
+      "chunk_strategy": "按目录、API/步骤类型、单个知识点或完整自动测试任务切分。",
+      "validator_route": [
+        "documentation-grounding",
+        "teststand-static-check"
+      ],
+      "verification_level": "static_grounded"
+    }
+  ]
+}

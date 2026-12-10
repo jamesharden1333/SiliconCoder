@@ -1,0 +1,10 @@
+{
+  "schema": "zhiman.eval/ghdl-compile-run/1.0",
+  "benchmark": "ghdl-compile",
+  "cases": [
+    {
+      "caseId": "counter",
+      "files": ["counter/counter.vhd", "counter/tb_counter.vhd"]
+    }
+  ]
+}

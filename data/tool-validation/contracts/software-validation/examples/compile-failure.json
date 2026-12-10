@@ -1,0 +1,31 @@
+{
+  "schema": "zhiman.eval/software-validation-result/1.2",
+  "status": "failed",
+  "exit_code": 1,
+  "software": "cocotb",
+  "version": "2.0.1+axi-0.1.28",
+  "platform": "linux/amd64",
+  "duration_ms": 180,
+  "validation_level": "compile_execution",
+  "semantic_validation": "not_performed",
+  "summary": {"total": 1, "passed": 0, "failed": 1, "skipped": 0},
+  "tests": [{"name": "cocotb-validation", "status": "failed"}],
+  "errors": [{
+    "type": "CalledProcessError",
+    "message": "HDL compilation returned non-zero exit status 2",
+    "file": "broken.v",
+    "line": 1
+  }],
+  "failure": {
+    "category": "code_error",
+    "domain": "answer",
+    "type": "compile_error",
+    "retryable": false,
+    "responsible_party": "answer",
+    "summary": "The submitted HDL failed compilation.",
+    "evidence": ["broken.v:1: HDL compilation returned non-zero exit status 2"],
+    "recommended_route": "repair_answer"
+  },
+  "artifact": null,
+  "log": null
+}

@@ -1,0 +1,232 @@
+{
+  "version": "software_prompt_routes_v3_20261008",
+  "prompt_root": ".",
+  "source_root": "./sources",
+  "task_types": [
+    "code_completion",
+    "module_implementation",
+    "feature_implementation"
+  ],
+  "selection_policy": {
+    "order": [
+      "inspect_actual_framework_and_artifact",
+      "apply_framework_override",
+      "match_benchmark_capability",
+      "check_requested_task_boundary",
+      "load_prompt"
+    ],
+    "multiple_matches": "Respect an explicit compatible requested_benchmark; otherwise use the most specific source-supported capability route. If equally specific candidates remain, record candidates and leave benchmark unresolved; do not randomly choose or emit duplicate tasks.",
+    "no_match": "unassigned; do not force a task from directory membership",
+    "default_benchmark_meaning": "A starting candidate after framework/artifact checks, not automatic acceptance or coverage proof.",
+    "execution": "routing configuration only; existing workflow runner is not modified"
+  },
+  "benchmark_prompt_sets": {
+    "rtllm_v2": {
+      "code_completion": "assembled/code_completion__rtllm_v2.md",
+      "module_implementation": "assembled/module_implementation__rtllm_v2.md",
+      "feature_implementation": "assembled/feature_implementation__rtllm_v2.md"
+    },
+    "archxbench": {
+      "code_completion": "assembled/code_completion__archxbench.md",
+      "module_implementation": "assembled/module_implementation__archxbench.md",
+      "feature_implementation": "assembled/feature_implementation__archxbench.md"
+    },
+    "chipbench": {
+      "code_completion": "assembled/code_completion__chipbench.md",
+      "module_implementation": "assembled/module_implementation__chipbench.md",
+      "feature_implementation": "assembled/feature_implementation__chipbench.md"
+    },
+    "pyhdl_eval": {
+      "code_completion": "assembled/code_completion__pyhdl_eval.md",
+      "module_implementation": "assembled/module_implementation__pyhdl_eval.md",
+      "feature_implementation": "assembled/feature_implementation__pyhdl_eval.md"
+    },
+    "rule2drc": {
+      "code_completion": "assembled/code_completion__rule2drc.md",
+      "module_implementation": "assembled/module_implementation__rule2drc.md",
+      "feature_implementation": "assembled/feature_implementation__rule2drc.md"
+    },
+    "netlistbench": {
+      "code_completion": "assembled/code_completion__netlistbench.md",
+      "module_implementation": "assembled/module_implementation__netlistbench.md",
+      "feature_implementation": "assembled/feature_implementation__netlistbench.md"
+    }
+  },
+  "shared_rtl_capability_routes": [
+    {
+      "benchmark": "chipbench",
+      "subtasks": [
+        "cpu_ip",
+        "rtl_with_dependencies"
+      ],
+      "when": "Actual CPU IP semantics or a required supplied-submodule integration contract is the primary target; an arbitrary hierarchical module is not automatically CPU IP."
+    },
+    {
+      "benchmark": "archxbench",
+      "when": "Specific hierarchical/complex arithmetic, iterative numeric, floating-point DSP, FFT/FIR/DCT, convolution, systolic/quantized GEMM or AES capability is supported by visible implementation; select actual level and A capability IDs."
+    },
+    {
+      "benchmark": "rtllm_v2",
+      "when": "Basic arithmetic, FIFO/memory, FSM/counter, pipeline, synchronization/pulse/clock or serialization/width-conversion module behavior is the primary target; select R capability IDs."
+    },
+    {
+      "benchmark": "pyhdl_eval",
+      "subtasks": [
+        "explicit_verilog_control"
+      ],
+      "when": "Only when explicitly assigned as Verilog control for one of the 19 PyHDL subclasses; REQUEST.subtask must use that subclass, not this routing label."
+    },
+    {
+      "benchmark": "chipbench",
+      "subtasks": [
+        "rtl_self_contained"
+      ],
+      "when": "Explicitly assigned self-contained RTL generation coverage with a compatible source and fixed interface."
+    }
+  ],
+  "software_routes": [
+    {
+      "storage_group": "Synopsys_VCS",
+      "actual_framework": "verilog_or_systemverilog",
+      "default_benchmark": "rtllm_v2",
+      "prompt_sets": [
+        "rtllm_v2",
+        "archxbench",
+        "chipbench",
+        "pyhdl_eval"
+      ],
+      "capability_routes_ref": "shared_rtl_capability_routes",
+      "exclude": "VCS build scripts, Scala implementations and unrelated tools are not direct RTL design seeds."
+    },
+    {
+      "storage_group": "RTL",
+      "actual_framework": "verilog_or_systemverilog",
+      "default_benchmark": "rtllm_v2",
+      "prompt_sets": [
+        "rtllm_v2",
+        "archxbench",
+        "chipbench",
+        "pyhdl_eval"
+      ],
+      "capability_routes_ref": "shared_rtl_capability_routes",
+      "exclude": "Select visible hardware behavior; do not count all files as all benchmarks."
+    },
+    {
+      "storage_group": "PyMTL3",
+      "actual_framework": "pymtl3",
+      "default_benchmark": "pyhdl_eval",
+      "prompt_sets": [
+        "pyhdl_eval"
+      ],
+      "request_target_framework": "pymtl3",
+      "exclude": "PyRTL, Pyverilog, openhtf and generic Python tools are not PyMTL3 DUT implementations."
+    },
+    {
+      "storage_group": "PyMTL3",
+      "repo_hint": "UCSBarchlab/PyRTL",
+      "actual_framework": "pyrtl",
+      "default_benchmark": "pyhdl_eval",
+      "prompt_sets": [
+        "pyhdl_eval"
+      ],
+      "request_target_framework": "pyrtl",
+      "exclude": "Repository hint must be confirmed by actual implementation; framework internals do not automatically count as DUTs."
+    },
+    {
+      "storage_group": "Amaranth",
+      "actual_framework": "amaranth",
+      "default_benchmark": "pyhdl_eval",
+      "prompt_sets": [
+        "pyhdl_eval"
+      ],
+      "request_target_framework": "amaranth",
+      "exclude": "Migen/LiteX, FuseSoC, Edalize and other tool code are not Amaranth DUTs."
+    },
+    {
+      "storage_group": "Amaranth",
+      "repo_hints": [
+        "enjoy-digital/litex",
+        "enjoy-digital/litescope"
+      ],
+      "actual_framework": "migen",
+      "default_benchmark": "pyhdl_eval",
+      "prompt_sets": [
+        "pyhdl_eval"
+      ],
+      "request_target_framework": "migen",
+      "exclude": "Only actual Migen hardware code; record LiteX dependencies separately."
+    },
+    {
+      "storage_group": "MyHDL",
+      "actual_framework": "myhdl",
+      "default_benchmark": "pyhdl_eval",
+      "prompt_sets": [
+        "pyhdl_eval"
+      ],
+      "request_target_framework": "myhdl",
+      "exclude": "Generic generators and Python tools are not MyHDL hardware models."
+    },
+    {
+      "storage_group": "Migen",
+      "actual_framework": "migen",
+      "default_benchmark": "pyhdl_eval",
+      "prompt_sets": [
+        "pyhdl_eval"
+      ],
+      "request_target_framework": "migen",
+      "exclude": "Use an independently verifiable unit rather than require a whole network/DDR system."
+    },
+    {
+      "storage_group": "SystemC",
+      "actual_framework": "systemc",
+      "default_benchmark": "chipbench",
+      "prompt_sets": [
+        "chipbench"
+      ],
+      "request_subtask": "reference_systemc",
+      "request_target_framework": "systemc",
+      "exclude": "Generic C++ and TLM-only models do not establish cycle-level reference equivalence; not CXXRTL."
+    },
+    {
+      "storage_group": "KLayout_DRC",
+      "actual_framework": "klayout_drc",
+      "default_benchmark": "rule2drc",
+      "prompt_sets": [
+        "rule2drc"
+      ],
+      "request_target_framework": "klayout_drc",
+      "exclude": "LVS, PCell and execution wrappers are not direct Ruby DRC rule implementations."
+    },
+    {
+      "storage_group": "SPICE_Analog",
+      "actual_framework": "spice_or_netlist_program",
+      "default_benchmark": "netlistbench",
+      "prompt_sets": [
+        "netlistbench"
+      ],
+      "readiness": "direct_source_material_gap",
+      "exclude": "ADC digital RTL and slide tools are not netlist recognition/editing implementations; recognition/program adaptations require transfer mode."
+    }
+  ],
+  "cross_directory_overrides": [
+    {
+      "when": "Actual Verilog/SystemVerilog design in any directory",
+      "route": "shared_rtl_capability_routes",
+      "preserve": "original storage_group and source_path"
+    },
+    {
+      "when": "Actual Python reference model satisfying a hardware eval/state/bit-width contract",
+      "benchmark": "chipbench",
+      "subtask": "reference_python",
+      "framework": "python_reference",
+      "status": "source coverage not yet confirmed"
+    },
+    {
+      "when": "Actual CXXRTL API implementation with complete call/port/state contract",
+      "benchmark": "chipbench",
+      "subtask": "reference_cxxrtl",
+      "framework": "cxxrtl",
+      "status": "source coverage not yet confirmed"
+    }
+  ]
+}

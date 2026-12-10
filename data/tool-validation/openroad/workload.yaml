@@ -1,0 +1,13 @@
+api_version: zhiman.eval.workload/v1
+name: openroad-workload
+mode: static-rule-evaluation
+entrypoint: [python3, -m, eda_project_workload.entrypoint]
+accepts: [openroad-project]
+produces: [execution-result, physical-design-log]
+capabilities: [static-evaluation, openroad-physical-design-script]
+assets:
+  image_manifest: /opt/eval/image-manifest.json
+runtime:
+  output_path: /workspace/output
+  default_timeout_seconds: 600
+resources: {cpu: "4", memory: 4Gi, gpu: 0}

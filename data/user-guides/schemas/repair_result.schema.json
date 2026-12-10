@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://code-qa-pipeline.local/schemas/repair_result.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["question", "answer", "cot", "change_summary"],
+  "properties": {
+    "question": {"type": ["string", "null"]},
+    "answer": {"type": ["object", "null"]},
+    "cot": {"type": ["string", "null"]},
+    "change_summary": {"type": "string", "minLength": 1}
+  }
+}

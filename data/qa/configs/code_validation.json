@@ -1,0 +1,118 @@
+{
+  "schema_version": "code-validation-v1",
+  "adapter_config": "configs/code_validation.adapters.json",
+  "default_adapter": "local_sh",
+  "require_answer_files": true,
+  "repair": {
+    "max_rounds": 3
+  },
+  "invoke": {
+    "working_directory": "{workload_root}",
+    "command": "./{validate_sh} {input} --output {output}"
+  },
+  "result": {
+    "workload_file": "workload-result.json",
+    "workload_pass": {"field": "outcome", "value": "PASS"},
+    "result_file": "result.json",
+    "result_pass": {
+      "status_field": "status",
+      "status_value": "succeeded",
+      "exit_field": "exit_code"
+    },
+    "error_files": [
+      "result.json",
+      "workload-result.json",
+      "workload.log",
+      "layout-report.json",
+      "execution-report.json",
+      "klayout-execution.log"
+    ]
+  },
+  "software": {
+    "OpenFOAM": {
+      "aliases": ["openfoam"],
+      "validate_sh": "openfoam/validate.sh",
+      "timeout_seconds": 240,
+      "materialize": {
+        "type": "overlay_tree",
+        "fixture": "fixtures/openfoam-lid-cavity",
+        "destination": "case",
+        "allowed_files": [
+          "0/U",
+          "0/p",
+          "constant/physicalProperties",
+          "constant/momentumTransport",
+          "system/blockMeshDict",
+          "system/controlDict",
+          "system/fvSchemes",
+          "system/fvSolution"
+        ]
+      }
+    },
+    "Yosys": {
+      "aliases": ["yosys"],
+      "validate_sh": "yosys/validate.sh",
+      "timeout_seconds": 180,
+      "materialize": {
+        "type": "single_file",
+        "suffixes": [".v", ".sv"]
+      }
+    },
+    "Yosys Script": {
+      "aliases": ["yosys-script"],
+      "validate_sh": "yosys-script/validate.sh",
+      "timeout_seconds": 180,
+      "materialize": {
+        "type": "overlay_tree",
+        "fixture": "fixtures/yosys-script-basic",
+        "destination": "input",
+        "allowed_files": ["answer.ys"]
+      }
+    },
+    "Verilator": {
+      "aliases": ["verilator"],
+      "validate_sh": "verilator/validate.sh",
+      "timeout_seconds": 180,
+      "materialize": {
+        "type": "files_dir",
+        "destination": "input"
+      }
+    },
+    "cocotb": {
+      "aliases": ["cocotb"],
+      "validate_sh": "cocotb/validate.sh",
+      "timeout_seconds": 300,
+      "materialize": {
+        "type": "files_dir",
+        "destination": "input"
+      }
+    },
+    "GHDL": {
+      "aliases": ["ghdl", "ghdl-vunit"],
+      "validate_sh": "ghdl-vunit/validate.sh",
+      "timeout_seconds": 300,
+      "materialize": {
+        "type": "files_dir",
+        "destination": "input"
+      }
+    },
+    "KLayout": {
+      "aliases": ["klayout", "klayout-runset"],
+      "validate_sh": "klayout-runset/validate.sh",
+      "timeout_seconds": 300,
+      "materialize": {
+        "type": "single_file",
+        "suffixes": [".drc", ".lvs", ".rb", ".py", ".lym"]
+      }
+    },
+    "GTKWave": {
+      "aliases": ["gtkwave"],
+      "validate_sh": "gtkwave/validate.sh",
+      "timeout_seconds": 120,
+      "materialize": {
+        "type": "single_file",
+        "suffixes": [".vcd", ".fst"]
+      }
+    }
+  }
+}

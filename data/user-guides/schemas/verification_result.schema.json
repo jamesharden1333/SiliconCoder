@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://code-qa-pipeline.local/schemas/verification_result.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["stage", "passed", "summary", "failure_class", "issues", "details", "cached"],
+  "properties": {
+    "stage": {"enum": ["llm_verify", "execution_verify"]},
+    "passed": {"type": "boolean"},
+    "summary": {"type": "string"},
+    "failure_class": {
+      "type": ["string", "null"],
+      "enum": [
+        "cot_mismatch",
+        "answer_semantic",
+        "compile_failure",
+        "test_failure",
+        "question_invalid",
+        "answer_leakage",
+        "context_insufficient",
+        "image_missing",
+        "docker_unavailable",
+        "checkout_failure",
+        "timeout_infra",
+        "policy_violation",
+        "repair_no_progress",
+        "unknown",
+        null
+      ]
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message", "severity", "evidence", "repair_target", "retryable"],
+        "properties": {
+          "code": {"type": "string", "minLength": 1},
+          "message": {"type": "string"},
+          "severity": {"enum": ["info", "warning", "error"]},
+          "evidence": {"type": "array", "items": {"type": "string"}},
+          "repair_target": {
+            "type": "array",
+            "items": {"enum": ["question", "answer", "cot", "context", "environment"]},
+            "uniqueItems": true
+          },
+          "retryable": {"type": "boolean"}
+        }
+      }
+    },
+    "details": {"type": "object"},
+    "cached": {"type": "boolean"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"passed": {"const": true}}},
+      "then": {"properties": {"failure_class": {"const": null}}}
+    },
+    {
+      "if": {"properties": {"passed": {"const": false}}},
+      "then": {"properties": {"failure_class": {"type": "string"}}}
+    }
+  ]
+}

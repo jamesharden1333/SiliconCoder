@@ -1,0 +1,4 @@
+# 命令序列模式示例（模型输出的 commands.txt）
+# 每行一条 verilator 命令；必须以 verilator 开头；禁止 shell 元字符
+verilator --lint-only -Wall -Wno-fatal --timing counter.sv tb_counter.sv
+verilator --binary --timing -Wno-fatal --trace-fst --top-module tb_counter counter.sv tb_counter.sv

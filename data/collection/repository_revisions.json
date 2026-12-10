@@ -1,0 +1,328 @@
+[
+  {
+    "repo": "IHP-GmbH/IHP-Open-PDK",
+    "url": "https://github.com/IHP-GmbH/IHP-Open-PDK.git",
+    "commit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+    "tree": "beb3a89679354eb0753f8f825c31265d924fc388",
+    "family": "drc_spice",
+    "focus_paths": [
+      "ihp-sg13g2/libs.tech/klayout/",
+      "ihp-sg13g2/libs.tech/xschem/"
+    ],
+    "license_files": [
+      "LICENSE",
+      "ihp-sg13g2/libs.tech/verilog-a/r3_cmc/LICENSE.txt",
+      "ihp-sg13g2/libs.tech/verilog-a/r3_cmc/NOTICE.txt"
+    ]
+  },
+  {
+    "repo": "KLayout/klayout",
+    "url": "https://github.com/KLayout/klayout.git",
+    "commit": "0460c3e253393063c76c163b18d87f1ad7c47fb5",
+    "tree": "5c34f5a037f65c362a140790c5110c6106498b4b",
+    "family": "drc",
+    "focus_paths": [
+      "src/drc/",
+      "testdata/drc/",
+      "samples/",
+      "doc/"
+    ],
+    "license_files": [
+      "LICENSE",
+      "macbuild/LICENSE",
+      "src/plugins/streamers/lstream/runtime/capnp/LICENSE",
+      "src/plugins/streamers/lstream/runtime/kj/LICENSE"
+    ]
+  },
+  {
+    "repo": "StefanSchippers/xschem",
+    "url": "https://github.com/StefanSchippers/xschem.git",
+    "commit": "c15c6c05b175de17e81e6c4dd6175e07815add28",
+    "tree": "17e8c59ada633153f47bac02ac71f3488bf7a469",
+    "family": "spice",
+    "focus_paths": [
+      "xschem_library/",
+      "tests/"
+    ],
+    "license_files": [
+      "LICENSE",
+      "XSchemWin/XSchemWix/License.rtf",
+      "scconfig/COPYING"
+    ]
+  },
+  {
+    "repo": "UCSBarchlab/PyRTL",
+    "url": "https://github.com/UCSBarchlab/PyRTL.git",
+    "commit": "46b1078c0c89db25d9cbe51fd07b4337cfec9f43",
+    "tree": "2eae342716a1592d1f3bc4fc02f82b337ec9414b",
+    "family": "python_hdl",
+    "focus_paths": [
+      "examples/",
+      "tests/"
+    ],
+    "license_files": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "repo": "ZipCPU/wb2axip",
+    "url": "https://github.com/ZipCPU/wb2axip.git",
+    "commit": "2e8d3bc2d26ddc33d1881022a2a2b9d3f0c16b9b",
+    "tree": "c4fe121dc9d4d04ccfcb1a2355776404898d7399",
+    "family": "rtl",
+    "focus_paths": [
+      "rtl/",
+      "bench/"
+    ],
+    "license_files": []
+  },
+  {
+    "repo": "amaranth-lang/amaranth",
+    "url": "https://github.com/amaranth-lang/amaranth.git",
+    "commit": "90449f1e6d5abdfb8cac7519ac7b34d83a9f42b7",
+    "tree": "0314de3dc8d90d8f4fc30c2f7e52a171157b38af",
+    "family": "python_hdl",
+    "focus_paths": [
+      "examples/",
+      "tests/",
+      "amaranth/lib/"
+    ],
+    "license_files": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "repo": "efabless/sky130_klayout_pdk",
+    "url": "https://github.com/efabless/sky130_klayout_pdk.git",
+    "commit": "dace518392e9f0e98422359cc7063cd4e281b564",
+    "tree": "99617e70ef44747fcd32a78936d39dbb67b6fa98",
+    "family": "drc",
+    "focus_paths": [
+      "tech/"
+    ],
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "repo": "enjoy-digital/litex",
+    "url": "https://github.com/enjoy-digital/litex.git",
+    "commit": "8c01073afb71aa0a0709f02f8e24247589e8f5e4",
+    "tree": "944d3a71f0fbcca2fd6bd17186778e52cdad1ad6",
+    "family": "python_hdl",
+    "focus_paths": [
+      "litex/soc/cores/",
+      "test/"
+    ],
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "repo": "fossi-foundation/open-pdks",
+    "url": "https://github.com/fossi-foundation/open-pdks.git",
+    "commit": "801834fcbf9119e6fd4462f97da9e637f284539a",
+    "tree": "40e08d100de5100f02c58156a3fbabce75e171bb",
+    "family": "drc_spice",
+    "focus_paths": [
+      "sky130/",
+      "gf180mcu/",
+      "common/"
+    ],
+    "license_files": [
+      "LICENSE",
+      "sky130/klayout/LICENSE"
+    ]
+  },
+  {
+    "repo": "iic-jku/analog-circuit-design",
+    "url": "https://github.com/iic-jku/analog-circuit-design.git",
+    "commit": "c2d03d2bd7106e29303d6d184fe96c2eebbed24f",
+    "tree": "dfc075f668d9ab84b9957e9174cbed0480bf84a3",
+    "family": "spice",
+    "focus_paths": [
+      "xschem/",
+      "cace/"
+    ],
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "repo": "lowRISC/ibex",
+    "url": "https://github.com/lowRISC/ibex.git",
+    "commit": "af456e25575013668ab56725268126f6b0feca35",
+    "tree": "7a9f3750e5ab7f75ac5504b528fc677fb77f22dc",
+    "family": "rtl",
+    "focus_paths": [
+      "rtl/",
+      "dv/",
+      "examples/"
+    ],
+    "license_files": [
+      "LICENSE",
+      "NOTICE",
+      "vendor/eembc_coremark/LICENSE.md",
+      "vendor/google_riscv-dv/LICENSE.txt",
+      "vendor/lowrisc_ip/ip/prim/dv/prim_ascon/ascon_model_dpi/vendor/ascon_ascon-c/LICENSE",
+      "vendor/riscv-arch-tests/COPYING.APACHE",
+      "vendor/riscv-arch-tests/COPYING.BSD",
+      "vendor/riscv-arch-tests/COPYING.CC",
+      "vendor/riscv-isa-sim/LICENSE",
+      "vendor/riscv-test-env/LICENSE",
+      "vendor/riscv-tests/LICENSE"
+    ]
+  },
+  {
+    "repo": "lowRISC/opentitan",
+    "url": "https://github.com/lowRISC/opentitan.git",
+    "commit": "605f350730458881facd28587ca37c34c049e31b",
+    "tree": "cf914c5a8e311a76f19a58708dc10cdba44b9ffe",
+    "family": "rtl",
+    "focus_paths": [
+      "hw/ip/",
+      "hw/dv/"
+    ],
+    "license_files": [
+      "LICENSE",
+      "NOTICE",
+      "hw/ip/hmac/dv/cryptoc_dpi/LICENSE",
+      "hw/ip/kmac/dv/dpi/vendor/kerukuro_digestpp/LICENSE",
+      "hw/ip/prim/dv/prim_ascon/ascon_model_dpi/vendor/ascon_ascon-c/LICENSE",
+      "hw/vendor/lowrisc_ibex/vendor/google_riscv-dv/LICENSE.txt",
+      "hw/vendor/pulp_common_cells/LICENSE",
+      "hw/vendor/pulp_riscv_dbg/LICENSE",
+      "hw/vendor/pulp_riscv_dbg/LICENSE.SiFive",
+      "hw/vendor/pulp_riscv_dbg/tb/LICENSE.Berkeley",
+      "hw/vendor/pulp_riscv_dbg/tb/LICENSE.SiFive",
+      "site/book-theme/LICENSE_Recursive.txt",
+      "sw/otbn/crypto/LICENSE.dcrypto",
+      "sw/otbn/crypto/LICENSE.tiny_sha3",
+      "sw/vendor/cryptoc/LICENSE",
+      "sw/vendor/eembc_coremark/LICENSE.md",
+      "sw/vendor/freertos_freertos_kernel/LICENSE.md"
+    ]
+  },
+  {
+    "repo": "m-labs/migen",
+    "url": "https://github.com/m-labs/migen.git",
+    "commit": "e19524c963a8342952840983047557707fbe0b6a",
+    "tree": "72416c749ba9de7f83a75b12f60f768776f9e4ed",
+    "family": "python_hdl",
+    "focus_paths": [
+      "examples/",
+      "migen/genlib/",
+      "migen/test/"
+    ],
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "repo": "myhdl/myhdl",
+    "url": "https://github.com/myhdl/myhdl.git",
+    "commit": "15ff4fd9937bbd1fd97c64585e9b8e5239e6233e",
+    "tree": "1b7c6704f462d431a7371cd1e51f50b3be88d1a3",
+    "family": "python_hdl",
+    "focus_paths": [
+      "example/",
+      "examples/",
+      "myhdl/test/"
+    ],
+    "license_files": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "repo": "ngspice/ngspice",
+    "url": "https://github.com/ngspice/ngspice.git",
+    "commit": "032b1c32c4dbad45ff132bcfac1dbecadbd8abb0",
+    "tree": "4772b45f73b47b0141b61da8ee101cace9497a91",
+    "family": "spice",
+    "focus_paths": [
+      "examples/",
+      "tests/"
+    ],
+    "license_files": [
+      "COPYING",
+      "contrib/mslib/COPYING",
+      "contrib/scripts/COPYING",
+      "contrib/spiceprm/COPYING",
+      "src/spicelib/devices/adms/admst/COPYING"
+    ]
+  },
+  {
+    "repo": "openhwfoundation/cvfpu",
+    "url": "https://github.com/openhwfoundation/cvfpu.git",
+    "commit": "77811635cb7e8649f1d9484733ee6a0bdb44a0e6",
+    "tree": "e301200bfbc5bab6ffbdc08b06be485ed7d8396a",
+    "family": "rtl_arithmetic",
+    "focus_paths": [
+      "src/",
+      "vendor/"
+    ],
+    "license_files": [
+      "LICENSE.apache",
+      "LICENSE.solderpad",
+      "vendor/openc910/LICENSE",
+      "vendor/opene906/LICENSE"
+    ]
+  },
+  {
+    "repo": "openhwgroup/cva6",
+    "url": "https://github.com/openhwgroup/cva6.git",
+    "commit": "81245a47fad8fe1a5d562d953ef2662e099def76",
+    "tree": "d3e46b85022d0d0eb07c197f1b4c7498b641f364",
+    "family": "rtl",
+    "focus_paths": [
+      "core/",
+      "verif/"
+    ],
+    "license_files": [
+      "LICENSE",
+      "LICENSE.Berkeley",
+      "LICENSE.SiFive",
+      "corev_apu/fpga/src/bootrom/src/LICENSE",
+      "corev_apu/instr_tracing/rv_encapsulator-main/LICENSE",
+      "corev_apu/instr_tracing/rv_tracer-main/LICENSE",
+      "vendor/pulp-platform/axi/LICENSE",
+      "vendor/pulp-platform/axi_riscv_atomics/LICENSE",
+      "vendor/pulp-platform/common_cells/LICENSE",
+      "vendor/pulp-platform/fpga-support/LICENSE",
+      "vendor/pulp-platform/tech_cells_generic/LICENSE",
+      "vendor/riscv/riscv-config/LICENSE",
+      "verif/tests/custom/coremark/LICENSE.md",
+      "verif/tests/custom/env/LICENSE"
+    ]
+  },
+  {
+    "repo": "pulp-platform/common_cells",
+    "url": "https://github.com/pulp-platform/common_cells.git",
+    "commit": "e73baaec2ca665cd80c3c384e9258e35242b829c",
+    "tree": "5c494246c218c9c4a93fbf056986084f8099d1cd",
+    "family": "rtl",
+    "focus_paths": [
+      "src/",
+      "test/",
+      "formal/"
+    ],
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "repo": "pymtl/pymtl3",
+    "url": "https://github.com/pymtl/pymtl3.git",
+    "commit": "c8b349f765d63a215dcd3def8a0c9e42d0bf8f9f",
+    "tree": "b6588a36f3ceda46c22d9b11f81ba0e0e2d6541c",
+    "family": "python_hdl",
+    "focus_paths": [
+      "examples/",
+      "pymtl3/examples/",
+      "pymtl3/stdlib/"
+    ],
+    "license_files": [
+      "LICENSE"
+    ]
+  }
+]

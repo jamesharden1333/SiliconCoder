@@ -1,0 +1,135 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "summary",
+    "checks",
+    "unresolved_questions",
+    "validation_scope"
+  ],
+  "properties": {
+    "verdict": {
+      "enum": [
+        "pass",
+        "reject",
+        "uncertain"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requirement",
+          "claim",
+          "file_path",
+          "candidate_quote",
+          "verdict",
+          "reason",
+          "basis",
+          "evidence_assessments",
+          "unresolved_question"
+        ],
+        "properties": {
+          "requirement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file_path": {
+            "type": "null"
+          },
+          "candidate_quote": {
+            "type": "string",
+            "maxLength": 320
+          },
+          "verdict": {
+            "enum": [
+              "pass",
+              "reject",
+              "uncertain"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "basis": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "question",
+                "answer",
+                "internal_knowledge",
+                "evidence"
+              ]
+            }
+          },
+          "evidence_assessments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "evidence_id",
+                "relation",
+                "reason"
+              ],
+              "properties": {
+                "evidence_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "relation": {
+                  "enum": [
+                    "supports",
+                    "contradicts",
+                    "insufficient",
+                    "not_applicable"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "unresolved_question": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "unresolved_questions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "validation_scope": {
+      "type": "string",
+      "enum": [
+        "static_only"
+      ]
+    }
+  }
+}

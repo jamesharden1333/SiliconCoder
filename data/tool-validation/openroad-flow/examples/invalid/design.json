@@ -1,0 +1,7 @@
+{
+  "schema": "zhiman.eval/openroad-design/1.0",
+  "design_name": "broken",
+  "platform": "nangate45",
+  "verilog_files": ["broken.v"],
+  "sdc_file": "constraint.sdc"
+}

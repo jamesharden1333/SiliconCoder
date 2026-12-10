@@ -1,0 +1,35 @@
+api_version: zhiman.eval.workload/v1
+name: yosys-workload
+mode: static-rule-evaluation
+entrypoint: ["python3", "-m", "yosys_workload.entrypoint"]
+
+accepts:
+  - yosys-run-plan-v1
+  - verilog-source
+  - systemverilog-source
+produces:
+  - static-case-results
+  - execution-result
+  - yosys-log
+  - synthesized-netlist
+
+capabilities:
+  - static-evaluation
+  - rule-evaluation
+  - hdl-synthesis
+  - yosys
+
+assets:
+  image_manifest: /opt/eval/image-manifest.json
+
+runtime:
+  run_plan: /workspace/input/run.json
+  dataset_path: /workspace/input/dataset
+  output_path: /workspace/output
+  status_path: /workspace/status
+  default_timeout_seconds: 120
+
+resources:
+  cpu: "2"
+  memory: 1Gi
+  gpu: 0

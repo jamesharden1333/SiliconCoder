@@ -1,0 +1,54 @@
+{
+  "extends": "../workflow.defaults.json",
+  "software": {
+    "name": "systemc",
+    "source_root": "sources/systemc",
+    "background": "SystemC行为模型，直接面向ChipBench的SystemC参考模型，辅助RTL bench差分验证；普通C++、TLM事务模型和逐周期模型必须区分。",
+    "debug_presets": [
+      {
+        "name": "bitaccurate_arithmetic",
+        "candidate_types": [
+          "type_representation/wrong_signedness",
+          "data_computation/wrong_bit_slice",
+          "data_computation/wrong_truncation"
+        ],
+        "invariant": "源码存在有限位宽或明确位掩码语义；保持接口类型，局部变异必须可编译并由边界trace检出。"
+      },
+      {
+        "name": "signal_commit",
+        "candidate_types": [
+          "state_lifecycle/wrong_old_state_dependency",
+          "state_lifecycle/wrong_next_value"
+        ],
+        "invariant": "源码存在SystemC信号更新或旧新状态计算；保持delta-cycle提交契约并用稳定采样点区分。"
+      },
+      {
+        "name": "sensitivity_edge",
+        "candidate_types": [
+          "timing_semantics/wrong_sensitivity_signal",
+          "timing_semantics/wrong_sampling_edge"
+        ],
+        "invariant": "仅在可见SC_METHOD/SC_THREAD敏感源与时钟行为中选择，变异须可编译且可观察。"
+      },
+      {
+        "name": "reset_counter",
+        "candidate_types": [
+          "state_lifecycle/wrong_reset_value",
+          "control_logic/wrong_boundary_condition",
+          "state_lifecycle/wrong_update_priority"
+        ],
+        "invariant": "源码已有复位、计数或状态控制；局部变异由复位释放和边界trace检出。"
+      },
+      {
+        "name": "transaction_binding",
+        "candidate_types": [
+          "interface_connectivity/wrong_address_mapping",
+          "interface_connectivity/wrong_byte_lane",
+          "control_logic/wrong_accept_condition"
+        ],
+        "invariant": "仅适用于已有事务模型且验收明确；不能把TLM通过声称为逐周期参考等价。"
+      }
+    ]
+  },
+  "plan_generation_only": true
+}

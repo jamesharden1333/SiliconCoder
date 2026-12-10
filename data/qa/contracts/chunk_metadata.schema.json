@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "chunk-metadata-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "chunk_id",
+    "chunk_sequence",
+    "summary",
+    "key_words",
+    "source",
+    "source_path",
+    "content",
+    "metadata_origin"
+  ],
+  "properties": {
+    "schema_version": {"const": "chunk-metadata-v1"},
+    "chunk_id": {"type": "string", "minLength": 1},
+    "chunk_sequence": {"type": ["integer", "null"], "minimum": 1},
+    "summary": {"type": "string"},
+    "key_words": {"type": "array", "items": {"type": "string"}},
+    "source": {"type": ["string", "null"]},
+    "source_path": {"type": ["string", "null"]},
+    "content": {"type": ["string", "null"]},
+    "metadata_origin": {"type": "string", "minLength": 1}
+  }
+}

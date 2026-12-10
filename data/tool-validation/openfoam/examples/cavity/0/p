@@ -1,0 +1,9 @@
+FoamFile { format ascii; class volScalarField; location "0"; object p; }
+dimensions [kinematicPressure];
+internalField uniform 0;
+boundaryField
+{
+ movingWall { type zeroGradient; }
+ fixedWalls { type zeroGradient; }
+ frontAndBack { type empty; }
+}

@@ -1,0 +1,8 @@
+{
+  "extends": "../workflow.defaults.json",
+  "software": {
+    "name": "openroad",
+    "source_root": "sources/openroad"
+  },
+  "plan_generation_only": true
+}

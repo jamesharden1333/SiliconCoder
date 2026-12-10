@@ -1,0 +1,21 @@
+{
+  "schema_version": "code-validation-adapters-v1",
+  "active_adapter": "local_sh",
+  "adapters": {
+    "local_sh": {
+      "kind": "local_sh",
+      "workload_root": "${CODE_VALIDATION_WORKLOAD_ROOT}",
+      "work_root": "${CODE_VALIDATION_WORK_ROOT}"
+    },
+    "remote_sh": {
+      "kind": "remote_sh",
+      "host": "${CODE_VALIDATION_HOST}",
+      "port": "${CODE_VALIDATION_PORT}",
+      "user": "${CODE_VALIDATION_USER}",
+      "password_env": "CODE_VALIDATION_PASSWORD",
+      "connect_timeout_seconds": 30,
+      "workload_root": "${CODE_VALIDATION_WORKLOAD_ROOT}",
+      "work_root": "${CODE_VALIDATION_WORK_ROOT}"
+    }
+  }
+}

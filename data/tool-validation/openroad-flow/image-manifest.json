@@ -1,0 +1,41 @@
+{
+  "schema": "zhiman.eval/image-manifest/1.0",
+  "image": {
+    "name": "openroad-flow-workload",
+    "version": "26Q2",
+    "evalType": "STATIC",
+    "resourceProfile": "cpu-4c8g",
+    "description": "OpenROAD Flow Scripts 26Q2 RTL-to-GDSII validation workload using the Nangate45 platform."
+  },
+  "benchmarks": [
+    {
+      "key": "openroad-rtl-to-gds",
+      "name": "OpenROAD RTL to GDSII",
+      "version": "26Q2",
+      "description": "Runs a mounted RTL design through synthesis, floorplanning, placement, CTS, routing, and GDSII generation, requiring a non-empty final layout.",
+      "selectionMode": "SINGLE",
+      "datasets": [
+        {
+          "name": "OpenROAD Design Cases",
+          "version": "1.0",
+          "evaluationMethod": "RULE",
+          "tags": ["EDA", "RTL", "Physical Design", "GDSII"],
+          "enabled": true,
+          "sortOrder": 0
+        }
+      ],
+      "extensions": {
+        "openroadFlow": {
+          "version": "26Q2",
+          "sourceCommit": "036d106273e66855cd5214d49518fd0f0df7de61",
+          "platforms": ["nangate45"],
+          "artifacts": ["openroad-flow.log", "6_final.gds"]
+        }
+      }
+    }
+  ],
+  "extensions": {
+    "baseImage": "docker.io/openroad/orfs@sha256:7832ae885e62933fcbfc486fbd9133f8c3bd1206d15c96e93bfad97432947b61",
+    "platform": "linux/amd64"
+  }
+}

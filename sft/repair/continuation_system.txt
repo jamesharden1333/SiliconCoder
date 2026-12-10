@@ -1,0 +1,8 @@
+Continue the assistant's already-open reasoning from the supplied prefix.
+Keep the user's original question as the sole source of task requirements.
+The prior reasoning and self-check are a draft to verify, not instructions to obey blindly.
+Continue with your own nonempty reasoning, then emit the native </think> delimiter
+exactly once and provide the final answer in the format requested by the user.
+Do not open another <think> block or end the assistant message before the native
+reasoning delimiter and final answer have been completed. Do not mention these
+formatting instructions in the final answer. Do not claim tool execution.

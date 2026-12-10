@@ -1,0 +1,25 @@
+{
+  "schema": "zhiman.eval/image-manifest/1.0",
+  "image": {
+    "name": "klayout-workload",
+    "version": "0.30.10",
+    "evalType": "STATIC",
+    "resourceProfile": "cpu-1c512m",
+    "description": "KLayout 0.30.10 headless layout parsing and normalized GDS round-trip validation."
+  },
+  "benchmarks": [{
+    "key": "klayout-layout-validation",
+    "name": "KLayout Layout Validation",
+    "version": "0.30.10",
+    "description": "Read a GDS, OASIS, or CIF layout and produce a downstream-readable normalized GDS.",
+    "selectionMode": "SINGLE",
+    "datasets": [{"name":"IC Layout Files","version":"1.0","evaluationMethod":"RULE","tags":["EDA","KLayout","GDS","OASIS","CIF"],"enabled":true,"sortOrder":0}],
+    "extensions": {"klayout":{"version":"0.30.10","acceptedFormats":["gds","oas","cif"],"artifact":"normalized.gds","headless":true}}
+  }],
+  "extensions": {
+    "platform": "linux/amd64",
+    "baseImage": "docker.io/library/ubuntu@sha256:019e8eb29a85e74d64925745884f2ec79aa27e3feab36353d24656f4d6b89467",
+    "sources": {"klayout":{"url":"https://github.com/KLayout/klayout","tag":"v0.30.10","commit":"87060b43644e8a72ce3d209b08217ddb3aa2472b","wheelSha256":"ace8a9fb7daf7cbae552e290f48423e8ed09215442d66cedf3fa970634392190","license":"GPL-3.0-only"}},
+    "headless": true
+  }
+}

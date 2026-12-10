@@ -1,0 +1,9 @@
+{
+  "schema": "zhiman.eval/openroad-design/1.0",
+  "design_name": "counter",
+  "platform": "nangate45",
+  "verilog_files": ["counter.v"],
+  "sdc_file": "constraint.sdc",
+  "die_area": [0, 0, 100, 100],
+  "core_area": [10, 10, 90, 90]
+}

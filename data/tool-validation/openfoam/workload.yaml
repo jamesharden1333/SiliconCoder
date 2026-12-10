@@ -1,0 +1,10 @@
+apiVersion: zhiman.eval/v1alpha1
+kind: Workload
+metadata: {name: openfoam-case-run}
+spec:
+  evalType: STATIC
+  command: ["run"]
+  input: {mountPath: /workspace/input, readOnly: true}
+  output: {mountPath: /workspace/output}
+  resources: {cpu: "2", memory: 2Gi}
+  network: disabled

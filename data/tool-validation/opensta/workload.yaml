@@ -1,0 +1,13 @@
+api_version: zhiman.eval.workload/v1
+name: opensta-workload
+mode: static-rule-evaluation
+entrypoint: [python3, -m, eda_project_workload.entrypoint]
+accepts: [opensta-project]
+produces: [execution-result, timing-log]
+capabilities: [static-evaluation, opensta-timing-analysis]
+assets:
+  image_manifest: /opt/eval/image-manifest.json
+runtime:
+  output_path: /workspace/output
+  default_timeout_seconds: 300
+resources: {cpu: "2", memory: 2Gi, gpu: 0}

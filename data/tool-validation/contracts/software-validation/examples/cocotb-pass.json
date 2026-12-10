@@ -1,0 +1,22 @@
+{
+  "schema": "zhiman.eval/software-validation-result/1.2",
+  "status": "succeeded",
+  "exit_code": 0,
+  "software": "cocotb",
+  "version": "2.0.1+axi-0.1.28",
+  "platform": "linux/amd64",
+  "duration_ms": 421,
+  "validation_level": "submitted_tests",
+  "semantic_validation": "submitted_tests",
+  "summary": {"total": 1, "passed": 1, "failed": 0, "skipped": 0},
+  "tests": [{
+    "name": "test_stream_loopback.transfers_axi_stream_frame",
+    "status": "passed",
+    "duration_ms": 11
+  }],
+  "errors": [],
+  "failure": null,
+  "artifact": "native/case-000000/results.xml",
+  "log": null,
+  "workload_result": "workload-result.json"
+}

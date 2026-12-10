@@ -1,0 +1,47 @@
+{
+  "request_id": "fixture_rtllm_counter_module_001",
+  "task_type": "module_implementation",
+  "benchmark": {
+    "id": "rtllm_v2",
+    "revision": "v2.0@41b26896e33b536940116a975626455eed3de65e",
+    "subtask": "counter",
+    "capability_ids": [
+      "R3"
+    ],
+    "target_language": "Verilog",
+    "target_framework": "verilog",
+    "artifact_kind": "rtl_design",
+    "coverage_mode": "direct"
+  },
+  "source_packet": {
+    "file_path": "saturating_counter.v",
+    "source_sha256": "6206046931cb4180700be9146d8ad7ee9d6439d075a64ea700958d06acd4960c",
+    "source_language": "Verilog",
+    "actual_framework": "verilog",
+    "source_excerpt": {
+      "segments": [
+        {
+          "line_start": 1,
+          "line_end": 16,
+          "text": "module SaturatingCounter (\n    input wire clk,\n    input wire reset,\n    input wire enable,\n    output reg [7:0] count\n);\n    always @(posedge clk) begin\n        if (reset) begin\n            count <= 8'd0;\n        end else if (enable) begin\n            if (count != 8'hff) begin\n                count <= count + 8'd1;\n            end\n        end\n    end\nendmodule\n"
+        }
+      ]
+    },
+    "summary": "独立编写的接口说明fixture：同步高有效复位的8-bit饱和计数器；不是已验收训练样本"
+  },
+  "materials": [],
+  "supporting_sources": [],
+  "toolchain": {
+    "language": "Verilog",
+    "simulator": "iverilog",
+    "simulator_version": null
+  },
+  "execution_evidence": [],
+  "provenance": {
+    "training_source_status": "unknown",
+    "benchmark_overlap_status": "unknown",
+    "notes": [
+      "接口说明用的独立fixture，未作为训练语料审核，未执行"
+    ]
+  }
+}

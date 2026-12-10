@@ -1,0 +1,8 @@
+{
+  "extends": "../workflow.defaults.json",
+  "software": {
+    "name": "siliconcompiler",
+    "source_root": "sources/siliconcompiler"
+  },
+  "plan_generation_only": true
+}

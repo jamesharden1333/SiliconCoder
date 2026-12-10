@@ -1,0 +1,44 @@
+{
+  "schema": "zhiman.eval/image-manifest/1.0",
+  "image": {
+    "name": "slang-workload",
+    "version": "v11.0",
+    "evalType": "STATIC",
+    "resourceProfile": "cpu-2c1g",
+    "description": "slang SystemVerilog parsing, type checking, and elaboration validation."
+  },
+  "benchmarks": [
+    {
+      "key": "slang-systemverilog-elaboration",
+      "name": "slang SystemVerilog Elaboration",
+      "version": "v11.0",
+      "description": "Compile and elaborate a Verilog/SystemVerilog project.",
+      "selectionMode": "SINGLE",
+      "datasets": [
+        {
+          "name": "Project Directory",
+          "version": "1.0",
+          "evaluationMethod": "RULE",
+          "tags": [
+            "EDA",
+            "SystemVerilog",
+            "slang"
+          ],
+          "enabled": true,
+          "sortOrder": 0
+        }
+      ]
+    }
+  ],
+  "extensions": {
+    "platform": "linux/amd64",
+    "baseImage": "ubuntu:24.04",
+    "sources": {
+      "slang": {
+        "url": "https://github.com/MikePopoloski/slang/releases/tag/v11.0",
+        "sha256": "951a170e10e25e54c91565030acfdfc11c3226714ebf225a18ad4166a898d8a4",
+        "license": "MIT"
+      }
+    }
+  }
+}

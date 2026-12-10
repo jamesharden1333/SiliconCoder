@@ -1,0 +1,2 @@
+# Python >= 3.10, Linux. Runtime and tests use only the Python standard library.
+# No pip packages are required.

@@ -1,0 +1,13 @@
+api_version: zhiman.eval.workload/v1
+name: verible-workload
+mode: static-rule-evaluation
+entrypoint: [python3, -m, eda_project_workload.entrypoint]
+accepts: [verilog-project, systemverilog-project]
+produces: [execution-result, diagnostics]
+capabilities: [static-evaluation, verible-systemverilog-validation]
+assets:
+  image_manifest: /opt/eval/image-manifest.json
+runtime:
+  output_path: /workspace/output
+  default_timeout_seconds: 120
+resources: {cpu: "2", memory: 1Gi, gpu: 0}
