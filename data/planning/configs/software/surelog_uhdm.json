@@ -1,0 +1,8 @@
+{
+  "extends": "../workflow.defaults.json",
+  "software": {
+    "name": "surelog_uhdm",
+    "source_root": "sources/surelog_uhdm"
+  },
+  "plan_generation_only": true
+}

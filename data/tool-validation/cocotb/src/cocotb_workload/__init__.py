@@ -1,0 +1,1 @@
+"""Fixed-plan cocotb workload."""

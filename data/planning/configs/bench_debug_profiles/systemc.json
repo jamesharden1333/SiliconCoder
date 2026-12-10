@@ -1,0 +1,49 @@
+{
+  "name": "systemc",
+  "background": "SystemC行为模型，直接面向ChipBench的SystemC参考模型，辅助RTL bench的差分验证。普通C++、TLM事务模型和逐周期模型必须区分；SystemC不等于CXXRTL。",
+  "debug_presets": [
+    {
+      "name": "systemc_bitaccurate_arithmetic",
+      "candidate_types": [
+        "type_representation/wrong_signedness",
+        "data_computation/wrong_bit_slice",
+        "data_computation/wrong_truncation"
+      ],
+      "invariant": "源代码存在sc_int/sc_uint/sc_bv或明确位掩码语义。保留接口类型，局部改cast/切片/掩码；C++编译及SystemC运行正常，用符号、进位、截断边界与RTL差分检出。禁止以C++未定义行为为bug机制。"
+    },
+    {
+      "name": "systemc_signal_commit",
+      "candidate_types": [
+        "state_lifecycle/wrong_old_state_dependency",
+        "state_lifecycle/wrong_next_value"
+      ],
+      "invariant": "源模型存在sc_signal更新或明确旧/新状态计算。保持delta-cycle提交契约，合法局部右值/读取对象变异；驱动相同trace并在约定稳定采样点比较，不能利用测试采样竞态造错。"
+    },
+    {
+      "name": "systemc_sensitivity_edge",
+      "candidate_types": [
+        "timing_semantics/wrong_sensitivity_signal",
+        "timing_semantics/wrong_sampling_edge"
+      ],
+      "invariant": "仅当可见SC_METHOD/SC_THREAD敏感源与时钟行为完整时选择。局部改为已有合法信号或边沿，保持编译与有界运行；单独改变敏感信号/两边沿间输入检出。不可制造死锁后仅以超时作为逻辑证据。"
+    },
+    {
+      "name": "systemc_reset_counter",
+      "candidate_types": [
+        "state_lifecycle/wrong_reset_value",
+        "control_logic/wrong_boundary_condition",
+        "state_lifecycle/wrong_update_priority"
+      ],
+      "invariant": "原模型有复位、计数或状态控制。局部变更复位值、边界或条件，保留源时序；复位释放、首末计数和连续调用与RTL或可信oracle差分。"
+    },
+    {
+      "name": "systemc_transaction_binding",
+      "candidate_types": [
+        "interface_connectivity/wrong_address_mapping",
+        "interface_connectivity/wrong_byte_lane",
+        "control_logic/wrong_accept_condition"
+      ],
+      "invariant": "仅适用于已有事务模型且公开验收明确为事务语义的代码。地址、byte-enable、数据映射与接受次序保持协议；局部合法变异由有界事务测试检出。不能把TLM结果通过声称为ChipBench逐周期参考模型已等价。"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+.git
+.turbo
+pnpm-lock.yaml
+**/__pycache__
+**/.pytest_cache

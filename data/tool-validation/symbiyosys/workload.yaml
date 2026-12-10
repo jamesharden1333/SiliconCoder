@@ -1,0 +1,13 @@
+api_version: zhiman.eval.workload/v1
+name: symbiyosys-workload
+mode: static-rule-evaluation
+entrypoint: [python3, -m, eda_project_workload.entrypoint]
+accepts: [sby-project]
+produces: [execution-result, formal-log]
+capabilities: [static-evaluation, symbiyosys-formal-proof]
+assets:
+  image_manifest: /opt/eval/image-manifest.json
+runtime:
+  output_path: /workspace/output
+  default_timeout_seconds: 300
+resources: {cpu: "2", memory: 2Gi, gpu: 0}

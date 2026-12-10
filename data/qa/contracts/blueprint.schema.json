@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "guide-blueprint-v2",
+  "title": "guide-blueprint-v2 Task Blueprint 记录体",
+  "description": "Blueprint 业务记录（信封 payload 或 accepted_blueprints.jsonl 行内嵌的 blueprint 对象）。归一化 oracle 形状；迁移期经 shim 兼容 legacy 变体（见 INTERMEDIATE_DATA_FORMAT.md §8.2）。",
+  "type": "object",
+  "required": [
+    "task_id",
+    "node_ids",
+    "task_type",
+    "difficulty",
+    "scenario",
+    "required_capabilities",
+    "required_commands",
+    "required_solution_elements",
+    "forbidden_assumptions",
+    "source_chunks",
+    "project_contract",
+    "oracle",
+    "version"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "task_id": { "type": "string", "pattern": "^GUIDE-(GH|VE|YO|KL)-[0-9]{4}$" },
+    "software": { "type": "string", "enum": ["ghdl", "verilator", "yosys", "klayout"] },
+    "node_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "溯源节点 ID（chunk::guide::... 形态），只用于审计。"
+    },
+    "task_type": { "type": "string", "minLength": 1 },
+    "difficulty": { "type": "string", "enum": ["D1", "D2", "D3", "D4"] },
+    "scenario": {
+      "type": "object",
+      "required": ["context", "goal", "constraints"],
+      "additionalProperties": true,
+      "properties": {
+        "context": { "type": "string" },
+        "givens": {
+          "type": ["array", "string"],
+          "items": { "type": "string" }
+        },
+        "goal": { "type": "string" },
+        "constraints": {
+          "type": ["array", "string"],
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "required_capabilities": { "type": "array", "items": { "type": "string" } },
+    "required_commands": { "type": "array", "items": { "type": "string" } },
+    "required_solution_elements": { "type": "array", "items": { "type": "string" } },
+    "forbidden_assumptions": { "type": "array", "items": { "type": "string" } },
+    "source_chunks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "教师侧溯源字段；QA Generator / Question Verifier / Answer Reviser 均不得接收。"
+    },
+    "project_contract": {
+      "type": "object",
+      "required": [
+        "context_files",
+        "working_directory",
+        "entrypoint",
+        "max_files",
+        "answer_files",
+        "validator_route",
+        "output_artifacts"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "context_files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "role", "provided_by", "visible_in_question", "mutable"],
+            "properties": {
+              "path": { "type": "string" },
+              "role": { "type": "string" },
+              "provided_by": { "type": "string" },
+              "visible_in_question": { "type": "boolean" },
+              "mutable": { "type": "boolean" }
+            }
+          }
+        },
+        "working_directory": { "type": "string" },
+        "entrypoint": { "type": "string" },
+        "max_files": { "type": "integer", "minimum": 1 },
+        "answer_files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["path", "role", "required", "allowed_suffixes"],
+            "properties": {
+              "path": { "type": "string" },
+              "role": { "type": "string" },
+              "required": { "type": "boolean" },
+              "allowed_suffixes": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "validator_route": { "type": "string", "minLength": 1 },
+        "output_artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "role"],
+            "properties": {
+              "path": { "type": "string" },
+              "role": { "type": "string" },
+              "verified_by": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "oracle": {
+      "type": "object",
+      "required": ["pass_criteria"],
+      "additionalProperties": true,
+      "properties": {
+        "pass_criteria": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "归一化后的通过标准列表；legacy 单字符串形态由 shim 转为单元素数组。"
+        },
+        "determinism_notes": { "type": "string" },
+        "primary_check": { "type": "string" },
+        "structure_check": { "type": "string" },
+        "negative_check": { "type": "string" },
+        "exit_behavior": { "type": "string" },
+        "validation_steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["step", "command"],
+            "properties": {
+              "step": { "type": "integer" },
+              "command": { "type": "string" },
+              "expected_exit_code": { "type": "integer" },
+              "expected_behavior": { "type": "string" }
+            }
+          }
+        },
+        "structural_checks": { "type": "array", "items": { "type": "string" } },
+        "waveform_checks": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "version": { "type": "string", "description": "软件版本标签，如 latest 或 6.0.0。" }
+  }
+}

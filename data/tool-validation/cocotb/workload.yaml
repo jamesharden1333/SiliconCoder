@@ -1,0 +1,16 @@
+api_version: zhiman.eval.workload/v1
+name: cocotb-workload
+mode: static-rule-evaluation
+entrypoint: ["python3", "-m", "cocotb_workload.entrypoint"]
+accepts: [cocotb-project-v1]
+produces: [execution-result, xunit-test-results, simulator-log]
+capabilities: [static-evaluation, rtl-simulation, cocotb, axi]
+assets:
+  image_manifest: /opt/eval/image-manifest.json
+runtime:
+  output_path: /workspace/output
+  default_timeout_seconds: 300
+resources:
+  cpu: "2"
+  memory: 1Gi
+  gpu: 0

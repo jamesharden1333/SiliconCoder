@@ -1,0 +1,1 @@
+https://files.pythonhosted.org/packages/30/2b/e49da52e2e977d7eb404f5ddb1df09755443adaa7689330bf5eec8777dff/klayout-0.30.10-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl#sha256=ace8a9fb7daf7cbae552e290f48423e8ed09215442d66cedf3fa970634392190

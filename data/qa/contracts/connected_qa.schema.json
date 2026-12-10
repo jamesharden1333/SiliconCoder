@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "semiconductor-connected-qa-v13",
+  "title": "Self-contained connected semiconductor QA SFT record with reasoning requirement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sample_id",
+    "contract_version",
+    "bundle_id",
+    "leaf_node_id",
+    "leaf_node_name",
+    "knowledge_path",
+    "tree_name",
+    "knowledge",
+    "source_chunk_id",
+    "source_document_id",
+    "split",
+    "status",
+    "requires_reasoning",
+    "language",
+    "question",
+    "answer",
+    "reasoning_summary",
+    "supporting_claims",
+    "evidence_chunk_ids",
+    "retrieval",
+    "sampling",
+    "messages",
+    "quality_verification",
+    "verification_performed",
+    "generation_model",
+    "verifier_model",
+    "cot"
+  ],
+  "properties": {
+    "sample_id": {"type": "string", "minLength": 1},
+    "contract_version": {"const": "semiconductor-connected-qa-v13"},
+    "bundle_id": {"type": "string", "minLength": 1},
+    "leaf_node_id": {"type": "string", "minLength": 1},
+    "leaf_node_name": {"type": "string", "minLength": 1},
+    "knowledge_path": {"type": "array", "items": {"type": "string"}},
+    "tree_name": {"type": ["string", "null"]},
+    "knowledge": {
+      "type": "object",
+      "required": ["anchor_node_id", "related_node_ids", "knowledge_path"],
+      "properties": {
+        "anchor_node_id": {"type": "string", "minLength": 1},
+        "related_node_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "used_evidence_node_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "knowledge_path": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "source_chunk_id": {"type": "string", "minLength": 1},
+    "source_document_id": {"type": "string", "minLength": 1},
+    "split": {"enum": ["train", "validation", "test"]},
+    "status": {
+      "enum": [
+        "generated_unverified",
+        "verified_pass",
+        "needs_repair",
+        "rejected",
+        "verification_failed"
+      ]
+    },
+    "requires_reasoning": {"type": "boolean"},
+    "language": {"enum": ["zh", "en"]},
+    "question": {"type": "string", "minLength": 1},
+    "answer": {"type": "string", "minLength": 1},
+    "reasoning_summary": {"type": "string"},
+    "supporting_claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["claim", "evidence_chunk_ids", "evidence"],
+        "properties": {
+          "claim": {"type": "string", "minLength": 1},
+          "evidence_chunk_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["chunk_id", "quote"],
+              "properties": {
+                "chunk_id": {"type": "string", "minLength": 1},
+                "quote": {"type": "string", "minLength": 1}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "evidence_chunk_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+    "retrieval": {
+      "type": "object",
+      "required": [
+        "related_node_ids",
+        "input_chunk_ids",
+        "input_evidence_chunk_ids",
+        "used_evidence_chunk_ids",
+        "input_chunk_count",
+        "source_chunk_metadata",
+        "retrieved_evidence"
+      ],
+      "properties": {
+        "related_node_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "input_chunk_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+        "input_evidence_chunk_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "used_evidence_chunk_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+        "used_evidence_chunk_leaf_nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["chunk_id", "leaf_node_ids"],
+            "properties": {
+              "chunk_id": {"type": "string", "minLength": 1},
+              "leaf_node_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+            },
+            "additionalProperties": false
+          }
+        },
+        "input_chunk_count": {"type": "integer", "minimum": 1},
+        "source_chunk_metadata": {"type": "object"},
+        "retrieved_evidence": {"type": "array", "items": {"type": "object"}}
+      },
+      "additionalProperties": false
+    },
+    "sampling": {
+      "type": "object",
+      "required": ["strategy", "answer_length_chars"],
+      "properties": {
+        "strategy": {"const": "tree_round_robin_exact_quota"},
+        "answer_length_chars": {
+          "type": "array",
+          "prefixItems": [{"type": "integer"}, {"type": "integer"}],
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "additionalProperties": false
+    },
+    "messages": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "object",
+          "properties": {"role": {"const": "user"}, "content": {"type": "string", "minLength": 1}},
+          "required": ["role", "content"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {"role": {"const": "assistant"}, "content": {"type": "string", "minLength": 1}},
+          "required": ["role", "content"],
+          "additionalProperties": false
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "quality_verification": {"type": "object"},
+    "verification_performed": {"type": "boolean"},
+    "generation_model": {"type": ["string", "null"]},
+    "verifier_model": {"type": ["string", "null"]},
+    "cot": {"const": false}
+  }
+}

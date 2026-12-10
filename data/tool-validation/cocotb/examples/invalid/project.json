@@ -1,0 +1,7 @@
+{
+  "schema": "zhiman.eval/cocotb-project/1.0",
+  "top": "broken",
+  "language": "verilog",
+  "sources": ["broken.v"],
+  "testModules": ["test_broken"]
+}

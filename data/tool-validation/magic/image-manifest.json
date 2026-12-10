@@ -1,0 +1,6 @@
+{
+  "schema":"zhiman.eval/image-manifest/1.0",
+  "image":{"name":"magic-vlsi-workload","version":"8.3.681","evalType":"STATIC","resourceProfile":"cpu-1c512m","description":"Magic VLSI 8.3.681 headless .mag DRC and GDS export validation."},
+  "benchmarks":[{"key":"magic-layout-drc","name":"Magic Layout DRC","version":"8.3.681","description":"Load a Magic layout with the fixed scmos technology, require zero DRC errors, and export GDS.","selectionMode":"SINGLE","datasets":[{"name":"Magic Layout Files","version":"1.0","evaluationMethod":"RULE","tags":["EDA","VLSI","Magic","DRC","GDS"],"enabled":true,"sortOrder":0}],"extensions":{"magic":{"version":"8.3.681","technology":"scmos","artifact":"layout.gds","display":"null"}}}],
+  "extensions":{"platform":"linux/amd64","baseImage":"docker.io/library/ubuntu@sha256:019e8eb29a85e74d64925745884f2ec79aa27e3feab36353d24656f4d6b89467","sources":{"magic":{"url":"https://github.com/RTimothyEdwards/magic","tag":"8.3.681","commit":"4432d7ec00ca744f5c9c3312662dece73ffbe83a","archiveSha256":"554a0025d1d236ed715cb2e0b2e5d2292872bc0a3ff0465eb89b6aac3aedc050","license":"HPND"}},"headless":true}
+}

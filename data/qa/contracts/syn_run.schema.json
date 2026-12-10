@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "syn-run-v1",
+  "title": "syn-run-v1 批次（run）manifest",
+  "description": "每次 run / 每个批次必落的 manifest，统一批次 ID、输入指纹、模型与 prompt 版本、通过率分层统计、边界声明与产物清单。设计定细见 INTERMEDIATE_DATA_FORMAT.md §5。",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "stage",
+    "created_at_utc",
+    "status",
+    "inputs",
+    "models",
+    "stats",
+    "boundary",
+    "artifacts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "syn-run-v1" },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_]{2,191}$",
+      "description": "批次 ID，命名规则见 INTERMEDIATE_DATA_FORMAT.md §4。"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "prefilter", "plan", "gen_blueprint", "review_blueprint",
+        "revise_blueprint", "rescue_blueprint", "audit_contract",
+        "gen_qa", "question_verify", "code_validate", "repair_answer",
+        "judge_final", "merge", "pipeline"
+      ]
+    },
+    "software": {
+      "type": "string",
+      "enum": ["ghdl", "verilator", "yosys", "klayout"]
+    },
+    "created_at_utc": { "type": "string", "format": "date-time" },
+    "finished_at_utc": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["running", "completed", "partial", "failed", "preempted"] },
+    "parent_run_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "上游 run（本批输入的来源 run），形成跨批次 lineage。"
+    },
+    "queue": { "type": "string", "description": "调度队列名（离线吞吐体系），如 offline-gen / eval / priority。" },
+    "composition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "dag_hash": { "type": "string", "pattern": "^(sha256:)?[0-9a-f]{64}$" },
+        "render": { "type": "string" }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "description": "输入指纹清单：每个输入文件必带 sha256，审计脚本据此重建批次输入。",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256", "role"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string", "minLength": 1, "description": "run 目录内相对路径（POSIX /）；外部输入用 WSL 可达形态。" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "role": { "type": "string", "minLength": 1, "description": "如 plan / verified_blueprints / repair_pool。" },
+          "records": { "type": "integer", "minimum": 0 },
+          "run_id": { "type": "string", "description": "若输入是另一 run 的产物，记录其 run_id。" }
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "description": "本批涉及的全部模型调用面：模型类别名 + prompt 版本，不允许只记 endpoint。",
+      "items": {
+        "type": "object",
+        "required": ["name", "prompt_version"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "role": { "type": "string", "enum": ["generator", "critic", "verifier", "reviser", "judge", "prefilter"] },
+          "prompt_version": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._@-]{1,63}$" },
+          "mode": { "type": "string", "enum": ["online", "batch"] },
+          "provider": { "type": "string", "description": "提供方标注（sglang / openrouter），由统一路由层维护。" }
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "description": "通过率分层统计：口径固定为「占输入的比例」，分层维度齐全，供跨批次合并与对账。",
+      "required": ["input", "outcome_counts", "tiers"],
+      "additionalProperties": false,
+      "properties": {
+        "input": { "type": "integer", "minimum": 0 },
+        "outcome_counts": {
+          "type": "object",
+          "description": "终态计数，键为各阶段状态机终态（见 INTERMEDIATE_DATA_FORMAT.md §6）。",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "tiers": {
+          "type": "object",
+          "required": ["difficulty", "mode", "validator_route"],
+          "additionalProperties": false,
+          "properties": {
+            "difficulty": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": ["count", "rate"],
+                "additionalProperties": false,
+                "properties": {
+                  "count": { "type": "integer", "minimum": 0 },
+                  "rate": { "type": "number", "minimum": 0, "maximum": 1 }
+                }
+              }
+            },
+            "mode": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": ["count", "rate"],
+                "additionalProperties": false,
+                "properties": {
+                  "count": { "type": "integer", "minimum": 0 },
+                  "rate": { "type": "number", "minimum": 0, "maximum": 1 }
+                }
+              }
+            },
+            "validator_route": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": ["count", "rate"],
+                "additionalProperties": false,
+                "properties": {
+                  "count": { "type": "integer", "minimum": 0 },
+                  "rate": { "type": "number", "minimum": 0, "maximum": 1 }
+                }
+              }
+            },
+            "region": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": ["count", "rate"],
+                "additionalProperties": false,
+                "properties": {
+                  "count": { "type": "integer", "minimum": 0 },
+                  "rate": { "type": "number", "minimum": 0, "maximum": 1 }
+                }
+              }
+            },
+            "failure_class": {
+              "type": "object",
+              "description": "失败原因分层（如 harness_contract_violation / undeclared_source_file / parse_error）。",
+              "additionalProperties": {
+                "type": "object",
+                "required": ["count", "rate"],
+                "additionalProperties": false,
+                "properties": {
+                  "count": { "type": "integer", "minimum": 0 },
+                  "rate": { "type": "number", "minimum": 0, "maximum": 1 }
+                }
+              }
+            }
+          }
+        },
+        "quality_tiers": {
+          "type": "object",
+          "description": "对齐 BLUEPRINT_QA_PROGRESS_REPORT 分层口径；各层独立计数，禁止用上层通过率代替下层。",
+          "additionalProperties": false,
+          "properties": {
+            "blueprint_pass": { "type": "integer", "minimum": 0 },
+            "question_pass": { "type": "integer", "minimum": 0 },
+            "code_validation_pass": { "type": "integer", "minimum": 0 },
+            "final_judges_pass": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "boundary": {
+      "type": "object",
+      "required": ["knowledge_graph_runtime_dependency"],
+      "additionalProperties": false,
+      "properties": {
+        "knowledge_graph_runtime_dependency": { "type": "boolean" },
+        "dependency_declarations": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "其他外部依赖声明（如 user_guide_chunks 版本、fixture 镜像 digest）。"
+        }
+      },
+      "description": "边界声明：guide-native 链路固定 false，审计脚本静态断言。"
+    },
+    "artifacts": {
+      "type": "array",
+      "description": "本 run 产出的全部登记产物，带 sha256 与记录数。",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "records": { "type": "integer", "minimum": 0 },
+          "schema": { "type": "string", "description": "产物内记录的业务 schema ID；信封产物记 syn-record-v1。" }
+        }
+      }
+    },
+    "resume": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preempted_count": { "type": "integer", "minimum": 0 },
+        "resumed_from_run_id": { "type": "string" },
+        "consumed_ledger": { "type": "string", "description": "已消费 task_id 账本文件（如 qa_rolling_state），防同池双跑。" }
+      }
+    }
+  }
+}

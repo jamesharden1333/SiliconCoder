@@ -1,0 +1,6 @@
+{
+  "schema":"zhiman.eval/image-manifest/1.0",
+  "image":{"name":"openfoam-workload","version":"14.20260714","evalType":"STATIC","resourceProfile":"cpu-2c2g","description":"OpenFOAM 14 fixed-release serial CFD case validation with mesh generation and foamRun."},
+  "benchmarks":[{"key":"openfoam-case-run","name":"OpenFOAM CFD Case Run","version":"14.20260714","description":"Generate a block mesh, run the declared OpenFOAM solver module, and preserve a downstream-readable final field.","selectionMode":"SINGLE","datasets":[{"name":"OpenFOAM Cases","version":"1.0","evaluationMethod":"RULE","tags":["CFD","OpenFOAM","Finite Volume","Simulation"],"enabled":true,"sortOrder":0}],"extensions":{"openfoam":{"version":"14","packageVersion":"20260714","execution":"serial","artifact":"final-U","dynamicCodeAllowed":false}}}],
+  "extensions":{"platform":"linux/amd64","baseImage":"docker.io/library/ubuntu@sha256:019e8eb29a85e74d64925745884f2ec79aa27e3feab36353d24656f4d6b89467","sources":{"openfoam":{"url":"https://openfoam.org/download/14-ubuntu/","sourceRepository":"https://github.com/OpenFOAM/OpenFOAM-14","version":"14","packageVersion":"20260714","packageSha256":"901e23926da833f0515969c563b258639ffbdee7f26270452c3384b3f689d30f","license":"GPL-3.0-only"}},"parallelExecution":false}
+}

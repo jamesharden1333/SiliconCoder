@@ -1,0 +1,45 @@
+{
+  "schema": "zhiman.eval/image-manifest/1.0",
+  "image": {
+    "name": "verible-workload",
+    "version": "v0.0-4148-g1ea007ec",
+    "evalType": "STATIC",
+    "resourceProfile": "cpu-2c1g",
+    "description": "Verible SystemVerilog syntax and lint validation."
+  },
+  "benchmarks": [
+    {
+      "key": "verible-systemverilog-validation",
+      "name": "Verible SystemVerilog Validation",
+      "version": "v0.0-4148-g1ea007ec",
+      "description": "Parse and lint a Verilog/SystemVerilog project.",
+      "selectionMode": "SINGLE",
+      "datasets": [
+        {
+          "name": "Project Directory",
+          "version": "1.0",
+          "evaluationMethod": "RULE",
+          "tags": [
+            "EDA",
+            "SystemVerilog",
+            "Verible"
+          ],
+          "enabled": true,
+          "sortOrder": 0
+        }
+      ]
+    }
+  ],
+  "extensions": {
+    "platform": "linux/amd64",
+    "baseImage": "ubuntu:24.04",
+    "sources": {
+      "verible": {
+        "url": "https://github.com/chipsalliance/verible/releases/tag/v0.0-4148-g1ea007ec",
+        "commit": "1ea007ec87b468595f95b40d095d09551b058b40",
+        "sha256": "5198d7980e5c8e039ad371fd963dfec375aacac1ea80cfa530804b945132ab10",
+        "license": "Apache-2.0"
+      }
+    }
+  }
+}

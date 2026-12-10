@@ -1,0 +1,8 @@
+(KLayout validation fixture);
+DS 1 1 1;
+9 TOP;
+L METAL1;
+B 100 50 50 25;
+DF;
+C 1;
+E

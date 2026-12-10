@@ -1,0 +1,10 @@
+apiVersion: zhiman.eval/v1alpha1
+kind: Workload
+metadata: {name: magic-layout-drc}
+spec:
+  evalType: STATIC
+  command: ["run"]
+  input: {mountPath: /workspace/input, readOnly: true}
+  output: {mountPath: /workspace/output}
+  resources: {cpu: "1", memory: 512Mi}
+  network: disabled

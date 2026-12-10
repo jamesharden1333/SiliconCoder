@@ -1,0 +1,8 @@
+{
+  "extends": "../workflow.defaults.json",
+  "software": {
+    "name": "cva6",
+    "source_root": "sources/cva6"
+  },
+  "plan_generation_only": true
+}

@@ -1,0 +1,12 @@
+{
+  "version": "bench_coding_plan_v3_20261008",
+  "status": "prompt_release_not_default_runtime",
+  "common": "prompts/00_common.md",
+  "output": "prompts/90_output_contract.md",
+  "tasks": ["code_completion", "module_implementation", "feature_implementation"],
+  "benchmarks": ["rtllm_v2", "archxbench", "netlistbench", "rule2drc", "pyhdl_eval", "chipbench"],
+  "composition_order": ["common", "task", "benchmark", "output", "REQUEST or REQUESTS JSON"],
+  "assembled_count": 18,
+  "debug": "unchanged; use bench_specific_plan_v2_20261008/debug_profiles",
+  "compatibility": "New result envelope with plan/alignment; not directly consumable by the v1 strict plans validator. Materialize source excerpts/hashes and apply v3 review rules before training release."
+}

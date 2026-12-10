@@ -1,0 +1,9 @@
+{
+  "extends": "../workflow.defaults.json",
+  "software": {
+    "name": "icarus",
+    "source_root": "sources/icarus",
+    "background": "Icarus Verilog 是 Verilog/SystemVerilog 仿真器及其编译、 elaboration、VPI/PLI 和运行时支持代码。任务必须依据源码确定解析、 elaboration、调度、信号传播、存储和仿真执行行为。"
+  },
+  "plan_generation_only": true
+}

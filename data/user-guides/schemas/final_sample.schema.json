@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://code-qa-pipeline.local/schemas/final_sample.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sample_id",
+    "repo",
+    "task_type",
+    "question",
+    "answer",
+    "cot",
+    "seed_context",
+    "provenance",
+    "verification",
+    "attempt_count"
+  ],
+  "properties": {
+    "schema_version": {"const": "code-qa-final-v1"},
+    "sample_id": {"type": "string", "minLength": 1},
+    "repo": {"type": "string", "minLength": 1},
+    "source_event_id": {"type": ["string", "null"]},
+    "task_type": {"type": "string", "minLength": 1},
+    "question": {"type": "string", "minLength": 1},
+    "answer": {"type": "object"},
+    "cot": {"type": "string", "minLength": 1},
+    "seed_context": {"type": "object"},
+    "provenance": {"type": "object"},
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["semantic", "execution"],
+      "properties": {
+        "semantic": {"$ref": "verification_result.schema.json"},
+        "execution": {"$ref": "verification_result.schema.json"}
+      }
+    },
+    "attempt_count": {"type": "integer", "minimum": 1},
+    "metadata": {"type": "object"}
+  }
+}

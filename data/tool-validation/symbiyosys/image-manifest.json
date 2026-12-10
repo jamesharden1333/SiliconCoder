@@ -1,0 +1,49 @@
+{
+  "schema": "zhiman.eval/image-manifest/1.0",
+  "image": {
+    "name": "symbiyosys-workload",
+    "version": "v0.68-b1a1e98",
+    "evalType": "STATIC",
+    "resourceProfile": "cpu-2c2g",
+    "description": "SymbiYosys formal property validation with Yosys and Z3."
+  },
+  "benchmarks": [
+    {
+      "key": "symbiyosys-formal-proof",
+      "name": "SymbiYosys Formal Proof",
+      "version": "v0.68-b1a1e98",
+      "description": "Run the single .sby job in a project.",
+      "selectionMode": "SINGLE",
+      "datasets": [
+        {
+          "name": "Formal Project",
+          "version": "1.0",
+          "evaluationMethod": "RULE",
+          "tags": [
+            "EDA",
+            "Formal",
+            "SymbiYosys"
+          ],
+          "enabled": true,
+          "sortOrder": 0
+        }
+      ]
+    }
+  ],
+  "extensions": {
+    "platform": "linux/amd64",
+    "sources": {
+      "sby": {
+        "url": "https://github.com/YosysHQ/sby/commit/b1a1e98cba941ec8433f8dc27f416cd7bb7f14be",
+        "sha256": "bd2d73f34a5e58c64cbb4d421172c756d918ff8a2220cd0300328cf14d5e085d",
+        "license": "ISC"
+      },
+      "yosys": {
+        "version": "0.67"
+      },
+      "solver": {
+        "name": "z3"
+      }
+    }
+  }
+}

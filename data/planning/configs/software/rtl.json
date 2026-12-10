@@ -1,0 +1,64 @@
+{
+  "extends": "../workflow.defaults.json",
+  "software": {
+    "name": "rtl",
+    "source_root": "sources/rtl",
+    "background": "通用Verilog/SystemVerilog设计池，面向RTLLM-v2、ArchXBench、ChipBench及PyHDL-Eval的Verilog对照。重点是算术、DSP、存储、CDC、参数化与集成。实现语言和协议必须由源码确认。",
+    "debug_presets": [
+      {
+        "name": "rtl_parameter_slice",
+        "candidate_types": [
+          "type_representation/wrong_width",
+          "data_computation/wrong_bit_slice",
+          "data_computation/wrong_index"
+        ],
+        "invariant": "仅对源码支持的参数域出题。参数、切片和拼接保留真实位序与宽度关系；修改一个合法索引或切片，不能引入越界/零宽编译失败。至少两个合法参数实例和边界输入检出变异。"
+      },
+      {
+        "name": "rtl_fifo_memory_boundary",
+        "candidate_types": [
+          "control_logic/wrong_boundary_condition",
+          "state_lifecycle/wrong_pointer_update",
+          "interface_connectivity/wrong_read_write_mapping"
+        ],
+        "invariant": "仅对可见FIFO/存储行为选择。空满、指针绕回、同时读写及读延迟遵循源实现；局部变更比较/使能/地址绑定。以空→非空、满→非满、绕回、原实现定义的同址读写trace验证，不补造未定义冲突行为。"
+      },
+      {
+        "name": "rtl_cdc_pointer_protocol",
+        "candidate_types": [
+          "data_computation/wrong_gray_conversion",
+          "interface_connectivity/wrong_sync_stage",
+          "control_logic/wrong_full_empty_compare"
+        ],
+        "invariant": "仅当源码已有Gray指针/多级同步机制时选择。局部改Gray表达式、同步级引用或空满比较并保持可编译。多时钟比/相位的数字trace须出现确定性错误；不能把只增加亚稳态风险且仿真无法区分的变异收作可验证题。"
+      },
+      {
+        "name": "rtl_numeric_rounding",
+        "candidate_types": [
+          "type_representation/wrong_signedness",
+          "data_computation/wrong_rounding_condition",
+          "data_computation/wrong_scale_shift"
+        ],
+        "invariant": "仅对可见定点/浮点/DSP路径选择。保留源实现的数值范围、舍入、缩放与截断约定；局部改移位或舍入条件。用正负边界、半LSB附近与溢出附近的bit-accurate对照检出，不要求补全理想IEEE语义。"
+      },
+      {
+        "name": "rtl_pipeline_iteration",
+        "candidate_types": [
+          "timing_semantics/wrong_cycle_alignment",
+          "control_logic/wrong_iteration_terminal",
+          "state_lifecycle/wrong_accumulator_enable"
+        ],
+        "invariant": "只选已有流水/迭代数据路径。valid与数据、迭代终止与累加提交保持同步；局部改级索引、计数边界或使能。连续帧、最短合法迭代和中途停顿（源码有此行为时）应区分错误。"
+      },
+      {
+        "name": "rtl_hierarchical_binding",
+        "candidate_types": [
+          "interface_connectivity/wrong_argument_binding",
+          "interface_connectivity/wrong_result_mapping"
+        ],
+        "invariant": "仅对具有完整子模块接口证据的层次设计选择。端口、lane、通道、子模块结果映射正确；交换兼容类型的局部绑定而非破坏接口。非对称多通道输入和顶层输出trace检出，不靠测试未覆盖的对称输入。"
+      }
+    ]
+  },
+  "plan_generation_only": true
+}

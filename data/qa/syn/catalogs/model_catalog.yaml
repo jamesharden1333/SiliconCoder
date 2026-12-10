@@ -1,0 +1,54 @@
+# syn model-catalog（schema: syn-model-catalog/v1）
+#
+# 设计来源：workspace/DATASYN_OPERATOR_ARCHITECTURE.md §4.1。
+# L0（model-hub ConfigMap）上线前，本文件是 L1 的唯一事实来源；
+# 上线后由 L0 管理，L1 只读缓存（SYN_MODEL_CATALOG 可指向外部副本）。
+#
+# 模型族怪癖清单（评审稿）：workspace/MODEL_CATALOG_QUIRKS_REVIEW.md
+# 原则：业务只见类别名 + 模式；api 标注选型（sglang/openrouter）不进业务。
+
+schema: syn-model-catalog/v1
+
+aliases:
+  # 旧脚本里的线上 wire 名 / 简称 → catalog 类别名
+  Qwen/Qwen3.8-27B: qwen38-27b
+  qwen3.8-27b: qwen38-27b
+  k3: kimi-k3
+  kimi-k3-instruct: kimi-k3
+
+models:
+  kimi-k3:
+    api: sglang                    # 自部署 sGLang 池
+    model: kimi-k3                 # 线上 wire 名（sGLang served-model-name）
+    pools: [bj-k3-replica, sg-k3-replica-1, sg-k3-replica-2]
+    mode: prefer-batch             # 大批量默认 batch 模式
+    failover: cross-region         # 区/池/failover 由 L0 model-hub 负责
+    key_envs: [K3_API_KEY, K3_API_KEY_SECONDARY, K3_API_KEY_TERTIARY]
+    timeout_seconds: 300
+    template:
+      # 怪癖 1：K3 thinking 开关走 chat_template_kwargs.thinking（bool），
+      # 不是 API 风格 kimi 的 extra_body.thinking={type:...}。
+      thinking_param: chat_template_kwargs.thinking
+      # 怪癖 4：thinking 开启时附带 reasoning_effort=high（对齐旧
+      # openai_json_call 的既有行为与 batch verify 内核）。
+      reasoning_effort_param: reasoning_effort
+      reasoning_effort: high
+
+  qwen38-27b:
+    api: sglang
+    model: Qwen/Qwen3.8-27B
+    pools: [sg-qwen-pool, bj-qwen-pool]
+    mode: online
+    key_envs: [QWEN_API_KEY, QWEN_API_KEY_SECONDARY]
+    timeout_seconds: 300
+    template:
+      # 怪癖 2：Qwen thinking 开关是 chat_template_kwargs.enable_thinking。
+      thinking_param: chat_template_kwargs.enable_thinking
+      # 注意：不给 reasoning_effort——Qwen 短输出任务 thinking=false，
+      # 且旧调用面从未对 qwen 发 reasoning_effort（保持 wire 级 parity）。
+
+  gpt-5.6-sol:
+    api: openrouter                  # 海外商业 API（OpenRouter）
+    pools: [openrouter-default]
+    mode: online
+    placeholder: true              # 类别先注册占位，随 L0 网关上线启用（设计 §10-6）

@@ -1,0 +1,49 @@
+{
+  "name": "pymtl3",
+  "background": "仅实际使用PyMTL3的硬件组件进入此profile，面向PyHDL-Eval。PyMTL3目录内的PyRTL使用pyrtl profile；普通Python工具和框架内部优化器不冒充硬件DUT。",
+  "debug_presets": [
+    {
+      "name": "pymtl3_bits_expression",
+      "candidate_types": [
+        "type_representation/wrong_signedness",
+        "data_computation/wrong_bit_slice",
+        "data_computation/wrong_extension"
+      ],
+      "invariant": "源码为PyMTL3 Bits表达式且所需API可见。保留端口/类型声明，只变更合法扩展、切片或表达式；Python导入、elaboration与Verilog转换均通过后，用位边界和负值trace检出语义错误。"
+    },
+    {
+      "name": "pymtl3_next_state",
+      "candidate_types": [
+        "state_lifecycle/wrong_old_state_dependency",
+        "state_lifecycle/wrong_update_enable"
+      ],
+      "invariant": "可见update_ff/时序状态为依据。下一拍状态按原有旧状态依赖和使能计算；在同一合法过程内局部改右值/条件，不把赋值符改成框架禁止形式。连续不同输入与hold周期检出。"
+    },
+    {
+      "name": "pymtl3_comb_mux_priority",
+      "candidate_types": [
+        "control_logic/wrong_branch_condition",
+        "control_logic/wrong_priority",
+        "interface_connectivity/wrong_result_mapping"
+      ],
+      "invariant": "可见update组合逻辑必须有可观察输出。保持驱动结构合法，局部改选择条件或候选结果；用多个同时有效条件及全不满足条件检出，不制造多驱动或调度环。"
+    },
+    {
+      "name": "pymtl3_component_handshake",
+      "candidate_types": [
+        "interface_connectivity/wrong_argument_binding",
+        "control_logic/wrong_accept_condition"
+      ],
+      "invariant": "仅在已有组件连接/接口握手中选择。接口方向、端口类型与接受条件保持原契约；合法局部绑定/条件变异经elaboration和RTL转换后，用非对称数据、背压和连续事务验收。"
+    },
+    {
+      "name": "pymtl3_reset_memory",
+      "candidate_types": [
+        "state_lifecycle/wrong_reset_value",
+        "data_computation/wrong_index",
+        "control_logic/wrong_write_enable"
+      ],
+      "invariant": "源组件实际存在复位/寄存器文件/存储更新。保持原同步时序和参数域，局部改复位值、地址或写使能；复位后首次访问、不同地址和重复读写trace检出。无reset的模块不得新增reset要求。"
+    }
+  ]
+}

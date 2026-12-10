@@ -1,0 +1,18 @@
+{
+  "schema": "zhiman.eval/verilator-run/1.0",
+  "benchmark": "verilator-verification",
+  "cases": [
+    {
+      "caseId": "counter-hdl",
+      "source": "counter.sv",
+      "tb": "tb_counter.sv"
+    },
+    {
+      "caseId": "counter-commands",
+      "commands": [
+        "verilator --lint-only -Wall -Wno-fatal --timing counter.sv tb_counter.sv",
+        "verilator --binary --timing -Wno-fatal --trace-fst --top-module tb_counter counter.sv tb_counter.sv"
+      ]
+    }
+  ]
+}

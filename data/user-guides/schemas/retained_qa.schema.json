@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://code-qa-pipeline.local/schemas/retained_qa.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sample_id",
+    "repo",
+    "task_type",
+    "question",
+    "answer",
+    "seed_context",
+    "validation",
+    "provenance",
+    "upstream_validation"
+  ],
+  "properties": {
+    "schema_version": {"const": "code-qa-retained-v1"},
+    "sample_id": {"type": "string", "minLength": 1},
+    "repo": {"type": "string", "minLength": 1},
+    "source_event_id": {"type": ["string", "null"]},
+    "task_type": {"type": "string", "minLength": 1},
+    "question": {"type": "string", "minLength": 1},
+    "answer": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "patch"],
+          "properties": {
+            "type": {"const": "patch"},
+            "patch": {"type": "string", "minLength": 1}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "files"],
+          "properties": {
+            "type": {"const": "files"},
+            "files": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["path", "content"],
+                "properties": {
+                  "path": {"type": "string", "minLength": 1},
+                  "content": {"type": "string"}
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "text"],
+          "properties": {
+            "type": {"const": "text"},
+            "text": {"type": "string", "minLength": 1}
+          }
+        }
+      ]
+    },
+    "seed_context": {"type": "object"},
+    "validation": {
+      "type": "object",
+      "required": ["base_commit"],
+      "properties": {
+        "base_commit": {"type": "string", "minLength": 1},
+        "profile": {"type": ["string", "null"]},
+        "test_patch_path": {"type": ["string", "null"]},
+        "commands": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {"type": "string", "minLength": 1},
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["command"],
+                "properties": {
+                  "name": {"type": "string", "minLength": 1},
+                  "kind": {"enum": ["compile", "test", "run", "lint"]},
+                  "command": {"type": "string", "minLength": 1},
+                  "timeout_seconds": {"type": "integer", "minimum": 1}
+                }
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "provenance": {"type": "object"},
+    "upstream_validation": {
+      "type": "object",
+      "required": ["passed"],
+      "properties": {"passed": {"const": true}},
+      "additionalProperties": true
+    },
+    "metadata": {"type": "object"},
+    "cot": {"type": ["string", "null"]}
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "qa-judges-v1",
+  "stop_on_fail": true,
+  "sequence": ["leakage", "qa_consistency", "qa_accuracy", "difficulty"],
+  "judges": {
+    "leakage": {
+      "enabled": true,
+      "when": "after_generate",
+      "reject_on_fail": true,
+      "fail_route": "qa_regeneration_required",
+      "description": "Question must not contain the Answer commands, options, or code so the student can copy it."
+    },
+    "qa_consistency": {
+      "enabled": true,
+      "when": "after_code_validation",
+      "reject_on_fail": true,
+      "fail_route": "rejected",
+      "description": "Every requirement stated in the Question is delivered by the Answer."
+    },
+    "qa_accuracy": {
+      "enabled": true,
+      "when": "after_code_validation",
+      "reject_on_fail": true,
+      "fail_route": "rejected",
+      "description": "The Answer actually solves the Question; compile success is not enough."
+    },
+    "difficulty": {
+      "enabled": true,
+      "when": "after_code_validation",
+      "reject_on_fail": false,
+      "relabel": true,
+      "fail_route": "labeled",
+      "description": "Re-rate the frozen Question as D1–D4. Used for balancing, not rejection."
+    }
+  }
+}

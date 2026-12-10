@@ -1,0 +1,248 @@
+{
+  "status": "candidate_collection_not_training_ingestion",
+  "repos": [
+    {
+      "repo": "ngspice/ngspice",
+      "url": "https://github.com/ngspice/ngspice.git",
+      "family": "spice",
+      "focus_paths": [
+        "examples/",
+        "tests/"
+      ],
+      "prior_inventory_ref": "032b1c32c4dbad45ff132bcfac1dbecadbd8abb0",
+      "collection_reason": "Candidate source from benchmark gap analysis; prior presence is not proof of task coverage."
+    },
+    {
+      "repo": "StefanSchippers/xschem",
+      "url": "https://github.com/StefanSchippers/xschem.git",
+      "family": "spice",
+      "focus_paths": [
+        "xschem_library/",
+        "tests/"
+      ],
+      "prior_inventory_ref": "c15c6c05b175de17e81e6c4dd6175e07815add28",
+      "collection_reason": "Candidate source from benchmark gap analysis; prior presence is not proof of task coverage."
+    },
+    {
+      "repo": "iic-jku/analog-circuit-design",
+      "url": "https://github.com/iic-jku/analog-circuit-design.git",
+      "family": "spice",
+      "focus_paths": [
+        "xschem/",
+        "cace/"
+      ],
+      "prior_inventory_ref": "27623e08d830ddab590b2bc1714b567e0bec048b",
+      "collection_reason": "Candidate source from benchmark gap analysis; prior presence is not proof of task coverage."
+    },
+    {
+      "repo": "IHP-GmbH/IHP-Open-PDK",
+      "url": "https://github.com/IHP-GmbH/IHP-Open-PDK.git",
+      "family": "drc_spice",
+      "focus_paths": [
+        "ihp-sg13g2/libs.tech/klayout/",
+        "ihp-sg13g2/libs.tech/xschem/"
+      ],
+      "prior_inventory_ref": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+      "collection_reason": "Candidate source from benchmark gap analysis; prior presence is not proof of task coverage."
+    },
+    {
+      "repo": "efabless/sky130_klayout_pdk",
+      "url": "https://github.com/efabless/sky130_klayout_pdk.git",
+      "family": "drc",
+      "focus_paths": [
+        "tech/"
+      ],
+      "prior_inventory_ref": "dace518392e9f0e98422359cc7063cd4e281b564",
+      "collection_reason": "Candidate source from benchmark gap analysis; prior presence is not proof of task coverage."
+    },
+    {
+      "repo": "pymtl/pymtl3",
+      "url": "https://github.com/pymtl/pymtl3.git",
+      "family": "python_hdl",
+      "focus_paths": [
+        "examples/",
+        "pymtl3/examples/",
+        "pymtl3/stdlib/"
+      ],
+      "prior_inventory_ref": "c8b349f765d63a215dcd3def8a0c9e42d0bf8f9f",
+      "collection_reason": "Candidate source from benchmark gap analysis; prior presence is not proof of task coverage."
+    },
+    {
+      "repo": "UCSBarchlab/PyRTL",
+      "url": "https://github.com/UCSBarchlab/PyRTL.git",
+      "family": "python_hdl",
+      "focus_paths": [
+        "examples/",
+        "tests/"
+      ],
+      "prior_inventory_ref": "46b1078c0c89db25d9cbe51fd07b4337cfec9f43",
+      "collection_reason": "Candidate source from benchmark gap analysis; prior presence is not proof of task coverage."
+    },
+    {
+      "repo": "myhdl/myhdl",
+      "url": "https://github.com/myhdl/myhdl.git",
+      "family": "python_hdl",
+      "focus_paths": [
+        "example/",
+        "examples/",
+        "myhdl/test/"
+      ],
+      "prior_inventory_ref": "15ff4fd9937bbd1fd97c64585e9b8e5239e6233e",
+      "collection_reason": "Candidate source from benchmark gap analysis; prior presence is not proof of task coverage."
+    },
+    {
+      "repo": "m-labs/migen",
+      "url": "https://github.com/m-labs/migen.git",
+      "family": "python_hdl",
+      "focus_paths": [
+        "examples/",
+        "migen/genlib/",
+        "migen/test/"
+      ],
+      "prior_inventory_ref": "e19524c963a8342952840983047557707fbe0b6a",
+      "collection_reason": "Candidate source from benchmark gap analysis; prior presence is not proof of task coverage."
+    },
+    {
+      "repo": "amaranth-lang/amaranth",
+      "url": "https://github.com/amaranth-lang/amaranth.git",
+      "family": "python_hdl",
+      "focus_paths": [
+        "examples/",
+        "tests/",
+        "amaranth/lib/"
+      ],
+      "prior_inventory_ref": "90449f1e6d5abdfb8cac7519ac7b34d83a9f42b7",
+      "collection_reason": "Candidate source from benchmark gap analysis; prior presence is not proof of task coverage."
+    },
+    {
+      "repo": "enjoy-digital/litex",
+      "url": "https://github.com/enjoy-digital/litex.git",
+      "family": "python_hdl",
+      "focus_paths": [
+        "litex/soc/cores/",
+        "test/"
+      ],
+      "prior_inventory_ref": "8c01073afb71aa0a0709f02f8e24247589e8f5e4",
+      "collection_reason": "Candidate source from benchmark gap analysis; prior presence is not proof of task coverage."
+    },
+    {
+      "repo": "pulp-platform/common_cells",
+      "url": "https://github.com/pulp-platform/common_cells.git",
+      "family": "rtl",
+      "focus_paths": [
+        "src/",
+        "test/",
+        "formal/"
+      ],
+      "prior_inventory_ref": "e73baaec2ca665cd80c3c384e9258e35242b829c",
+      "collection_reason": "Candidate source from benchmark gap analysis; prior presence is not proof of task coverage."
+    },
+    {
+      "repo": "ZipCPU/wb2axip",
+      "url": "https://github.com/ZipCPU/wb2axip.git",
+      "family": "rtl",
+      "focus_paths": [
+        "rtl/",
+        "bench/"
+      ],
+      "prior_inventory_ref": "2e8d3bc2d26ddc33d1881022a2a2b9d3f0c16b9b",
+      "collection_reason": "Candidate source from benchmark gap analysis; prior presence is not proof of task coverage."
+    },
+    {
+      "repo": "openhwfoundation/cvfpu",
+      "url": "https://github.com/openhwfoundation/cvfpu.git",
+      "family": "rtl_arithmetic",
+      "focus_paths": [
+        "src/",
+        "vendor/"
+      ],
+      "prior_inventory_ref": "77811635cb7e8649f1d9484733ee6a0bdb44a0e6",
+      "collection_reason": "Candidate source from benchmark gap analysis; prior presence is not proof of task coverage."
+    },
+    {
+      "repo": "KLayout/klayout",
+      "url": "https://github.com/KLayout/klayout.git",
+      "family": "drc",
+      "focus_paths": [
+        "src/drc/",
+        "testdata/drc/",
+        "samples/",
+        "doc/"
+      ],
+      "collection_reason": "Refresh upstream snapshot for targeted extraction from existing source family."
+    },
+    {
+      "repo": "fossi-foundation/open-pdks",
+      "url": "https://github.com/fossi-foundation/open-pdks.git",
+      "family": "drc_spice",
+      "focus_paths": [
+        "sky130/",
+        "gf180mcu/",
+        "common/"
+      ],
+      "collection_reason": "Refresh upstream snapshot for targeted extraction from existing source family."
+    },
+    {
+      "repo": "lowRISC/ibex",
+      "url": "https://github.com/lowRISC/ibex.git",
+      "family": "rtl",
+      "focus_paths": [
+        "rtl/",
+        "dv/",
+        "examples/"
+      ],
+      "collection_reason": "Refresh upstream snapshot for targeted extraction from existing source family."
+    },
+    {
+      "repo": "lowRISC/opentitan",
+      "url": "https://github.com/lowRISC/opentitan.git",
+      "family": "rtl",
+      "focus_paths": [
+        "hw/ip/",
+        "hw/dv/"
+      ],
+      "collection_reason": "Refresh upstream snapshot for targeted extraction from existing source family."
+    },
+    {
+      "repo": "openhwgroup/cva6",
+      "url": "https://github.com/openhwgroup/cva6.git",
+      "family": "rtl",
+      "focus_paths": [
+        "core/",
+        "verif/"
+      ],
+      "collection_reason": "Refresh upstream snapshot for targeted extraction from existing source family."
+    }
+  ],
+  "excluded_evaluations": [
+    "CVDP-static",
+    "VerilogEval-v2",
+    "RTLLM-v2",
+    "ArchXBench",
+    "PICBench",
+    "NetlistBench",
+    "VHDLBench",
+    "Pluto",
+    "NotSoTiny",
+    "Rule2DRC",
+    "PyHDL-Eval",
+    "CreativEval",
+    "ChipBench"
+  ],
+  "excluded_source_pools": [
+    "HDLBits solutions",
+    "AnalogGenie",
+    "ALIGN",
+    "hdl2v/pymtl3-dataset",
+    "evaluation-derived Tiny Tapeout project families"
+  ],
+  "limitations": [
+    "No benchmark repository is selected as a collection source.",
+    "Public engineering repositories can contain evaluation-derived assets; all collected files remain ineligible for training until source-family decontamination.",
+    "Keyword reference flags are triage signals, not contamination verdicts. Zero matches do not establish cleanliness.",
+    "No upstream scripts, tests, builds or model generation are executed during collection.",
+    "Shallow snapshots omit history. Submodules and Git LFS objects are recorded but not fetched; dependencies need targeted resolution before validation.",
+    "License paths are inventoried; file-level license clearance has not been completed.",
+    "ngspice GitHub mirror may lag SourceForge; the exact collected commit defines this batch."
+  ]
+}

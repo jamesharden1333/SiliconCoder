@@ -1,0 +1,20 @@
+{
+  "extends": "workflow.defaults.json",
+  "software": {
+    "name": "example",
+    "source_root": "/absolute/path/to/source",
+    "background": "待配置项目：请替换为软件的用途、主要功能及领域约束。",
+    "debug_presets": [
+      {
+        "name": "控制流边界",
+        "invariant": "保持源码中可验证的条件分支与边界行为。",
+        "candidate_types": [
+          "control_flow/condition_negation"
+        ]
+      }
+    ]
+  },
+  "run_root": "work/{software}/workflow-api",
+  "selection_mode": "available",
+  "existing_summaries_only": false
+}

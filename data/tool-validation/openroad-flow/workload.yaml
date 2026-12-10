@@ -1,0 +1,34 @@
+api_version: zhiman.eval.workload/v1
+name: openroad-flow-workload
+mode: static-rule-evaluation
+entrypoint: ["python3", "-m", "openroad_flow_workload.entrypoint"]
+
+accepts:
+  - openroad-flow-run-plan-v1
+  - openroad-design-directory-v1
+produces:
+  - static-case-results
+  - execution-result
+  - openroad-flow-log
+  - gdsii-layout
+
+capabilities:
+  - static-evaluation
+  - rule-evaluation
+  - rtl-to-gdsii
+  - openroad
+
+assets:
+  image_manifest: /opt/eval/image-manifest.json
+
+runtime:
+  run_plan: /workspace/input/run.json
+  dataset_path: /workspace/input/dataset
+  output_path: /workspace/output
+  status_path: /workspace/status
+  default_timeout_seconds: 1800
+
+resources:
+  cpu: "4"
+  memory: 8Gi
+  gpu: 0

@@ -1,0 +1,45 @@
+{
+  "schema": "zhiman.eval/image-manifest/1.0",
+  "image": {
+    "name": "static-general",
+    "version": "1.0.0",
+    "evalType": "STATIC"
+  },
+  "benchmarks": [
+    {
+      "key": "general-capability",
+      "name": "General Capability",
+      "version": "1.0",
+      "selectionMode": "SINGLE",
+      "datasets": [
+        {
+          "name": "General Capability CN",
+          "version": "v3.2",
+          "evaluationMethod": "RULE"
+        }
+      ],
+      "extensions": {
+        "evalscope": {
+          "supportsPromptOverride": true,
+          "generationDefaults": {
+            "thinking": null,
+            "maxTokens": 2048,
+            "temperature": 0,
+            "systemPromptTemplate": "You are a precise evaluator.",
+            "promptTemplate": "Answer the question: {question}",
+            "promptMessages": [
+              {
+                "role": "system",
+                "content": "You are a precise evaluator."
+              },
+              {
+                "role": "user",
+                "content": "Answer the question: {question}"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

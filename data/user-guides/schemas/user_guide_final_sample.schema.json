@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://code-qa-pipeline.local/schemas/user_guide_final_sample.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sample_id",
+    "software",
+    "language",
+    "question",
+    "answer",
+    "cot",
+    "repair_used",
+    "attempt_count",
+    "verification",
+    "metadata"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "user-guide-qa-cot-final-v1"
+    },
+    "sample_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "software": {
+      "const": "KLayout"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "answer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cot": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repair_used": {
+      "type": "boolean"
+    },
+    "attempt_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attempt",
+        "candidate_sha256",
+        "docker_passed",
+        "llm_passed",
+        "llm_review_stage"
+      ],
+      "properties": {
+        "attempt": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "candidate_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "docker_passed": {
+          "enum": [
+            true,
+            null
+          ],
+          "description": "null means software validation was skipped; true means it passed."
+        },
+        "llm_passed": {
+          "const": true
+        },
+        "llm_review_stage": {
+          "enum": [
+            "initial",
+            "post_repair"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "answer_only",
+            "answer_and_cot"
+          ]
+        },
+        "cot_verified": {
+          "type": "boolean"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_schema_version",
+        "source_task_id",
+        "source_input_sha256",
+        "verified_answer_sha256",
+        "evidence_sha256",
+        "pipeline_version",
+        "pipeline_policy_sha256"
+      ],
+      "properties": {
+        "source_schema_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_task_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_input_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "verified_answer_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "pipeline_version": {
+          "const": "user_guide_klayout_answer_cot_v1"
+        },
+        "pipeline_policy_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "qa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question",
+        "answer"
+      ],
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "repair_used": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "attempt_count": {
+            "const": 1
+          },
+          "verification": {
+            "properties": {
+              "attempt": {
+                "const": 0
+              },
+              "llm_review_stage": {
+                "const": "initial"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "repair_used": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "attempt_count": {
+            "const": 2
+          },
+          "verification": {
+            "properties": {
+              "attempt": {
+                "const": 1
+              },
+              "llm_review_stage": {
+                "const": "post_repair"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

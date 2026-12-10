@@ -1,0 +1,29 @@
+{
+  "schema": "zhiman.eval/image-manifest/1.0",
+  "image": {
+    "name": "cocotb-workload",
+    "version": "2.0.1-0.1.28",
+    "evalType": "STATIC",
+    "resourceProfile": "cpu-2c1g",
+    "description": "cocotb 2.0.1 and cocotbext-axi 0.1.28 RTL simulation with Icarus Verilog 12.0."
+  },
+  "benchmarks": [{
+    "key": "cocotb-simulation",
+    "name": "cocotb RTL Simulation",
+    "version": "2.0.1-0.1.28",
+    "description": "Build and run a project-contained cocotb test suite.",
+    "selectionMode": "SINGLE",
+    "datasets": [{"name": "cocotb Projects", "version": "1.0", "evaluationMethod": "RULE", "tags": ["EDA", "RTL", "cocotb", "AXI", "Simulation"], "enabled": true, "sortOrder": 0}],
+    "extensions": {"cocotb": {"cocotbVersion": "2.0.1", "cocotbextAxiVersion": "0.1.28", "simulator": "icarus", "simulatorVersion": "12.0", "artifact": "results.xml"}}
+  }],
+  "extensions": {
+    "platform": "linux/amd64",
+    "baseImage": "docker.io/library/ubuntu@sha256:019e8eb29a85e74d64925745884f2ec79aa27e3feab36353d24656f4d6b89467",
+    "sources": {
+      "cocotb": {"url": "https://github.com/cocotb/cocotb", "tag": "v2.0.1", "commit": "c3a029ab60745a2115bad465b1bdb763fae8255f", "license": "BSD-3-Clause"},
+      "cocotbextAxi": {"url": "https://github.com/alexforencich/cocotbext-axi", "tag": "v0.1.28", "commit": "1c0365e261dc5563f7eabb7fd327f2b9dee895de", "license": "MIT"},
+      "tutorial": {"url": "https://github.com/m-tosch/cocotb-series", "commit": "2c870d5a6b8c8bb5d79c14b27c656e640b5790cb", "runtimeDependency": false}
+    },
+    "executesMountedPython": true
+  }
+}

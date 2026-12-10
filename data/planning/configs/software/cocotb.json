@@ -1,0 +1,8 @@
+{
+  "extends": "../workflow.defaults.json",
+  "software": {
+    "name": "cocotb",
+    "source_root": "sources/cocotb"
+  },
+  "plan_generation_only": true
+}

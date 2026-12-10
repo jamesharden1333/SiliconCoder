@@ -1,0 +1,22 @@
+{
+  "schema": "zhiman.eval/image-manifest/1.0",
+  "image": {
+    "name": "bad-runner",
+    "version": "0.1.0",
+    "evalType": "AGENTIC"
+  },
+  "benchmarks": [
+    {
+      "key": "INVALID KEY!",
+      "name": "Broken Bench",
+      "version": "1.0",
+      "selectionMode": "MULTIPLE",
+      "datasets": [
+        {
+          "name": "Some Dataset",
+          "sourceUri": "https://example.com/presigned-url-that-expires"
+        }
+      ]
+    }
+  ]
+}

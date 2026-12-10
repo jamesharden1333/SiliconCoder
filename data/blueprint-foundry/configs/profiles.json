@@ -1,0 +1,42 @@
+{
+  "schema": "zhiman.foundry-profiles/v1",
+  "note": "Per-role model routing. base_url is never written here: the self-hosted gateway has moved repeatedly, so it is read from FOUNDRY_BASE_URL at run time. API keys are env var names only, never values.",
+  "profiles": {
+    "miner": {
+      "model": "kimi-k3",
+      "api_key_env": "K3_API_KEY",
+      "temperature": 0.1,
+      "max_tokens": 6000,
+      "thinking": false,
+      "concurrency": 8,
+      "attempts": 2
+    },
+    "relation_judge": {
+      "model": "kimi-k3",
+      "api_key_env": "K3_API_KEY",
+      "temperature": 0.0,
+      "max_tokens": 4000,
+      "thinking": false,
+      "concurrency": 8,
+      "attempts": 2
+    },
+    "proposer": {
+      "model": "kimi-k3",
+      "api_key_env": "K3_API_KEY",
+      "temperature": 0.4,
+      "max_tokens": 8000,
+      "thinking": false,
+      "concurrency": 6,
+      "attempts": 2
+    },
+    "reviewer": {
+      "model": "kimi-k3",
+      "api_key_env": "K3_API_KEY",
+      "temperature": 0.0,
+      "max_tokens": 12000,
+      "thinking": true,
+      "concurrency": 6,
+      "attempts": 2
+    }
+  }
+}

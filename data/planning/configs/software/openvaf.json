@@ -1,0 +1,8 @@
+{
+  "extends": "../workflow.defaults.json",
+  "software": {
+    "name": "openvaf",
+    "source_root": "sources/openvaf"
+  },
+  "plan_generation_only": true
+}

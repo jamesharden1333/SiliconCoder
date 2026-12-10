@@ -1,0 +1,25 @@
+{
+  "schema_version": "zhiman.eval/image-manifest/1.0",
+  "image": {
+    "name": "klayout-runset-workload",
+    "version": "0.30.10",
+    "evalType": "EXECUTION",
+    "resourceProfile": "cpu-2c1g",
+    "description": "KLayout 0.30.10 headless DRC/LVS runset and pya macro execution validation."
+  },
+  "benchmarks": [{
+    "key": "klayout-runset-execution",
+    "name": "KLayout Runset Execution",
+    "version": "0.30.10",
+    "description": "Execute a DRC deck, LVS deck, Ruby script, or pya macro headlessly against a fixed fixture layout and require a clean exit.",
+    "selectionMode": "SINGLE",
+    "datasets": [{"name":"DRC LVS Runset Cases","version":"1.0","evaluationMethod":"RULE","tags":["EDA","KLayout","DRC","LVS","pya"],"enabled":true,"sortOrder":0}],
+    "extensions": {"klayout":{"version":"0.30.10","acceptedFormats":["drc","lvs","rb","py","lym"],"fixture":"input.oas","schematicFixture":"schematic.cdl","headless":true}}
+  }],
+  "extensions": {
+    "platform": "linux/amd64",
+    "baseImage": "local/klayout-workload:0.30.10",
+    "sources": {"klayout":{"url":"https://www.klayout.org/downloads/Ubuntu-24/klayout_0.30.10-1_amd64.deb","upstreamTag":"v0.30.10","upstreamCommit":"87060b43644e8a72ce3d209b08217ddb3aa2472b","license":"GPL-3.0-only"}},
+    "headless": true
+  }
+}

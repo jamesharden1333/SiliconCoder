@@ -1,0 +1,66 @@
+{
+  "max_output_tokens": 65536,
+  "user_prompt": "{question}",
+  "benchmarks": {
+    "CVDP-static": {
+      "instances": 302,
+      "description": "default / HDL sandbox",
+      "temperature": 0,
+      "top_p": 1
+    },
+    "VerilogEval-v2": {
+      "instances": 311,
+      "description": "spec-to-rtl, code-complete-iccad2023 / HDL sandbox",
+      "temperature": 0,
+      "top_p": 1
+    },
+    "RTLLM-v2": {
+      "instances": 43,
+      "description": "default / Icarus Verilog",
+      "temperature": 0,
+      "top_p": 1
+    },
+    "VHDLBench": {
+      "instances": 206,
+      "description": "rtllm, verilog-eval / HDL sandbox",
+      "temperature": 0,
+      "top_p": 1
+    },
+    "PyHDL-Eval": {
+      "instances": 1008,
+      "description": "Python-embedded HDL / HDL sandbox",
+      "temperature": 0,
+      "top_p": 1
+    },
+    "NetlistBench": {
+      "instances": 2342,
+      "description": "netlist editing and judgment subsets",
+      "temperature": 0,
+      "top_p": 1
+    },
+    "Pluto": {
+      "instances": 116,
+      "description": "easy, medium, hard / Yosys formal sandbox",
+      "temperature": 0,
+      "top_p": 1
+    },
+    "Rule2DRC": {
+      "instances": 1000,
+      "description": "default / KLayout sandbox",
+      "temperature": 0,
+      "top_p": 1
+    },
+    "CreativEval": {
+      "instances": 120,
+      "description": "fluency-originality-base, elaboration / HDL sandbox",
+      "temperature": 0.3,
+      "top_p": 0.95
+    },
+    "ChipBench": {
+      "instances": 133,
+      "description": "generation, debug-zero-shot / HDL sandbox",
+      "temperature": 0.85,
+      "top_p": 0.95
+    }
+  }
+}

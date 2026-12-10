@@ -1,0 +1,62 @@
+{
+  "extends": "../workflow.defaults.json",
+  "software": {
+    "name": "spice_analog",
+    "source_root": "sources/spice_analog",
+    "background": "面向NetlistBench的SPICE网表结构识别/编辑逻辑。当前SPICE_Analog high材料直接覆盖不足；没有真实网表或解析/编辑实现时拒绝，ADC数字RTL改走rtl profile。纯模拟数值误差不等同网表结构缺陷。",
+    "debug_presets": [
+      {
+        "name": "spice_terminal_polarity",
+        "candidate_types": [
+          "interface_connectivity/wrong_terminal_order",
+          "interface_connectivity/wrong_source_polarity"
+        ],
+        "invariant": "只选真实SPICE器件或其有序端子映射实现。MOS及极性源端子关系保持原契约；局部交换非对称端子绑定，由规范IR检出。R/C/L的对称端子交换若oracle接受则不是有效bug，不得据文本差异判错。"
+      },
+      {
+        "name": "spice_parameter_normalization",
+        "candidate_types": [
+          "type_representation/wrong_unit_scale",
+          "interface_connectivity/wrong_parameter_binding"
+        ],
+        "invariant": "已有参数解析/单位规范化或器件参数编辑。局部改尺度或参数对象绑定，保持合法网表；等价数值表示、工程单位与目标/非目标器件对照。1k与1000等规范等价变换不能当错误。"
+      },
+      {
+        "name": "spice_node_incidence",
+        "candidate_types": [
+          "interface_connectivity/wrong_node_binding",
+          "data_computation/wrong_neighbor_index",
+          "control_logic/wrong_terminal_filter"
+        ],
+        "invariant": "可见端子—节点关联或邻接提取实现。局部改端子索引/过滤谓词/节点绑定，输出仍符合JSON/IR结构；同节点多个端子、自连接及非对称邻接用例检出，JSON键顺序不当作pin order。"
+      },
+      {
+        "name": "spice_subckt_scope",
+        "candidate_types": [
+          "interface_connectivity/wrong_port_mapping",
+          "state_lifecycle/wrong_rename_scope",
+          "interface_connectivity/wrong_instance_binding"
+        ],
+        "invariant": "完整子电路定义与实例接口证据可见。局部改合法实参/形参映射或作用域过滤；重复局部节点名、多实例不同实参与重命名后引用用例检出，不把同名局部节点误认为全局同一节点。"
+      },
+      {
+        "name": "spice_edit_sequence",
+        "candidate_types": [
+          "state_lifecycle/wrong_edit_target",
+          "state_lifecycle/missing_reference_update",
+          "control_logic/wrong_edit_precondition"
+        ],
+        "invariant": "已有有序网表编辑实现或明确操作契约。局部改目标绑定/传播条件/前置判断，保持完整网表可解析；先重命名后引用、增后改、删后其他对象不变等3至15步序列检出。一次题的1至3处mutation仍共同表达一个缺陷，不为长序列制造15个独立bug。"
+      },
+      {
+        "name": "spice_equivalence_canonicalization",
+        "candidate_types": [
+          "type_representation/wrong_canonicalization",
+          "control_logic/wrong_equivalence_condition"
+        ],
+        "invariant": "只有存在实际规范IR/结构比较实现时选用。局部改对参数、指令、端子或层次的比较，输出格式不变；必须同时有等价正例与单一结构差异反例。容忍度依据目标oracle，不擅自允许MOS端子任意置换或删除指令。"
+      }
+    ]
+  },
+  "plan_generation_only": true
+}

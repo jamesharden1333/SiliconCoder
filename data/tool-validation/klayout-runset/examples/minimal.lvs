@@ -1,0 +1,11 @@
+source("input.oas")
+schematic("schematic.cdl")
+poly = input(5, 0)
+nd = input(3, 0)
+pd = input(4, 0)
+ext_n = RBA::DeviceExtractorMOS3Transistor.new("NMOS")
+ext_p = RBA::DeviceExtractorMOS3Transistor.new("PMOS")
+extract_devices(ext_n, {"SD" => nd, "G" => poly})
+extract_devices(ext_p, {"SD" => pd, "G" => poly})
+netlist
+compare

@@ -1,0 +1,26 @@
+{
+  "schema": "zhiman.eval/software-validation-result/1.2",
+  "status": "failed",
+  "exit_code": 127,
+  "software": "openfoam",
+  "version": "14.20260714",
+  "platform": "linux/amd64",
+  "duration_ms": 8,
+  "validation_level": "compile_execution",
+  "semantic_validation": "not_performed",
+  "summary": {"total": 1, "passed": 0, "failed": 1, "skipped": 0},
+  "tests": [{"name": "openfoam-validation", "status": "failed"}],
+  "errors": [{"type": "validation_error", "message": "docker: command not found"}],
+  "failure": {
+    "category": "dependency_missing",
+    "domain": "environment",
+    "type": "validator_dependency_missing",
+    "retryable": false,
+    "responsible_party": "validator",
+    "summary": "A required validator executable is unavailable.",
+    "evidence": ["docker: command not found"],
+    "recommended_route": "infrastructure_blocked"
+  },
+  "artifact": null,
+  "log": "workload.log"
+}

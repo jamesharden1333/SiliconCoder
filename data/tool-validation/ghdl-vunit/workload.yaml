@@ -1,0 +1,37 @@
+api_version: zhiman.eval.workload/v1
+name: ghdl-vunit-workload
+mode: static-rule-evaluation
+entrypoint: ["python3", "-m", "ghdl_vunit_workload.entrypoint"]
+
+accepts:
+  - ghdl-compile-run-plan-v1
+  - ghdl-vunit-run-plan-v1
+  - vhdl-source
+  - vhdl-project-directory
+produces:
+  - static-case-results
+  - execution-result
+  - compile-log
+  - optional-xunit-report
+
+capabilities:
+  - static-evaluation
+  - rule-evaluation
+  - vhdl-compile
+  - optional-vhdl-simulation
+  - optional-vunit-testing
+
+assets:
+  image_manifest: /opt/eval/image-manifest.json
+
+runtime:
+  run_plan: /workspace/input/run.json
+  dataset_path: /workspace/input/dataset
+  output_path: /workspace/output
+  status_path: /workspace/status
+  default_timeout_seconds: 300
+
+resources:
+  cpu: "2"
+  memory: 1Gi
+  gpu: 0

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "guide-task-plan-v1",
+  "title": "guide-task-plan-v1 任务计划（jobs.jsonl 行）",
+  "description": "确定性任务计划记录，由 plan 阶段产出，task_id 自此分配并全链稳定。",
+  "type": "object",
+  "required": [
+    "task_id",
+    "software",
+    "mode",
+    "task_type",
+    "difficulty",
+    "relation",
+    "source_chunk_ids",
+    "context_chunk_ids"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^GUIDE-(GH|VE|YO|KL)-[0-9]{4}$",
+      "description": "GUIDE-{GH|VE|YO|KL}-{NNNN}；规划时按软件内递增分配，不得复用、不得改号。"
+    },
+    "software": { "type": "string", "enum": ["ghdl", "verilator", "yosys", "klayout"] },
+    "mode": {
+      "type": "string",
+      "enum": ["single", "composite"],
+      "description": "single=单 chunk 原子任务；composite=固定多 chunk 组合任务。"
+    },
+    "task_type": { "type": "string", "minLength": 1 },
+    "difficulty": { "type": "string", "enum": ["D1", "D2", "D3", "D4"] },
+    "relation": {
+      "type": ["string", "null"],
+      "description": "composite 任务的关系类型；single 为 null。"
+    },
+    "source_chunk_ids": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": { "type": "string", "pattern": "^guide::(ghdl|verilator|yosys|klayout)/.+#[0-9]+$" },
+      "description": "任务固定使用的 source chunk；composite 为 2~4 个。"
+    },
+    "context_chunk_ids": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^guide::(ghdl|verilator|yosys|klayout)/.+#[0-9]+$" },
+      "description": "上下邻文，仅用于语义消歧，不进入学生题面。"
+    },
+    "plan_seed": { "type": "integer" },
+    "group_order": { "type": "integer" }
+  }
+}

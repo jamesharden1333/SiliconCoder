@@ -1,0 +1,8 @@
+{
+  "extends": "../workflow.defaults.json",
+  "software": {
+    "name": "verible",
+    "source_root": "sources/verible"
+  },
+  "plan_generation_only": true
+}

@@ -1,0 +1,59 @@
+{
+  "name": "klayout_drc",
+  "background": "KLayout Ruby DRC规则实现，直接面向Rule2DRC。区分DRC、LVS、运行宏、PCell及普通Python工具；优先真实规则/派生层。所有变异必须在KLayout执行后按GDS输出类别验证。",
+  "debug_presets": [
+    {
+      "name": "drc_threshold_units",
+      "candidate_types": [
+        "geometry_semantics/wrong_threshold",
+        "geometry_semantics/wrong_unit_scale",
+        "control_logic/wrong_boundary_condition"
+      ],
+      "invariant": "真实规则的长度/面积/DBU单位和比较边界必须可见。局部改合法阈值或单位尺度，不能使用不存在的API；GDS在阈值两侧和等值处、按可表示DBU取点，pass与fail类别都要核验。"
+    },
+    {
+      "name": "drc_enclosure_direction",
+      "candidate_types": [
+        "geometry_semantics/wrong_enclosure_direction",
+        "geometry_semantics/missing_overlap_branch",
+        "geometry_semantics/missing_outside_branch"
+      ],
+      "invariant": "只对原实现已有包围/外伸/重叠检查选择。保持操作数类型合法，局部改方向或已有辅助检查的谓词；完全包含、完全重叠、外伸、边界间距GDS区分原行为，不能替原golden新增其本来缺失的规则。"
+    },
+    {
+      "name": "drc_selection_exemption",
+      "candidate_types": [
+        "geometry_semantics/wrong_selection_predicate",
+        "geometry_semantics/wrong_boolean_operator",
+        "geometry_semantics/wrong_exemption_scope"
+      ],
+      "invariant": "可见inside/interacting/布尔裁剪及豁免实现。合法局部替换操作符或层绑定，保持源类型；部分交叠、恰接触、完全包含、豁免内外布局应检出，不能把整形选择当几何裁剪。"
+    },
+    {
+      "name": "drc_cascade_stage_binding",
+      "candidate_types": [
+        "geometry_semantics/wrong_derived_layer",
+        "geometry_semantics/wrong_sizing_sign",
+        "geometry_semantics/wrong_stage_input"
+      ],
+      "invariant": "已有多阶段派生层链且上下文完整。局部将阶段输入指向另一个已有兼容层、改膨胀收缩符号或谓词；不用重排整个程序。每个受影响阶段至少有一个差分布局，最终类别输出必须可观察。"
+    },
+    {
+      "name": "drc_property_hierarchy",
+      "candidate_types": [
+        "geometry_semantics/wrong_property_filter",
+        "geometry_semantics/wrong_hierarchy_selection",
+        "geometry_semantics/wrong_layer_datatype"
+      ],
+      "invariant": "仅当真实规则已有属性/层次/图层选择证据时使用。改合法属性约束或已有图层/层次选择表达式，保持API类型有效；不同属性集、子cell实例和相同layer不同datatype布局验证，不能只测平坦无属性布局。"
+    },
+    {
+      "name": "drc_category_binding",
+      "candidate_types": [
+        "interface_connectivity/wrong_report_category",
+        "interface_connectivity/wrong_violation_binding"
+      ],
+      "invariant": "可见多个规则结果与类别绑定时选择。输出类别集合保持不变，只在已有类别间错绑兼容结果，不新增随机错字类别。用只触发其中一个规则的GDS区分；KLayout成功运行并逐类别比对。"
+    }
+  ]
+}

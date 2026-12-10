@@ -1,0 +1,75 @@
+{
+  "schema": "zhiman.coding-repo/v1",
+  "version": "coding-repo-20260915",
+  "preserved_entrypoints": {
+    "native": "scripts/run_guide_native_pipeline.py",
+    "stream_verify": "scripts/watch_generated_parts_verify.py",
+    "batch": "scripts/run_full_blueprint_verify_batch.py",
+    "review_engine": "coding_repo/review_engine/run.py",
+    "guide_blueprints": "scripts/run_repo_aligned_guide_blueprints.py",
+    "guide_qa": "scripts/run_repo_aligned_guide_qa.py",
+    "stream_runtime": "scripts/qa_runtime.py:openai_json_stream_call"
+  },
+  "preserved_prompts": [
+    "coding_repo/review_engine/prompts/prompts.py",
+    "coding_repo/review_engine/prompts/question_guidance.txt",
+    "coding_repo/review_engine/prompts/answer_guidance.txt",
+    "coding_repo/review_engine/prompts/evidence_guidance.txt",
+    "generator/blueprint_qa.py",
+    "generator/qa_judges.py",
+    "generator/connected_qa_policy.py",
+    "coding_repo/generation/prompts.py",
+    "coding_repo/generation/PROMPT_VERSION.json"
+  ],
+  "running_request": {
+    "durable_parts": true,
+    "resume": true,
+    "streaming_receipts": true,
+    "request_fingerprints": true,
+    "global_concurrency_default": 200,
+    "sse_stream": true,
+    "partial_receipts_every_seconds": 5,
+    "idle_timeout_seconds_default": 0,
+    "flatten_provider_extra_body": true
+  },
+  "qwen_review_sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0,
+    "enable_thinking": true
+  },
+  "k3_qa_authoring": {
+    "prompt_version": "v3-evidence-grounded",
+    "evidence_required": true,
+    "stream": true,
+    "generation_thinking": false,
+    "verifier_thinking": false,
+    "blueprint_repair_critic_max_tokens": 12000,
+    "request_receipts": "output-dir/requests/<request-id>/<fingerprint>",
+    "all_findings_one_request": true
+  },
+  "k3_guide_generation": {
+    "model": "kimi-k3",
+    "stream": true,
+    "generation_thinking": false,
+    "critic_thinking": true,
+    "critic_max_tokens": 12000,
+    "per_software_concurrency": 16,
+    "request_receipts": "output-dir/requests/<request-id>/<fingerprint>",
+    "resume_retries": "review_error_and_error_records"
+  },
+  "blueprint_review": {
+    "stage_separated": true,
+    "model": "gpt-5.6-luna",
+    "base_url": "http://localhost:8000/v1",
+    "api_key_env": "OPENAI_API_KEY",
+    "max_completion_tokens": 12000,
+    "thinking_enabled": false,
+    "high_concurrency_target": 64,
+    "review_after_generation_only": true,
+    "accepted_requires_review_status": "sound"
+  }
+}

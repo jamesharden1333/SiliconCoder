@@ -1,0 +1,16 @@
+# Model weights and training outputs are not part of this code release.
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+huggingface/
+checkpoints/
+checkpoint-*/
+# Local credentials and runtime caches.
+.env
+.env.local
+__pycache__/
+*.pyc
+.DS_Store

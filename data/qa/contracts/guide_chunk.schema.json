@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "guide-chunk-v1",
+  "title": "guide-chunk-v1 User Guide 切分 chunk",
+  "description": "guide-native 链路的 guide chunk 记录。与 V13 链路的 chunk-metadata-v1 是两条链路各自的 chunk 契约，不混用；迁移见 INTERMEDIATE_DATA_FORMAT.md §8。",
+  "type": "object",
+  "required": [
+    "chunk_id",
+    "chunk_sequence",
+    "software",
+    "page",
+    "section_path",
+    "content",
+    "content_chars"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "chunk_id": {
+      "type": "string",
+      "pattern": "^guide::(ghdl|verilator|yosys|klayout)/.+#[0-9]+$",
+      "description": "稳定 chunk ID：`guide::{software}/{page}#{chunk_sequence}`。page 为数据集内相对路径，同一 page+sequence 唯一确定内容。"
+    },
+    "chunk_sequence": { "type": "integer", "minimum": 1 },
+    "software": { "type": "string", "enum": ["ghdl", "verilator", "yosys", "klayout"] },
+    "page": { "type": "string", "minLength": 1 },
+    "section_path": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "章节路径，自顶向下。"
+    },
+    "content": { "type": "string", "minLength": 1 },
+    "content_chars": { "type": "integer", "minimum": 1 },
+    "summary": { "type": ["string", "null"] },
+    "key_words": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    }
+  }
+}
